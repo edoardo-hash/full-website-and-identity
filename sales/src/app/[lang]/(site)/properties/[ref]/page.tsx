@@ -6,7 +6,7 @@ import { isLicensed, matchRequest } from "@/lib/rules";
 import { fmt, href, isLang, type Lang } from "@/lib/i18n";
 import { getDict, translateText } from "@/lib/i18n/translate";
 import { FEATURE_GROUPS, FEATURES, featureText } from "@/lib/features";
-import { Arrow, DAVID, isApartment, isPlot, DbNotice, ExpertCard, Icon, ListingCard, listingPrice, listingTitle, SiteFooter, SiteHeader, Specs, whatsapp } from "@/components/site";
+import { Arrow, DAVID, isApartment, isPlot, DbNotice, ExpertCard, Icon, ListingCard, listingPrice, listingTitle, SiteFooter, SiteHeader, Specs } from "@/components/site";
 import { Gallery } from "@/components/gallery";
 import { submitEnquiry } from "@/app/actions";
 
@@ -70,7 +70,6 @@ export default async function Property({ params, searchParams }: { params: Param
     : [];
   const g = l.approxGps;
   const bbox = g ? [g.lng - 0.012, g.lat - 0.0095, g.lng + 0.012, g.lat + 0.0095].map((n) => n.toFixed(4)).join(",") : null;
-  const wa = whatsapp(fmt(P.whatsappText, { ref: l.ref }));
 
   return (
     <>
@@ -199,8 +198,6 @@ export default async function Property({ params, searchParams }: { params: Param
                 </form>
                 <div className="booking__contact">
                   <a href={`mailto:${DAVID.email}`}><Icon.mail /> {DAVID.email}</a>
-                  <a href={wa} target="_blank" rel="noopener"><Icon.chat /> {t.home.whatsappDavid}</a>
-                  <a href={DAVID.tel}><Icon.phone /> {DAVID.phone}</a>
                 </div>
                 <p className="panel-note">{P.registerNote}</p>
               </div>

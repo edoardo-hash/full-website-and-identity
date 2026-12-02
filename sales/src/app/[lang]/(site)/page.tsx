@@ -3,7 +3,7 @@ import Link from "next/link";
 import { publicListings } from "@/lib/data";
 import { fmt, href, isLang, type Lang } from "@/lib/i18n";
 import { getDict } from "@/lib/i18n/translate";
-import { Arrow, COMPANY_SITE, DbNotice, ExpertCard, firstSentence, Icon, ListingCard, listingPrice, listingTitle, SiteFooter, SiteHeader, Specs, whatsapp } from "@/components/site";
+import { Arrow, COMPANY_SITE, DAVID, DbNotice, ExpertCard, firstSentence, Icon, ListingCard, listingPrice, listingTitle, SiteFooter, SiteHeader, Specs } from "@/components/site";
 import { BriefForm } from "@/components/brief-form";
 import { Em } from "@/components/em";
 import { FEW_LISTINGS, SEARCH_FORM_FROM } from "@/lib/catalogue";
@@ -30,7 +30,6 @@ export default async function Home({ params }: { params: Params }) {
   const areas = [...new Set(all.map((l) => l.area))].sort();
   const h = t.home;
   const P = t.property;
-  const wa = whatsapp(h.whatsappText);
 
   return (
     <>
@@ -235,7 +234,7 @@ export default async function Home({ params }: { params: Params }) {
               <p>{h.ctaText}</p>
               <div className="btn-row">
                 <a className="btn btn--light" href="#brief">{t.nav.sendBrief}<Arrow /></a>
-                <a className="btn btn--ghost-light" href={wa} target="_blank" rel="noopener">{h.whatsappDavid}</a>
+                <a className="btn btn--ghost-light" href={`mailto:${DAVID.email}`}>{DAVID.email}</a>
               </div>
             </div>
           </div>
