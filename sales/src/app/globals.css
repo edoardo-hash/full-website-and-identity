@@ -4224,7 +4224,5 @@ dialog.lightbox::backdrop { background: transparent; }
 .breadcrumbs span { opacity: 1; }
 .breadcrumbs span[aria-current], .breadcrumbs span:last-child { color: var(--ink); }
 
-/* Design pass, 12 Dec 2026. Headings speak in one voice: no single phrase picked out in italic or colour. */
-:is(h1, h2, h3, .hero__title, #sales h2) em { font-style: normal; color: inherit; }
-/* Sections are simply there when the reader arrives; no fade-and-rise on scroll. */
-.js .reveal { opacity: 1; transform: none; transition: none; }
+/* Design pass, 12 Dec 2026. A phrase in a heading may be italic, but it keeps the heading's own colour. */
+:is(h1, h2, h3, .hero__title, #sales h2) em { font-style: italic; color: inherit; }
