@@ -4194,12 +4194,12 @@ dialog.lightbox::backdrop { background: transparent; }
   .search-panel--static .search-field:nth-child(3), .search-panel--static .search-field:nth-child(4) { border-bottom: 1px solid var(--line); }
   .search-panel--static .btn { grid-column: 1 / -1; margin: 10px; }
 }
-/* Phones: the brief is shorter. Must-haves in two columns, and the short fields side by side (timing, budget from /
-   up to, bedrooms); name, email, phone and areas keep the full width. */
+/* Phones: the brief is shorter. Must-haves in two columns, and the short fields side by side (budget from / up to,
+   timing / bedrooms); name, email, phone and areas keep the full width. The fields are in that order in the form. */
 @media (max-width: 760px) {
-  .brief-form .check-grid, .filter-bar .check-grid { grid-template-columns: 1fr 1fr; gap: 0 14px; }
+  .brief-form .check-grid, .filter-bar .check-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 14px; }
   .brief-form .check-grid .check { line-height: 1.25; padding-block: 4px; }
-  .brief-form--compact .brief-form__grid { grid-template-columns: 1fr 1fr; gap: 12px 16px; }
+  .brief-form--compact .brief-form__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px 16px; }
   .brief-form--compact .brief-form__grid .field:has(input[name="name"]), .brief-form--compact .brief-form__grid .field:has(input[name="email"]),
   .brief-form--compact .brief-form__grid .field:has(input[name="phone"]), .brief-form--compact .brief-form__grid .field:has(input[name="areas"]) { grid-column: 1 / -1; }
 }

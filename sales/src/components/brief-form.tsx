@@ -15,13 +15,13 @@ export function BriefForm({ t, lang, error, compact }: { t: Dict; lang: Lang; er
         <div className="field"><label htmlFor="b-name">{B.name} <span aria-hidden="true">*</span></label><input id="b-name" name="name" autoComplete="name" required aria-required="true" /></div>
         <div className="field"><label htmlFor="b-email">{B.email} <span aria-hidden="true">*</span></label><input id="b-email" name="email" type="email" autoComplete="email" aria-describedby="b-contact-note" /></div>
         <div className="field"><label htmlFor="b-phone">{B.phone} <span aria-hidden="true">*</span></label><input id="b-phone" name="phone" type="tel" autoComplete="tel" aria-describedby="b-contact-note" /></div>
+        <div className="field"><label htmlFor="b-areas">{B.areas}</label><input id="b-areas" name="areas" placeholder={B.areasExample} /></div>
+        <div className="field"><label htmlFor="b-min">{B.budgetFrom}</label><input id="b-min" name="min" inputMode="numeric" placeholder={B.examplePrice1} /></div>
+        <div className="field"><label htmlFor="b-max">{B.budgetTo}</label><input id="b-max" name="max" inputMode="numeric" placeholder={B.examplePrice2} /></div>
         <div className="field">
           <label htmlFor="b-timing">{B.timing}</label>
           <select id="b-timing" name="timing" defaultValue=""><option value="">{B.timingSelect}</option><option value="Within 3 months">{B.timing1}</option><option value="3 to 12 months">{B.timing2}</option><option value="Just looking">{B.timing3}</option></select>
         </div>
-        <div className="field"><label htmlFor="b-min">{B.budgetFrom}</label><input id="b-min" name="min" inputMode="numeric" placeholder={B.examplePrice1} /></div>
-        <div className="field"><label htmlFor="b-max">{B.budgetTo}</label><input id="b-max" name="max" inputMode="numeric" placeholder={B.examplePrice2} /></div>
-        <div className="field"><label htmlFor="b-areas">{B.areas}</label><input id="b-areas" name="areas" placeholder={B.areasExample} /></div>
         <div className="field">
           <label htmlFor="b-beds">{B.bedsAtLeast}</label>
           <select id="b-beds" name="beds" defaultValue=""><option value="">{t.search.any}</option><option>4</option><option>5</option><option>6</option><option value="7">7+</option></select>
