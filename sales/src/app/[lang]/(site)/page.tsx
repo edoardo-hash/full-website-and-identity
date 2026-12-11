@@ -52,17 +52,6 @@ export default async function Home({ params }: { params: Params }) {
               <Link className="btn btn--ghost-light" href={href(lang, "/properties")}>{h.seeProperties}</Link>
             </div>
           </div>
-          <div className="hero__facts">
-            <div className="wrap">
-              {count >= 3 ? (
-                <div className="hero-fact"><span className="hero-fact__value">{count}</span><span className="hero-fact__label">{h.factPublic}</span></div>
-              ) : (
-                <div className="hero-fact"><span className="hero-fact__value">{h.factPrivateValue}</span><span className="hero-fact__label">{h.factPrivate}</span></div>
-              )}
-              <div className="hero-fact"><span className="hero-fact__value">6</span><span className="hero-fact__label">{h.factChecked}</span></div>
-              <div className="hero-fact"><span className="hero-fact__value">1</span><span className="hero-fact__label">{h.factTeam}</span></div>
-            </div>
-          </div>
         </section>
 
         {count >= SEARCH_FORM_FROM ? (
