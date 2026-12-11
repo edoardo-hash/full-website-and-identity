@@ -1,0 +1,404 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Invenio Homes — Concept C: Luxury Meets Technology</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'bone': '#f6f1e7',
+        'on-bone': '#16140f',
+        'bone-2': '#efece6',
+        'on-bone-2': '#16140f',
+        'sand': '#ddd1bd',
+        'on-sand': '#16140f',
+        'ink': '#16140f',
+        'on-ink': '#fffdf8',
+        'ink-2': '#2b2720',
+        'on-ink-2': '#f6f1e7',
+        'muted': '#625c4e',
+        'clay': '#8a512f',
+        'on-clay': '#ffffff',
+        'clay-soft': '#c08a63',
+        'sea': '#1d2a26',
+        'on-sea': '#fffdf8',
+        'sea-2': '#283731',
+        'on-sea-2': '#f6f1e7',
+        'white': '#fffdf8',
+        'light-primary': '#8a512f',
+        'light-on-primary': '#ffffff',
+        'light-secondary': '#1d2a26',
+        'light-on-secondary': '#fffdf8',
+        'light-surface': '#f6f1e7',
+        'light-on-surface': '#16140f',
+        'light-surface-container-low': '#efece6',
+        'light-surface-container': '#ddd1bd',
+        'light-on-surface-variant': '#625c4e',
+        'light-outline': '#625c4e',
+        'light-outline-variant': '#ddd1bd',
+        'dark-primary': '#c08a63',
+        'dark-on-primary': '#16140f',
+        'dark-secondary': '#283731',
+        'dark-on-secondary': '#f6f1e7',
+        'dark-surface': '#16140f',
+        'dark-on-surface': '#f6f1e7',
+        'dark-surface-container-low': '#2b2720',
+        'dark-surface-container': '#1d2a26',
+        'dark-on-surface-variant': '#ddd1bd',
+        'dark-outline': '#ddd1bd',
+        'dark-outline-variant': '#2b2720',
+      },
+      borderRadius: {
+        'none': '0px',
+        'xs': '2px',
+        'sm': '4px',
+        'DEFAULT': '2px',
+        'md': '4px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '72px',
+        '4xl': '112px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Cormorant Garamond"', 'sans-serif'],
+        'title': ['"Jost"', 'sans-serif'],
+        'body': ['"Jost"', 'sans-serif'],
+        'label': ['"Jost"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['88px', { lineHeight: '88px', letterSpacing: '-2px', fontWeight: '400' }],
+        'display-xl-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg': ['64px', { lineHeight: '68px', letterSpacing: '-1.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'headline-lg': ['44px', { lineHeight: '48px', letterSpacing: '-0.8px', fontWeight: '500' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '500' }],
+        'headline-md': ['32px', { lineHeight: '38px', letterSpacing: '-0.4px', fontWeight: '500' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['12px', { lineHeight: '16px', letterSpacing: '1.8px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0.4px', fontWeight: '400' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'image-reveal': '420ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'image-reveal': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.22, 0.68, 0.24, 1)',
+        'image-reveal': 'cubic-bezier(0.22, 0.68, 0.24, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&amp;family=Jost:wght@400;500;600&amp;family=Source+Code+Pro:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-sea text-on-sea font-body antialiased selection:bg-clay selection:text-on-clay">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Concept Preview Switcher Bar -->
+    <div class="bg-ink text-on-ink border-b border-sea-2 px-lg lg:px-2xl py-sm flex flex-wrap items-center justify-between gap-md">
+      <div class="flex items-center gap-md">
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase text-clay-soft">Preview Route</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-ink">/concept-c — Luxury Meets Technology</span>
+      </div>
+      <nav aria-label="Concept Switcher" class="flex items-center gap-lg">
+        <a href="/concept-a" class="font-mono text-mono-sm uppercase text-sand hover:text-on-ink transition-colors duration-state-change">Concept A</a>
+        <a href="/concept-b" class="font-mono text-mono-sm uppercase text-sand hover:text-on-ink transition-colors duration-state-change">Concept B</a>
+        <a href="/concept-c" class="font-mono text-mono-sm uppercase text-on-ink border-b border-clay-soft pb-xs">Concept C</a>
+      </nav>
+    </div>
+
+    <!-- Precision B2B Header -->
+    <header class="border-b border-sea-2 px-lg lg:px-2xl py-md flex items-center justify-between gap-lg">
+      <div class="flex items-center gap-xl">
+        <a href="#top" aria-label="Invenio Homes">
+          <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0NTQgMTEwLjciIGZpbGw9IiNGNkYxRTciPjxwYXRoIGQ9Ik0wLDU5di0xLjZjMi4yLDAsMy45LTAuMyw1LjEtMWMxLjItMC43LDItMS43LDIuNS0yLjljMC41LTEuMiwwLjgtMi42LDAuOS00LjFjMC4xLTEuNSwwLjEtMy4xLDAuMS00Ljd2LTIuMyBjMC0yLDAtNC40LDAuMS03LjNjMC0zLjEsMC4xLTYuMiwwLjEtOS40bDAtN2MwLTUuNS0wLjMtOS4zLTAuOC0xMS4zQzcuNSw2LDYuOSw0LjksNi4yLDQuMkM1LjQsMy41LDQuNSwzLDMuNSwyLjggQzIuNSwyLjUsMS4zLDIuNCwwLDIuNFYwLjloMjZ2MS41Yy0yLjEsMC0zLjksMC40LTUuMSwxLjFzLTIuMiwxLjktMi43LDMuNGMtMC41LDEuNi0wLjgsMy42LTAuOCw2LjF2MzMuOGMwLDIuNSwwLjMsNC41LDAuOCw2IGMwLjUsMS42LDEuNCwyLjcsMi43LDMuNHMzLDEuMSw1LjEsMS4xVjU5SDB6Ii8+PHBhdGggZD0iTTQzLjgsNTkuM3YtMS42aDAuNGM0LjUsMCw3LjMtNS4xLDguMy0xNS4yYzAuMy0yLjksMC40LTYuNSwwLjUtMTAuNmwwLjEtMi4yYzAuMiwxLjcsMC4zLDMuNywwLjUsNi4xIGMwLjEsMi4zLDAuMyw0LjgsMC41LDcuM2MwLjIsMi41LDAuNyw0LjksMS4zLDdjMC42LDIuMiwxLjYsNCwyLjgsNS4zYzEuMiwxLjQsMi45LDIuMSw1LjEsMi4ydjEuNkg0My44eiBNOTUuNyw1OS45TDY5LjksMjIuNiBjLTQuNS02LjgtOC4zLTExLjgtMTEuNS0xNS4yYy0zLjItMy40LTYtNS04LjUtNWgtMC41VjAuOGgxNy4ybDMwLDQzLjd2MTUuNEg5NS43eiBNOTYuOSwyNC40YzAuMS0yLjMsMC4zLTQuOCwwLjUtNy4zIGMwLjItMi41LDAuNy00LjgsMS4zLTdjMC42LTIuMiwxLjYtNCwyLjgtNS4zYzEuMi0xLjQsMi45LTIuMSw1LTIuMlYwLjlIODcuMXYxLjZoMC40YzQuNiwwLDcuMyw1LjEsOC4zLDE1LjIgYzAuMywyLjksMC41LDYuNCwwLjUsMTAuNWwwLjEsMi4xQzk2LjYsMjguNyw5Ni44LDI2LjcsOTYuOSwyNC40eiIvPjxwYXRoIGQ9Ik0xMzUuOCwxMWMtMS4xLTIuOS0yLjYtNS00LjMtNi40Yy0xLjctMS40LTMuNS0yLjEtNS4zLTIuMWgtMS44VjAuOWgyOHYxLjVoLTIuNmMtMS42LDAtMi45LDAuNC0zLjgsMS4xIGMtMS4yLDEtMS44LDIuMS0xLjgsMy4yYzAsMS4zLDAuMywyLjksMSw0LjdsMTQuNCwzNy45bC00LjIsOS44bC0xLjMsMC4xTDEzNS44LDExeiBNMTY5LjcsMjMuOGMxLTIuNiwyLTUuMiwzLTcuOCBjMC45LTIuNiwxLjQtNC41LDEuNC01LjdjMC0yLjMtMC42LTQuMi0xLjktNS42cy0zLTIuMS01LjMtMi4zVjAuOWgyMHYxLjVjLTEuOSwwLjMtMy42LDAuOS01LjEsMS45cy0yLjgsMi41LTQuMSw0LjQgYy0wLjQsMC43LTEuNCwyLjYtMi45LDUuNmMtMS41LDMtMyw2LTQuNSw5LjFzLTIuNSw1LjItMi45LDYuMkMxNjgsMjguMywxNjguNywyNi40LDE2OS43LDIzLjh6Ii8+PHBhdGggZD0iTTIwNC44LDU5LjJ2LTEuNWgxYzIsMCwzLjYtMC41LDQuNy0xLjRjMS4xLTEsMS45LTIuMiwyLjMtMy45YzAuNC0xLjYsMC42LTMuNCwwLjYtNS4zVjEyLjhjMC0yLTAuMi0zLjctMC42LTUuMyBjLTAuNC0xLjYtMS4yLTIuOS0yLjMtMy44Yy0xLjEtMS0yLjYtMS40LTQuNy0xLjRoLTFWMC43aDE3LjNsMCwyOS4zbDAsMjkuM0gyMDQuOHogTTI0NS4xLDQ1LjFjLTAuMy0zLjgtMS02LjgtMi04Ljkgcy0yLjctMy43LTQuNy00LjZjLTIuMS0wLjktNC43LTEuNC04LTEuNWM0LjgtMC4xLDguNS0xLjIsMTAuOS0zLjRjMi40LTIuMiwzLjctNi4xLDMuOC0xMS42aDAuOHYzMEgyNDUuMXogTTI1My43LDE5IGMtMC44LTQuNi0yLjItOC4xLTQuMS0xMC42cy00LjQtNC4zLTcuMy01LjRjLTIuOS0xLjEtNi4yLTEuOS05LjktMi40aDIyLjNWMTlIMjUzLjd6IE0yNTQuNyw0MC44aC0xYy0wLjgsNC42LTIuMiw4LjEtNC4xLDEwLjYgcy00LjQsNC4zLTcuMyw1LjRjLTIuOSwxLjEtNi4yLDEuOS05LjksMi40aDIyLjNWNDAuOHoiLz48cGF0aCBkPSJNMjcyLjUsNTkuM3YtMS42aDAuNGM0LjUsMCw3LjMtNS4xLDguMy0xNS4yYzAuMy0yLjksMC40LTYuNSwwLjUtMTAuNmwwLjEtMi4yYzAuMiwxLjcsMC4zLDMuNywwLjUsNi4xIGMwLjEsMi4zLDAuMyw0LjgsMC41LDcuM2MwLjIsMi41LDAuNyw0LjksMS4zLDdjMC42LDIuMiwxLjYsNCwyLjgsNS4zYzEuMiwxLjQsMi45LDIuMSw1LjEsMi4ydjEuNkgyNzIuNXogTTMyNC40LDU5LjlsLTI1LjgtMzcuMiBjLTQuNS02LjgtOC4zLTExLjgtMTEuNS0xNS4yYy0zLjItMy40LTYtNS04LjUtNWgtMC41VjAuOGgxNy4ybDMwLDQzLjd2MTUuNEgzMjQuNHogTTMyNS42LDI0LjRjMC4xLTIuMywwLjMtNC44LDAuNS03LjMgYzAuMi0yLjUsMC43LTQuOCwxLjMtN2MwLjYtMi4yLDEuNi00LDIuOC01LjNjMS4yLTEuNCwyLjktMi4xLDUtMi4yVjAuOWgtMTkuNHYxLjZoMC40YzQuNiwwLDcuMyw1LjEsOC4zLDE1LjIgYzAuMywyLjksMC41LDYuNCwwLjUsMTAuNWwwLjEsMi4xQzMyNS4zLDI4LjcsMzI1LjUsMjYuNywzMjUuNiwyNC40eiIvPjxwYXRoIGQ9Ik0zNTMuMSw1OXYtMS42YzIuMiwwLDMuOS0wLjMsNS4xLTFjMS4yLTAuNywyLTEuNywyLjUtMi45YzAuNS0xLjIsMC44LTIuNiwwLjktNC4xYzAuMS0xLjUsMC4xLTMuMSwwLjEtNC43di0yLjMgYzAtMiwwLTQuNCwwLjEtNy4zYzAtMy4xLDAuMS02LjIsMC4xLTkuNGwwLTdjMC01LjUtMC4zLTkuMy0wLjgtMTEuM2MtMC40LTEuNC0xLTIuNC0xLjctMy4xYy0wLjgtMC43LTEuNy0xLjItMi43LTEuNCBjLTEtMC4yLTIuMi0wLjQtMy41LTAuNFYwLjloMjZ2MS41Yy0yLjEsMC0zLjksMC40LTUuMSwxLjFzLTIuMiwxLjktMi43LDMuNGMtMC41LDEuNi0wLjgsMy42LTAuOCw2LjF2MzMuOGMwLDIuNSwwLjMsNC41LDAuOCw2IGMwLjUsMS42LDEuNCwyLjcsMi43LDMuNHMzLDEuMSw1LjEsMS4xVjU5SDM1My4xeiIvPjxwYXRoIGQ9Ik00MjIuNCw1OS40Yy01LjYsMC0xMC4yLTEuNC0xMy45LTQuMWMtMy44LTIuOC02LjctNi41LTguNi0xMUMzOTcuOSwzOS43LDM5NywzNSwzOTcsMzBjMC01LDEtOS43LDIuOS0xNC4zIGMxLjktNC42LDQuOC04LjIsOC41LTEwLjljMy44LTIuNyw4LjQtNC4xLDEzLjktNC4xaDAuNWMtMy4yLDAuNS02LDItOC4zLDQuM2MtMi40LDIuMy00LjEsNC45LTUuMSw3LjkgYy0xLjgsNS40LTIuNywxMS4xLTIuNywxNy4xczAuOSwxMS43LDIuNywxNy4yYzEuMSwzLDIuOCw1LjYsNS4xLDcuOWMyLjQsMi4zLDUuMSwzLjcsOC4zLDQuM0g0MjIuNHogTTQ0MC44LDU1LjMgYzMuOC0yLjgsNi43LTYuNSw4LjYtMTFzMi45LTkuMywyLjktMTQuM2MwLTUtMS05LjctMi45LTE0LjNzLTQuOC04LjItOC41LTEwLjljLTMuOC0yLjctOC40LTQuMS0xMy45LTQuMWgtMC41IGMzLjIsMC41LDYsMiw4LjMsNC4zYzIuNCwyLjMsNC4xLDQuOSw1LjEsNy45YzEuOCw1LjQsMi43LDExLjEsMi43LDE3LjFzLTAuOSwxMS43LTIuNywxNy4yYy0xLjEsMy0yLjgsNS42LTUuMSw3LjkgYy0yLjQsMi4zLTUuMSwzLjctOC4zLDQuM2gwLjRDNDMyLjQsNTkuNCw0MzcuMSw1OCw0NDAuOCw1NS4zeiIvPjxwYXRoIGQ9Ik0xNjYsNzcuN3YzMC43aC0yLjRWOTMuOWgtMjAuNXYxNC41aC0yLjRWNzcuN2gyLjR2MTQuMmgyMC41Vjc3LjdIMTY2eiIvPjxwYXRoIGQ9Ik0xOTcuMSw3Ny4zYzQuNSwwLDguNCwxLjUsMTEuNSw0LjZjMy4yLDMuMSw0LjcsNi44LDQuNywxMS4yYzAsNC40LTEuNiw4LjEtNC43LDExLjJjLTMuMiwzLjEtNyw0LjYtMTEuNSw0LjYgYy00LjUsMC04LjQtMS41LTExLjUtNC42Yy0zLjEtMy4xLTQuNy02LjgtNC43LTExLjJjMC00LjQsMS42LTguMSw0LjctMTEuMkMxODguNyw3OC45LDE5Mi41LDc3LjMsMTk3LjEsNzcuM3ogTTE5Ny4yLDEwNi42IGMzLjgsMCw3LTEuMyw5LjctMy45YzIuNi0yLjYsMy45LTUuOCwzLjktOS42YzAtMy44LTEuMy03LTMuOS05LjZjLTIuNi0yLjYtNS45LTMuOS05LjctMy45Yy0zLjgsMC03LjEsMS4zLTkuNywzLjkgYy0yLjcsMi42LTQsNS44LTQsOS42YzAsMy44LDEuMyw3LDQsOS42QzE5MC4xLDEwNS4zLDE5My4zLDEwNi42LDE5Ny4yLDEwNi42eiIvPjxwYXRoIGQ9Ik0yNDIuMiw5MmwxMS43LTE0LjNoMi40djMwLjdoLTIuNFY4MS4ybC0xMS43LDE0LjNsLTExLjctMTQuM3YyNy4yaC0yLjRWNzcuN2gyLjRMMjQyLjIsOTJ6Ii8+PHBhdGggZD0iTTI4OS4xLDc3Ljd2MmgtMTQuNFY5MmgxNHYyaC0xNHYxMi41aDE0Ljd2MmgtMTcuMVY3Ny43SDI4OS4xeiIvPjxwYXRoIGQ9Ik0zMTcuOCw3OS4zdjIuNmMtMi43LTEuNi01LTIuNC02LjktMi40Yy0xLjgsMC0zLjQsMC42LTQuNiwxLjdjLTEuMiwxLjEtMS45LDIuNS0xLjksNC4yYzAsMS4yLDAuNCwyLjMsMS4xLDMuMiBzMi4zLDEuOSw0LjYsMi43czQsMS42LDUuMSwyLjJzMiwxLjQsMi43LDIuNXMxLjEsMi42LDEuMSw0LjNjMCwyLjQtMC45LDQuNC0yLjYsNmMtMS43LDEuNi0zLjgsMi40LTYuMywyLjQgYy0yLjUsMC01LjItMC45LTcuOS0yLjd2LTIuOGMzLDIuMiw1LjYsMy4zLDcuNywzLjNjMS44LDAsMy40LTAuNiw0LjYtMS44YzEuMy0xLjIsMS45LTIuNiwxLjktNC4zYzAtMS4zLTAuNC0yLjUtMS4yLTMuNSBjLTAuOC0xLTIuNC0yLTQuNy0yLjljLTIuNC0wLjktNC4xLTEuNi01LjEtMi4yYy0xLTAuNi0xLjktMS40LTIuNi0yLjRjLTAuNy0xLTEuMS0yLjQtMS4xLTRjMC0yLjMsMC45LTQuMiwyLjYtNS44IGMxLjctMS42LDMuOC0yLjQsNi4yLTIuNEMzMTMuMSw3Ny4zLDMxNS41LDc4LDMxNy44LDc5LjN6Ii8+PC9zdmc+" alt="Invenio Homes" class="h-7 w-auto">
+        </a>
+        <div class="hidden xl:flex items-center gap-sm border-l border-sea-2 pl-xl">
+          <span class="w-2 h-2 rounded-full bg-clay-soft inline-block"></span>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase text-sand tabular-nums">PORTAL 2.0 · 990 LIVE CALENDARS</span>
+        </div>
+      </div>
+
+      <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-xl">
+        <a href="#matrix" class="font-mono text-mono-sm uppercase text-sand hover:text-on-sea transition-colors duration-state-change">01 / Portfolio</a>
+        <a href="#invenio-2" class="font-mono text-mono-sm uppercase text-sand hover:text-on-sea transition-colors duration-state-change">02 / Platform &amp; AI</a>
+        <a href="#sales" class="font-mono text-mono-sm uppercase text-sand hover:text-on-sea transition-colors duration-state-change">03 / Sales</a>
+        <a href="#ground" class="font-mono text-mono-sm uppercase text-sand hover:text-on-sea transition-colors duration-state-change">04 / Ibiza Desk</a>
+      </nav>
+
+      <div class="flex items-center gap-md">
+        <a href="#owners" class="hidden sm:inline-block font-mono text-mono-sm uppercase text-sand hover:text-on-sea">Owners</a>
+        <a href="#portal" class="bg-bone text-on-bone px-lg py-sm rounded-xs uppercase hover:bg-clay hover:text-on-clay transition-colors duration-state-change">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Agent Login</span>
+        </a>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1">
+
+      <!-- Hero: Architectural Intelligence + Live Offer Query Bar -->
+      <section class="border-b border-sea-2 px-lg lg:px-2xl py-2xl">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-xl lg:gap-2xl items-center">
+
+          <!-- Left Command Thesis (6 cols) -->
+          <div class="lg:col-span-6 flex flex-col gap-xl">
+            <div class="flex items-center gap-md">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase text-clay-soft">B2B VILLA INFRASTRUCTURE</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-sand">IBZ · FOR · JMK · DPS</span>
+            </div>
+
+            <h1 data-design-text-token="display-lg" class="font-display text-display-lg-mobile lg:text-display-lg text-on-sea text-balance">
+              990 vetted villas.<br>Live net rates &amp; client offers in clicks.
+            </h1>
+
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-sand max-w-prose text-pretty">
+              Built by people who rent villas every day. Search verified availability across four islands, generate white-label client offers, and rely on our Santa Eulària team on the ground.
+            </p>
+
+            <!-- Precision B2B Quick-Search / Offer Bar -->
+            <div class="bg-ink border border-sea-2 p-md rounded-xs grid grid-cols-1 sm:grid-cols-4 gap-md items-end">
+              <div class="flex flex-col gap-xs">
+                <label for="c-island" class="font-mono text-mono-sm uppercase text-sand">Island</label>
+                <select id="c-island" class="bg-sea-2 border border-sea-2 text-on-sea font-body text-body-md rounded-xs px-sm py-sm focus:border-clay-soft focus:ring-0">
+                  <option>Ibiza (742)</option>
+                  <option>Formentera (64)</option>
+                  <option>Mykonos (112)</option>
+                  <option>Bali (72)</option>
+                </select>
+              </div>
+              <div class="flex flex-col gap-xs">
+                <label for="c-beds" class="font-mono text-mono-sm uppercase text-sand">Bedrooms</label>
+                <select id="c-beds" class="bg-sea-2 border border-sea-2 text-on-sea font-body text-body-md rounded-xs px-sm py-sm focus:border-clay-soft focus:ring-0">
+                  <option>4+ bedrooms</option>
+                  <option>5+ bedrooms</option>
+                  <option>6+ bedrooms</option>
+                </select>
+              </div>
+              <div class="flex flex-col gap-xs">
+                <label for="c-mode" class="font-mono text-mono-sm uppercase text-sand">Output</label>
+                <select id="c-mode" class="bg-sea-2 border border-sea-2 text-on-sea font-body text-body-md rounded-xs px-sm py-sm focus:border-clay-soft focus:ring-0">
+                  <option>Agency White-Label</option>
+                  <option>Net Rate Sheet</option>
+                </select>
+              </div>
+              <a href="#portal" class="bg-clay text-on-clay px-md py-sm rounded-xs text-center uppercase hover:bg-bone hover:text-on-bone transition-colors duration-state-change">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Search</span>
+              </a>
+            </div>
+
+            <!-- Telemetry Strip -->
+            <div class="grid grid-cols-3 gap-lg pt-md border-t border-sea-2">
+              <div>
+                <span data-design-text-token="headline-md" class="block font-headline text-headline-md text-on-sea tabular-nums">2,788</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase text-sand">Registered agents</span>
+              </div>
+              <div>
+                <span data-design-text-token="headline-md" class="block font-headline text-headline-md text-on-sea tabular-nums">50+</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase text-sand">Offers sent / day</span>
+              </div>
+              <div>
+                <span data-design-text-token="headline-md" class="block font-headline text-headline-md text-on-sea tabular-nums">100%</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase text-sand">In-person vetted</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Framed Architectural Plate with Monospace Telemetry (6 cols) -->
+          <div class="lg:col-span-6 flex flex-col gap-sm">
+            <div class="relative overflow-hidden border border-sea-2">
+              <img src="/assets/img/villa-can-ariel.webp" alt="A villa above the sea in Ibiza" class="w-full h-[440px] lg:h-[520px] object-cover">
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-sm bg-ink border border-sea-2 px-md py-sm">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-sand">REF: IBZ-1461-E · CAP MARTINET</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-clay-soft">CALENDAR: VERIFIED TODAY</span>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Interactive Split-Pane Portfolio Matrix on Bone -->
+      <section id="matrix" class="bg-bone text-on-bone px-lg lg:px-2xl py-2xl lg:py-3xl border-b border-sand">
+        <div class="flex flex-wrap items-end justify-between gap-md mb-2xl">
+          <div>
+            <span data-design-text-token="mono-sm" class="block font-mono text-mono-sm uppercase text-clay mb-xs">01 / LIVE PORTFOLIO INDEX</span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-bone">Inspect a vetted dossier</h2>
+          </div>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-muted">Select a residence to inspect specifications</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-xl items-start">
+          <!-- Left Specification Rows (6 cols) -->
+          <div class="lg:col-span-6 border-t border-sand flex flex-col">
+            <button type="button" data-title="Can Nemo" data-area="Cap Martinet · Ibiza" data-specs="6 bedrooms · 5 baths · sleeps 12" data-licence="ETV-1461-E" data-desc="A modern estate in acres of gardens at Cap Martinet, with sea views across to Formentera." data-img="../../images/card-can-nemo.webp" class="dossier-row text-left py-lg px-md border-b border-sand bg-bone-2 hover:bg-sand/40 transition-colors duration-state-change flex items-center justify-between gap-md">
+              <div>
+                <span data-design-text-token="mono-sm" class="block font-mono text-mono-sm text-clay">ETV-1461-E · CAP MARTINET</span>
+                <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-bone">Can Nemo</span>
+              </div>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-muted tabular-nums">6 BD · 12 GUESTS →</span>
+            </button>
+
+            <button type="button" data-title="Villa Marielle" data-area="San José · Ibiza" data-specs="5 bedrooms · 5 baths · sleeps 10" data-licence="ETV-2077-E" data-desc="Gardens of palms and pines near Cala Jondal, with a long infinity pool and a padel court." data-img="../../images/card-villa-marielle.webp" class="dossier-row text-left py-lg px-md border-b border-sand hover:bg-sand/40 transition-colors duration-state-change flex items-center justify-between gap-md">
+              <div>
+                <span data-design-text-token="mono-sm" class="block font-mono text-mono-sm text-muted">ETV-2077-E · SAN JOSÉ</span>
+                <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-bone">Villa Marielle</span>
+              </div>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-muted tabular-nums">5 BD · 10 GUESTS →</span>
+            </button>
+
+            <button type="button" data-title="Villa Shiva" data-area="Can Rimbau · Ibiza" data-specs="4 bedrooms · 4 baths · sleeps 8" data-licence="ETV-1911-E" data-desc="A refurbished villa above Ibiza Town, with views over Dalt Vila to Formentera." data-img="../../images/card-villa-shiva.webp" class="dossier-row text-left py-lg px-md border-b border-sand hover:bg-sand/40 transition-colors duration-state-change flex items-center justify-between gap-md">
+              <div>
+                <span data-design-text-token="mono-sm" class="block font-mono text-mono-sm text-muted">ETV-1911-E · CAN RIMBAU</span>
+                <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-bone">Villa Shiva</span>
+              </div>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-muted tabular-nums">4 BD · 8 GUESTS →</span>
+            </button>
+          </div>
+
+          <!-- Right Active Dossier Preview (6 cols) -->
+          <div class="lg:col-span-6 bg-bone-2 border border-sand p-lg flex flex-col gap-md">
+            <img id="dossier-img" src="/assets/img/card-can-nemo.webp" alt="Can Nemo" class="w-full h-[320px] object-cover">
+            <div class="flex items-center justify-between border-b border-sand pb-sm">
+              <span id="dossier-area" data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-clay">Cap Martinet · Ibiza</span>
+              <span id="dossier-licence" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-muted">ETV-1461-E</span>
+            </div>
+            <h3 id="dossier-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-bone">Can Nemo</h3>
+            <p id="dossier-desc" data-design-text-token="body-md" class="font-body text-body-md text-muted">
+              A modern estate in acres of gardens at Cap Martinet, with sea views across to Formentera.
+            </p>
+            <div class="flex items-center justify-between pt-sm border-t border-sand">
+              <span id="dossier-specs" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-bone tabular-nums">6 bedrooms · 5 baths · sleeps 12</span>
+              <a href="#portal" class="bg-ink text-on-ink px-lg py-sm rounded-xs uppercase hover:bg-clay transition-colors duration-state-change">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Generate offer</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Invenio 2.0 & Sales Intelligence Bento on Ink -->
+      <section id="invenio-2" class="bg-ink text-on-ink px-lg lg:px-2xl py-2xl lg:py-3xl border-b border-sea-2">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-xl mb-2xl items-end">
+          <div class="lg:col-span-7">
+            <span data-design-text-token="mono-sm" class="block font-mono text-mono-sm uppercase text-clay-soft mb-xs">02 / INVENIO 2.0 ARCHITECTURE</span>
+            <h2 data-design-text-token="display-lg" class="font-display text-display-lg-mobile lg:text-display-lg text-on-ink">
+              Built on the island, engineered for speed
+            </h2>
+          </div>
+          <div class="lg:col-span-5 lg:text-right">
+            <p data-design-text-token="body-md" class="font-body text-body-md text-sand text-balance">
+              A rebuilt rental portal, an integrated sales arm, and dedicated AI agents working alongside our Ibiza desk.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-lg">
+          <div class="border border-sea-2 bg-sea p-xl flex flex-col justify-between gap-lg">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase text-clay-soft">MODULE 01 · PORTAL</span>
+            <div>
+              <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-sea mb-sm">White-label client offers</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-sand">Faster search across 990 villas, live net pricing, and client offers formatted in your own agency’s identity.</p>
+            </div>
+          </div>
+
+          <div class="border border-sea-2 bg-sea p-xl flex flex-col justify-between gap-lg">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase text-clay-soft">MODULE 02 · SALES</span>
+            <div>
+              <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-sea mb-sm">Invenio Homes Sales</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-sand">Public and off-market Ibiza homes checked for registry note, title deed, and tourist licence before a buyer views.</p>
+            </div>
+          </div>
+
+          <div class="border border-sea-2 bg-sea p-xl flex flex-col justify-between gap-lg">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase text-clay-soft">MODULE 03 · AI AGENTS</span>
+            <div>
+              <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-sea mb-sm">24/7 Portfolio Assistants</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-sand">Dedicated AI agents that match client briefs to vetted houses, prepare offers, and answer inquiries day and night.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Ground Team & Sales Split -->
+      <section id="sales" class="bg-bone-2 text-on-bone-2 px-lg lg:px-2xl py-2xl">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-xl items-center">
+          <div class="lg:col-span-6 overflow-hidden">
+            <img src="/assets/img/office-team.webp" alt="Invenio Homes team in Santa Eulària office" class="w-full h-[360px] object-cover">
+          </div>
+          <div class="lg:col-span-6 flex flex-col gap-md">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase text-clay">03 / SANTA EULÀRIA DESK</span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-bone-2">Technology backed by people in Ibiza</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-muted max-w-prose">
+              C. San Lorenzo y Molins de Rei, 12 · 07840 Santa Eulària des Riu, Ibiza. Every rental and sale is supported by account managers who hold the keys and know the neighbours.
+            </p>
+            <div class="flex flex-wrap gap-md pt-sm">
+              <a href="#portal" class="bg-ink text-on-ink px-lg py-md rounded-xs uppercase hover:bg-clay transition-colors duration-state-change">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Create agent account</span>
+              </a>
+              <a href="#sales-link" class="border border-ink text-on-bone-2 px-lg py-md rounded-xs uppercase hover:bg-ink hover:text-on-ink transition-colors duration-state-change">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Explore Sales</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Precision Footer -->
+    <footer id="ground" class="bg-ink text-on-ink px-lg lg:px-2xl py-lg border-t border-sea-2 flex flex-wrap items-center justify-between gap-md">
+      <div class="flex items-center gap-lg">
+        <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0NTQgMTEwLjciIGZpbGw9IiNGNkYxRTciPjxwYXRoIGQ9Ik0wLDU5di0xLjZjMi4yLDAsMy45LTAuMyw1LjEtMWMxLjItMC43LDItMS43LDIuNS0yLjljMC41LTEuMiwwLjgtMi42LDAuOS00LjFjMC4xLTEuNSwwLjEtMy4xLDAuMS00Ljd2LTIuMyBjMC0yLDAtNC40LDAuMS03LjNjMC0zLjEsMC4xLTYuMiwwLjEtOS40bDAtN2MwLTUuNS0wLjMtOS4zLTAuOC0xMS4zQzcuNSw2LDYuOSw0LjksNi4yLDQuMkM1LjQsMy41LDQuNSwzLDMuNSwyLjggQzIuNSwyLjUsMS4zLDIuNCwwLDIuNFYwLjloMjZ2MS41Yy0yLjEsMC0zLjksMC40LTUuMSwxLjFzLTIuMiwxLjktMi43LDMuNGMtMC41LDEuNi0wLjgsMy42LTAuOCw2LjF2MzMuOGMwLDIuNSwwLjMsNC41LDAuOCw2IGMwLjUsMS42LDEuNCwyLjcsMi43LDMuNHMzLDEuMSw1LjEsMS4xVjU5SDB6Ii8+PHBhdGggZD0iTTQzLjgsNTkuM3YtMS42aDAuNGM0LjUsMCw3LjMtNS4xLDguMy0xNS4yYzAuMy0yLjksMC40LTYuNSwwLjUtMTAuNmwwLjEtMi4yYzAuMiwxLjcsMC4zLDMuNywwLjUsNi4xIGMwLjEsMi4zLDAuMyw0LjgsMC41LDcuM2MwLjIsMi41LDAuNyw0LjksMS4zLDdjMC42LDIuMiwxLjYsNCwyLjgsNS4zYzEuMiwxLjQsMi45LDIuMSw1LjEsMi4ydjEuNkg0My44eiBNOTUuNyw1OS45TDY5LjksMjIuNiBjLTQuNS02LjgtOC4zLTExLjgtMTEuNS0xNS4yYy0zLjItMy40LTYtNS04LjUtNWgtMC41VjAuOGgxNy4ybDMwLDQzLjd2MTUuNEg5NS43eiBNOTYuOSwyNC40YzAuMS0yLjMsMC4zLTQuOCwwLjUtNy4zIGMwLjItMi41LDAuNy00LjgsMS4zLTdjMC42LTIuMiwxLjYtNCwyLjgtNS4zYzEuMi0xLjQsMi45LTIuMSw1LTIuMlYwLjlIODcuMXYxLjZoMC40YzQuNiwwLDcuMyw1LjEsOC4zLDE1LjIgYzAuMywyLjksMC41LDYuNCwwLjUsMTAuNWwwLjEsMi4xQzk2LjYsMjguNyw5Ni44LDI2LjcsOTYuOSwyNC40eiIvPjxwYXRoIGQ9Ik0xMzUuOCwxMWMtMS4xLTIuOS0yLjYtNS00LjMtNi40Yy0xLjctMS40LTMuNS0yLjEtNS4zLTIuMWgtMS44VjAuOWgyOHYxLjVoLTIuNmMtMS42LDAtMi45LDAuNC0zLjgsMS4xIGMtMS4yLDEtMS44LDIuMS0xLjgsMy4yYzAsMS4zLDAuMywyLjksMSw0LjdsMTQuNCwzNy45bC00LjIsOS44bC0xLjMsMC4xTDEzNS44LDExeiBNMTY5LjcsMjMuOGMxLTIuNiwyLTUuMiwzLTcuOCBjMC45LTIuNiwxLjQtNC41LDEuNC01LjdjMC0yLjMtMC42LTQuMi0xLjktNS42cy0zLTIuMS01LjMtMi4zVjAuOWgyMHYxLjVjLTEuOSwwLjMtMy42LDAuOS01LjEsMS45cy0yLjgsMi41LTQuMSw0LjQgYy0wLjQsMC43LTEuNCwyLjYtMi45LDUuNmMtMS41LDMtMyw2LTQuNSw5LjFzLTIuNSw1LjItMi45LDYuMkMxNjgsMjguMywxNjguNywyNi40LDE2OS43LDIzLjh6Ii8+PHBhdGggZD0iTTIwNC44LDU5LjJ2LTEuNWgxYzIsMCwzLjYtMC41LDQuNy0xLjRjMS4xLTEsMS45LTIuMiwyLjMtMy45YzAuNC0xLjYsMC42LTMuNCwwLjYtNS4zVjEyLjhjMC0yLTAuMi0zLjctMC42LTUuMyBjLTAuNC0xLjYtMS4yLTIuOS0yLjMtMy44Yy0xLjEtMS0yLjYtMS40LTQuNy0xLjRoLTFWMC43aDE3LjNsMCwyOS4zbDAsMjkuM0gyMDQuOHogTTI0NS4xLDQ1LjFjLTAuMy0zLjgtMS02LjgtMi04Ljkgcy0yLjctMy43LTQuNy00LjZjLTIuMS0wLjktNC43LTEuNC04LTEuNWM0LjgtMC4xLDguNS0xLjIsMTAuOS0zLjRjMi40LTIuMiwzLjctNi4xLDMuOC0xMS42aDAuOHYzMEgyNDUuMXogTTI1My43LDE5IGMtMC44LTQuNi0yLjItOC4xLTQuMS0xMC42cy00LjQtNC4zLTcuMy01LjRjLTIuOS0xLjEtNi4yLTEuOS05LjktMi40aDIyLjNWMTlIMjUzLjd6IE0yNTQuNyw0MC44aC0xYy0wLjgsNC42LTIuMiw4LjEtNC4xLDEwLjYgcy00LjQsNC4zLTcuMyw1LjRjLTIuOSwxLjEtNi4yLDEuOS05LjksMi40aDIyLjNWNDAuOHoiLz48cGF0aCBkPSJNMjcyLjUsNTkuM3YtMS42aDAuNGM0LjUsMCw3LjMtNS4xLDguMy0xNS4yYzAuMy0yLjksMC40LTYuNSwwLjUtMTAuNmwwLjEtMi4yYzAuMiwxLjcsMC4zLDMuNywwLjUsNi4xIGMwLjEsMi4zLDAuMyw0LjgsMC41LDcuM2MwLjIsMi41LDAuNyw0LjksMS4zLDdjMC42LDIuMiwxLjYsNCwyLjgsNS4zYzEuMiwxLjQsMi45LDIuMSw1LjEsMi4ydjEuNkgyNzIuNXogTTMyNC40LDU5LjlsLTI1LjgtMzcuMiBjLTQuNS02LjgtOC4zLTExLjgtMTEuNS0xNS4yYy0zLjItMy40LTYtNS04LjUtNWgtMC41VjAuOGgxNy4ybDMwLDQzLjd2MTUuNEgzMjQuNHogTTMyNS42LDI0LjRjMC4xLTIuMywwLjMtNC44LDAuNS03LjMgYzAuMi0yLjUsMC43LTQuOCwxLjMtN2MwLjYtMi4yLDEuNi00LDIuOC01LjNjMS4yLTEuNCwyLjktMi4xLDUtMi4yVjAuOWgtMTkuNHYxLjZoMC40YzQuNiwwLDcuMyw1LjEsOC4zLDE1LjIgYzAuMywyLjksMC41LDYuNCwwLjUsMTAuNWwwLjEsMi4xQzMyNS4zLDI4LjcsMzI1LjUsMjYuNywzMjUuNiwyNC40eiIvPjxwYXRoIGQ9Ik0zNTMuMSw1OXYtMS42YzIuMiwwLDMuOS0wLjMsNS4xLTFjMS4yLTAuNywyLTEuNywyLjUtMi45YzAuNS0xLjIsMC44LTIuNiwwLjktNC4xYzAuMS0xLjUsMC4xLTMuMSwwLjEtNC43di0yLjMgYzAtMiwwLTQuNCwwLjEtNy4zYzAtMy4xLDAuMS02LjIsMC4xLTkuNGwwLTdjMC01LjUtMC4zLTkuMy0wLjgtMTEuM2MtMC40LTEuNC0xLTIuNC0xLjctMy4xYy0wLjgtMC43LTEuNy0xLjItMi43LTEuNCBjLTEtMC4yLTIuMi0wLjQtMy41LTAuNFYwLjloMjZ2MS41Yy0yLjEsMC0zLjksMC40LTUuMSwxLjFzLTIuMiwxLjktMi43LDMuNGMtMC41LDEuNi0wLjgsMy42LTAuOCw2LjF2MzMuOGMwLDIuNSwwLjMsNC41LDAuOCw2IGMwLjUsMS42LDEuNCwyLjcsMi43LDMuNHMzLDEuMSw1LjEsMS4xVjU5SDM1My4xeiIvPjxwYXRoIGQ9Ik00MjIuNCw1OS40Yy01LjYsMC0xMC4yLTEuNC0xMy45LTQuMWMtMy44LTIuOC02LjctNi41LTguNi0xMUMzOTcuOSwzOS43LDM5NywzNSwzOTcsMzBjMC01LDEtOS43LDIuOS0xNC4zIGMxLjktNC42LDQuOC04LjIsOC41LTEwLjljMy44LTIuNyw4LjQtNC4xLDEzLjktNC4xaDAuNWMtMy4yLDAuNS02LDItOC4zLDQuM2MtMi40LDIuMy00LjEsNC45LTUuMSw3LjkgYy0xLjgsNS40LTIuNywxMS4xLTIuNywxNy4xczAuOSwxMS43LDIuNywxNy4yYzEuMSwzLDIuOCw1LjYsNS4xLDcuOWMyLjQsMi4zLDUuMSwzLjcsOC4zLDQuM0g0MjIuNHogTTQ0MC44LDU1LjMgYzMuOC0yLjgsNi43LTYuNSw4LjYtMTFzMi45LTkuMywyLjktMTQuM2MwLTUtMS05LjctMi45LTE0LjNzLTQuOC04LjItOC41LTEwLjljLTMuOC0yLjctOC40LTQuMS0xMy45LTQuMWgtMC41IGMzLjIsMC41LDYsMiw4LjMsNC4zYzIuNCwyLjMsNC4xLDQuOSw1LjEsNy45YzEuOCw1LjQsMi43LDExLjEsMi43LDE3LjFzLTAuOSwxMS43LTIuNywxNy4yYy0xLjEsMy0yLjgsNS42LTUuMSw3LjkgYy0yLjQsMi4zLTUuMSwzLjctOC4zLDQuM2gwLjRDNDMyLjQsNTkuNCw0MzcuMSw1OCw0NDAuOCw1NS4zeiIvPjxwYXRoIGQ9Ik0xNjYsNzcuN3YzMC43aC0yLjRWOTMuOWgtMjAuNXYxNC41aC0yLjRWNzcuN2gyLjR2MTQuMmgyMC41Vjc3LjdIMTY2eiIvPjxwYXRoIGQ9Ik0xOTcuMSw3Ny4zYzQuNSwwLDguNCwxLjUsMTEuNSw0LjZjMy4yLDMuMSw0LjcsNi44LDQuNywxMS4yYzAsNC40LTEuNiw4LjEtNC43LDExLjJjLTMuMiwzLjEtNyw0LjYtMTEuNSw0LjYgYy00LjUsMC04LjQtMS41LTExLjUtNC42Yy0zLjEtMy4xLTQuNy02LjgtNC43LTExLjJjMC00LjQsMS42LTguMSw0LjctMTEuMkMxODguNyw3OC45LDE5Mi41LDc3LjMsMTk3LjEsNzcuM3ogTTE5Ny4yLDEwNi42IGMzLjgsMCw3LTEuMyw5LjctMy45YzIuNi0yLjYsMy45LTUuOCwzLjktOS42YzAtMy44LTEuMy03LTMuOS05LjZjLTIuNi0yLjYtNS45LTMuOS05LjctMy45Yy0zLjgsMC03LjEsMS4zLTkuNywzLjkgYy0yLjcsMi42LTQsNS44LTQsOS42YzAsMy44LDEuMyw3LDQsOS42QzE5MC4xLDEwNS4zLDE5My4zLDEwNi42LDE5Ny4yLDEwNi42eiIvPjxwYXRoIGQ9Ik0yNDIuMiw5MmwxMS43LTE0LjNoMi40djMwLjdoLTIuNFY4MS4ybC0xMS43LDE0LjNsLTExLjctMTQuM3YyNy4yaC0yLjRWNzcuN2gyLjRMMjQyLjIsOTJ6Ii8+PHBhdGggZD0iTTI4OS4xLDc3Ljd2MmgtMTQuNFY5MmgxNHYyaC0xNHYxMi41aDE0Ljd2MmgtMTcuMVY3Ny43SDI4OS4xeiIvPjxwYXRoIGQ9Ik0zMTcuOCw3OS4zdjIuNmMtMi43LTEuNi01LTIuNC02LjktMi40Yy0xLjgsMC0zLjQsMC42LTQuNiwxLjdjLTEuMiwxLjEtMS45LDIuNS0xLjksNC4yYzAsMS4yLDAuNCwyLjMsMS4xLDMuMiBzMi4zLDEuOSw0LjYsMi43czQsMS42LDUuMSwyLjJzMiwxLjQsMi43LDIuNXMxLjEsMi42LDEuMSw0LjNjMCwyLjQtMC45LDQuNC0yLjYsNmMtMS43LDEuNi0zLjgsMi40LTYuMywyLjQgYy0yLjUsMC01LjItMC45LTcuOS0yLjd2LTIuOGMzLDIuMiw1LjYsMy4zLDcuNywzLjNjMS44LDAsMy40LTAuNiw0LjYtMS44YzEuMy0xLjIsMS45LTIuNiwxLjktNC4zYzAtMS4zLTAuNC0yLjUtMS4yLTMuNSBjLTAuOC0xLTIuNC0yLTQuNy0yLjljLTIuNC0wLjktNC4xLTEuNi01LjEtMi4yYy0xLTAuNi0xLjktMS40LTIuNi0yLjRjLTAuNy0xLTEuMS0yLjQtMS4xLTRjMC0yLjMsMC45LTQuMiwyLjYtNS44IGMxLjctMS42LDMuOC0yLjQsNi4yLTIuNEMzMTMuMSw3Ny4zLDMxNS41LDc4LDMxNy44LDc5LjN6Ii8+PC9zdmc+" alt="Invenio Homes" class="h-6 w-auto">
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-sand">GOIBE766172/2024 · IBIZA · FORMENTERA · MYKONOS · BALI</span>
+      </div>
+      <div class="flex items-center gap-lg">
+        <a href="mailto:find@inveniohomes.com" class="font-mono text-mono-sm text-sand hover:text-on-ink">find@inveniohomes.com</a>
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-sand">© 2026 Invenio Homes</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    document.querySelectorAll('.dossier-row').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.dossier-row').forEach(b => b.classList.remove('bg-bone-2'));
+        btn.classList.add('bg-bone-2');
+        document.getElementById('dossier-img').src = btn.dataset.img;
+        document.getElementById('dossier-title').textContent = btn.dataset.title;
+        document.getElementById('dossier-area').textContent = btn.dataset.area;
+        document.getElementById('dossier-specs').textContent = btn.dataset.specs;
+        document.getElementById('dossier-licence').textContent = btn.dataset.licence;
+        document.getElementById('dossier-desc').textContent = btn.dataset.desc;
+      });
+    });
+  </script>
+
+
+</body></html>
