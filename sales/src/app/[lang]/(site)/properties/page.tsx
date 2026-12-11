@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { publicListings } from "@/lib/data";
 import { MUST_HAVES } from "@/lib/rules";
-import { fmt, href, isLang, type Lang } from "@/lib/i18n";
+import { href, isLang, type Lang } from "@/lib/i18n";
 import { getDict } from "@/lib/i18n/translate";
 import { DbNotice, ExpertCard, Icon, isPlot, ListingRow, SiteFooter, SiteHeader } from "@/components/site";
 import { BriefForm } from "@/components/brief-form";
@@ -20,8 +20,6 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const t = await getDict(L((await params).lang));
   return { title: t.list.title };
 }
-
-const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 
 export default async function Properties({ params, searchParams }: { params: Params; searchParams: SP }) {
   const lang = L((await params).lang);
@@ -53,8 +51,6 @@ export default async function Properties({ params, searchParams }: { params: Par
   );
   if (sort === "price-desc") list = [...list].sort((a, b) => (b.askingPrice ?? 0) - (a.askingPrice ?? 0));
   else if (sort === "new") list = [...list].sort((a, b) => (b.updatedAt ?? "").localeCompare(a.updatedAt ?? ""));
-  const updated = all.map((l) => l.updatedAt ?? "").sort().at(-1);
-  const updatedLabel = updated ? `${MONTHS[new Date(updated).getUTCMonth()]} ${new Date(updated).getUTCFullYear()}` : null;
   const Li = t.list;
 
   return (
@@ -68,11 +64,6 @@ export default async function Properties({ params, searchParams }: { params: Par
                 <p className="eyebrow">{Li.eyebrow}</p>
                 <h1>{Li.title}</h1>
                 <p className="lede">{Li.lead}</p>
-              </div>
-              <div className="page-head__meta">
-                {res.ok ? <span><strong>{list.length}</strong> {fmt(Li.ofShown, { total: all.length })}</span> : null}
-                <span>{Li.addressesShort}</span>
-                {updatedLabel ? <span>{fmt(Li.updated, { month: updatedLabel })}</span> : null}
               </div>
             </div>
           </div>

@@ -68,11 +68,9 @@ export async function SiteHeader({ t, lang, current, home }: { t: Dict; lang: La
         <div className="site-header__inner">
           <Link className="brand" href={href(lang, "/")} aria-label={t.nav.homeAria}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img className="brand__logo brand__logo--dark" src="/assets/img/invenio-logo.svg" alt="Invenio Homes" width="454" height="111" />
+            <img className="brand__logo brand__logo--dark" src="/assets/img/invenio-sales-logo.svg" alt="Invenio Sales" width="454" height="111" />
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img className="brand__logo brand__logo--light" src="/assets/img/invenio-logo-light.svg" alt="" aria-hidden="true" width="454" height="111" />
-            <span className="brand__rule" aria-hidden="true" />
-            <span className="brand__tag">{t.nav.sales}</span>
+            <img className="brand__logo brand__logo--light" src="/assets/img/invenio-sales-logo-light.svg" alt="" aria-hidden="true" width="454" height="111" />
           </Link>
           <nav className="nav" aria-label="Primary"><ul>{links}</ul></nav>
           <div className="header-actions">
@@ -120,8 +118,7 @@ export function SiteFooter({ t, lang, home }: { t: Dict; lang: Lang; home?: bool
           <div>
             <div className="footer-brand__mark">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img className="footer-logo footer-logo--light" src="/assets/img/invenio-logo-light.svg" alt="Invenio Homes" width="454" height="111" />
-              <span className="brand__tag">{t.nav.sales}</span>
+              <img className="footer-logo footer-logo--light" src="/assets/img/invenio-sales-logo-light.svg" alt="Invenio Sales" width="454" height="111" />
             </div>
             <h2 className="footer-headline">{t.footer.headline}</h2>
             <p className="footer-note">{t.footer.note}</p>

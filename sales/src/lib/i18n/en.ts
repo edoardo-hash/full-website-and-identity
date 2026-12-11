@@ -137,8 +137,9 @@ export const EN = {
     privateLead: "Many owners sell privately, to registered buyers only. Tell us what you are looking for and we will show you what fits, public or not.",
   },
   list: {
-    eyebrow: "Properties for sale",
-    title: "Villas for sale in Ibiza",
+    // The label above the title no longer repeats it (Edo, 11 Dec 2026: "properties for sale and then villas for sale").
+    eyebrow: "Invenio Homes · Sales",
+    title: "Properties for sale in Ibiza",
     lead: "A small, checked collection, and a private list we only share after the owner has confirmed you.",
     count: "{shown} of {total} homes shown.",
     ofShown: "of {total} shown",
