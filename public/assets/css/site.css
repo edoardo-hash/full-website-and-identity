@@ -2236,8 +2236,17 @@ body[data-hero] .site-header:not(.is-stuck) .header-destinations { opacity: 0.82
    on the slide that comes in. Without JavaScript only the first photo shows, exactly as before. */
 .hero-slide { position: absolute; inset: 0; opacity: 0; transition: opacity 1.4s var(--ease); }
 .hero-slide.is-active { opacity: 1; }
-.hero__media .hero-slide img { animation: none; }
-.hero__media .hero-slide.is-active img { animation: heroDrift 22s ease-out both; }
+/* Each photo moves like a slow camera: a steady push, pull or glide, different on every slide. The outgoing slide
+   keeps moving while it fades (is-leaving), so nothing snaps back. */
+.hero__media .hero-slide img { animation: none; will-change: transform; }
+.hero__media .hero-slide:is(.is-active, .is-leaving) img { animation: heroCamA 11s linear both; }
+.hero__media .hero-slide:nth-child(2):is(.is-active, .is-leaving) img { animation-name: heroCamB; }
+.hero__media .hero-slide:nth-child(3):is(.is-active, .is-leaving) img { animation-name: heroCamC; }
+.hero__media .hero-slide:nth-child(4):is(.is-active, .is-leaving) img { animation-name: heroCamD; }
+@keyframes heroCamA { from { transform: scale(1.04) translate3d(0, 0, 0); } to { transform: scale(1.2) translate3d(-2.2%, -1.2%, 0); } }
+@keyframes heroCamB { from { transform: scale(1.22) translate3d(2.4%, 1.4%, 0); } to { transform: scale(1.05) translate3d(0, 0, 0); } }
+@keyframes heroCamC { from { transform: scale(1.14) translate3d(-3%, 0, 0); } to { transform: scale(1.14) translate3d(3%, -1%, 0); } }
+@keyframes heroCamD { from { transform: scale(1.05) translate3d(0, 1.5%, 0); } to { transform: scale(1.2) translate3d(1.8%, -1.5%, 0); } }
 .hero-nav {
   position: absolute; right: 0; bottom: 0;
   display: flex; align-items: center; gap: 10px;
@@ -2264,5 +2273,5 @@ body[data-hero] .site-header:not(.is-stuck) .header-destinations { opacity: 0.82
 }
 @media (prefers-reduced-motion: reduce) {
   .hero-slide { transition: none; }
-  .hero__media .hero-slide.is-active img { animation: none; }
+  .hero__media .hero-slide:is(.is-active, .is-leaving) img { animation: none; }
 }

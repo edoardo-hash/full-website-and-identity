@@ -32,7 +32,11 @@
       load(el); load(slides[(at + 1) % slides.length]);
       const img = $("img", el);
       const reveal = () => {
-        slides.forEach((s, i) => s.classList.toggle("is-active", i === at));
+        slides.forEach((s, i) => {
+          if (i !== at && s.classList.contains("is-active")) { s.classList.add("is-leaving"); setTimeout(() => s.classList.remove("is-leaving"), 1600); }
+          if (i === at) s.classList.remove("is-leaving");
+          s.classList.toggle("is-active", i === at);
+        });
         if (el.dataset.name) { caption.textContent = el.dataset.name + ", " + el.dataset.area; caption.href = el.dataset.href; caption.hidden = false; }
         else caption.hidden = true;
         count.textContent = (at + 1) + " / " + slides.length;
