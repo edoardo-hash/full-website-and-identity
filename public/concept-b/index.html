@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Concept B, Mediterranean Luxury — Invenio Homes</title>
+<meta name="theme-color" content="#16140f">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/concepts/fonts/fraunces-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/img/hero.webp" as="image" type="image/webp" media="(min-width: 700px)">
+<style>
+/* Concept B: Mediterranean Luxury. The page is a film: night-ink ground, photographs at full bleed in a wide
+   frame, a reel of houses that moves sideways, the four islands as panels that open. Colours are the live site's. */
+@font-face { font-family: "Fraunces"; src: url("/assets/concepts/fonts/fraunces-latin-opsz-normal.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Fraunces"; src: url("/assets/concepts/fonts/fraunces-latin-opsz-italic.woff2") format("woff2"); font-weight: 100 900; font-style: italic; font-display: swap; }
+@font-face { font-family: "Instrument Sans"; src: url("/assets/concepts/fonts/instrument-sans-latin-wdth-normal.woff2") format("woff2"); font-weight: 400 700; font-stretch: 75% 100%; font-display: swap; }
+:root {
+  --bone: #f6f1e7; --sand: #ddd1bd; --ink: #16140f; --ink-2: #2b2720; --clay: #a2623c; --clay-soft: #d3a07a;
+  --dim: rgba(246, 241, 231, 0.72); --line: rgba(246, 241, 231, 0.2);
+  --display: "Fraunces", "Iowan Old Style", Georgia, serif; --sans: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+  --pad: clamp(20px, 4.6vw, 80px); --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--ink); color: var(--bone); font-family: var(--sans); font-size: 1rem; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-underline-offset: 0.24em; text-decoration-thickness: 1px; }
+:focus-visible { outline: 2px solid var(--clay-soft); outline-offset: 3px; }
+::selection { background: var(--clay); color: var(--bone); }
+h1, h2, h3, p, figure, ul, ol, blockquote { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+button { font: inherit; color: inherit; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: absolute; left: -9999px; }
+.skip:focus { left: 12px; top: 12px; z-index: 90; background: var(--bone); color: var(--ink); padding: 10px 14px; }
+
+.preview { background: var(--bone); color: var(--ink); font-size: 0.8125rem; display: flex; flex-wrap: wrap; gap: 4px 18px; align-items: center; padding: 8px var(--pad); }
+.preview strong { font-weight: 600; margin-right: auto; }
+.preview a { padding: 6px 2px; }
+.preview a[aria-current] { text-decoration: none; color: #8a512f; }
+
+.display { font-family: var(--display); font-weight: 300; font-variation-settings: "opsz" 144; letter-spacing: -0.018em; line-height: 1; text-wrap: balance; }
+.say { font-family: var(--display); font-variation-settings: "opsz" 36; font-weight: 300; font-size: clamp(1.25rem, 1rem + 0.9vw, 1.625rem); line-height: 1.4; max-width: 34ch; }
+.text { color: var(--dim); max-width: 54ch; }
+.go { display: inline-flex; align-items: center; min-height: 48px; padding: 0 26px; border: 1px solid var(--bone); border-radius: 999px; text-decoration: none; font-size: 0.9375rem; transition: background-color 0.3s var(--ease), color 0.3s var(--ease); }
+.go:hover { background: var(--bone); color: var(--ink); }
+.go--fill { background: var(--bone); color: var(--ink); }
+.go--fill:hover { background: var(--clay-soft); border-color: var(--clay-soft); }
+.go--ink { border-color: var(--ink); }
+.go--ink:hover { background: var(--ink); color: var(--bone); }
+
+/* Top line: menu, mark, portal */
+.top { position: absolute; left: 0; right: 0; z-index: 30; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 18px var(--pad); }
+.top__menu { justify-self: start; background: none; border: 0; padding: 12px 0; min-height: 44px; cursor: pointer; font-size: 0.9375rem; display: inline-flex; align-items: center; gap: 12px; }
+.top__menu i { width: 26px; height: 9px; border-top: 1px solid currentColor; border-bottom: 1px solid currentColor; }
+.top__logo img { width: clamp(104px, 9vw, 138px); height: auto; }
+.top__portal { justify-self: end; font-size: 0.9375rem; padding: 12px 0; }
+.menu-open .top { position: fixed; top: 0; }
+.menu-open { overflow: hidden; }
+
+.sheet { position: fixed; inset: 0; z-index: 25; background: var(--ink); padding: 112px var(--pad) 32px; overflow-y: auto; display: grid; gap: 36px; align-content: start; }
+.sheet[hidden] { display: none; }
+.sheet__places a { display: block; font-family: var(--display); font-variation-settings: "opsz" 144; font-weight: 300; font-size: clamp(2.5rem, 1.4rem + 6.4vw, 6rem); line-height: 1.04; letter-spacing: -0.03em; text-decoration: none; }
+.sheet__places a:hover, .sheet__places a:focus-visible { font-style: italic; color: var(--clay-soft); }
+.sheet__rest { display: grid; gap: 6px; font-size: 1.125rem; align-content: start; }
+.sheet__rest a { padding: 8px 0; text-decoration: none; border-bottom: 1px solid var(--line); }
+.sheet__rest a:hover { color: var(--clay-soft); }
+
+/* Opening frame */
+.open { position: relative; min-height: 100svh; display: grid; align-items: end; overflow: hidden; isolation: isolate; }
+.open picture, .open picture img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+.island img, .last img { height: 100%; }
+.open picture img { animation: drift 26s var(--ease) both; transform-origin: 62% 58%; }
+@keyframes drift { from { transform: scale(1.14); } to { transform: scale(1); } }
+.open::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgba(22, 20, 15, 0.9) 0%, rgba(22, 20, 15, 0.42) 42%, rgba(22, 20, 15, 0.16) 68%, rgba(22, 20, 15, 0.5) 100%); }
+.open__in { padding: 150px var(--pad) 0; }
+.open h1 { font-size: clamp(2.75rem, 1.2rem + 7vw, 6rem); }
+.open h1 > span { display: block; }
+.open h1 em { font-style: italic; font-weight: 300; }
+.open__row { margin-top: clamp(22px, 3vw, 40px); display: grid; gap: 24px; }
+.open__acts { display: flex; flex-wrap: wrap; gap: 12px; }
+.credits { margin-top: clamp(32px, 6vh, 72px); border-top: 1px solid var(--line); padding: 16px var(--pad) 20px; margin-left: calc(var(--pad) * -1); margin-right: calc(var(--pad) * -1); display: flex; flex-wrap: wrap; gap: 6px 36px; font-size: 0.9375rem; color: var(--dim); }
+.credits b { color: var(--bone); font-family: var(--display); font-weight: 400; font-size: 1.25rem; font-variant-numeric: tabular-nums; margin-right: 6px; }
+
+.scene { padding: clamp(72px, 11vw, 168px) 0 0; }
+.scene__head { padding: 0 var(--pad); display: grid; gap: 18px; }
+.scene__head h2 { font-size: clamp(2.25rem, 1.2rem + 4.6vw, 4.5rem); max-width: 14ch; }
+
+/* The islands: panels that open */
+.islands { margin-top: clamp(32px, 5vw, 64px); display: grid; gap: 4px; }
+.island { position: relative; display: block; min-height: 46vh; overflow: hidden; text-decoration: none; isolation: isolate; }
+.island img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; transition: transform 1.4s var(--ease); }
+.island::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgba(22, 20, 15, 0.86), rgba(22, 20, 15, 0.1) 62%); }
+.island__in { position: absolute; left: 0; right: 0; bottom: 0; padding: 24px var(--pad); }
+.island__name { font-family: var(--display); font-variation-settings: "opsz" 144; font-weight: 300; font-size: clamp(2rem, 1.4rem + 2.6vw, 3.25rem); line-height: 1; letter-spacing: -0.025em; display: block; }
+.island__say { display: block; margin-top: 8px; font-family: var(--display); font-style: italic; font-variation-settings: "opsz" 36; color: var(--clay-soft); }
+.island__text { display: block; margin-top: 8px; color: var(--dim); max-width: 36ch; font-size: 0.9375rem; }
+.island:hover img, .island:focus-visible img { transform: scale(1.05); }
+
+/* The reel of houses */
+.reel { margin-top: clamp(32px, 5vw, 64px); }
+.reel__strip { display: flex; gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 0 var(--pad) 22px; scrollbar-color: var(--clay) transparent; scrollbar-width: thin; }
+.reel__strip li { flex: 0 0 min(78vw, 440px); scroll-snap-align: start; scroll-margin-left: var(--pad); }
+.reel__strip li:nth-child(even) { margin-top: clamp(28px, 5vw, 72px); }
+.frame { display: block; text-decoration: none; }
+.frame img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.frame--still img { aspect-ratio: 4 / 5; filter: saturate(0.9); }
+.frame h3 { font-family: var(--display); font-variation-settings: "opsz" 96; font-weight: 300; font-size: 1.875rem; line-height: 1.1; letter-spacing: -0.02em; margin-top: 16px; }
+a.frame:hover h3, a.frame:focus-visible h3 { font-style: italic; color: var(--clay-soft); }
+.frame p { color: var(--dim); font-size: 0.9375rem; margin-top: 6px; max-width: 38ch; }
+.frame .lic { color: var(--bone); font-variant-numeric: tabular-nums; }
+.reel__bar { padding: 8px var(--pad) 0; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; }
+.reel__steps { display: flex; gap: 8px; }
+.reel__steps button { width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--line); background: none; cursor: pointer; display: grid; place-items: center; }
+.reel__steps button:hover { border-color: var(--bone); }
+.reel__steps svg { width: 18px; height: 18px; }
+
+/* Wide frames with a caption that steps out of line */
+.wide { margin-top: clamp(32px, 5vw, 64px); }
+.wide img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.wide__cap { padding: 28px var(--pad) 0; display: grid; gap: 18px; }
+.wide__cap h2, .wide__cap h3 { font-size: clamp(1.875rem, 1.2rem + 3vw, 3.5rem); max-width: 16ch; }
+.trio { margin-top: 26px; display: grid; gap: 18px; padding: 0 var(--pad); }
+.trio div { border-top: 1px solid var(--line); padding-top: 14px; }
+.trio dt { font-family: var(--display); font-style: italic; font-size: 1.25rem; font-variation-settings: "opsz" 36; }
+.trio dd { margin: 4px 0 0; color: var(--dim); font-size: 0.9375rem; max-width: 34ch; }
+
+/* Daylight interlude: sales */
+.day { background: var(--bone); color: var(--ink); margin-top: clamp(72px, 11vw, 168px); padding: clamp(56px, 8vw, 120px) var(--pad); display: grid; gap: 32px; }
+.day h2 { font-size: clamp(2.25rem, 1.2rem + 4.6vw, 4.5rem); max-width: 12ch; }
+.day h2 em { font-style: italic; font-weight: 300; }
+.day .text { color: var(--ink-2); }
+.day img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.day__acts { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+
+/* Voices */
+.voices { padding: 0 var(--pad); margin-top: clamp(32px, 5vw, 64px); display: grid; gap: 40px; }
+.voices blockquote p { font-family: var(--display); font-variation-settings: "opsz" 36; font-weight: 300; font-size: 1.25rem; line-height: 1.42; }
+.voices blockquote:first-child p { font-size: clamp(1.625rem, 1.1rem + 2.4vw, 3rem); line-height: 1.16; letter-spacing: -0.02em; font-style: italic; font-variation-settings: "opsz" 144; max-width: 24ch; }
+.voices footer { margin-top: 12px; font-size: 0.875rem; color: var(--clay-soft); }
+
+/* Office and last frame */
+.office { padding: 0 var(--pad); margin-top: clamp(32px, 5vw, 64px); display: grid; gap: 28px; }
+.office address { font-style: normal; font-family: var(--display); font-variation-settings: "opsz" 36; font-weight: 300; font-size: 1.375rem; line-height: 1.36; }
+.office__links { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 16px; }
+.office iframe { width: 100%; height: 300px; border: 0; filter: grayscale(1) invert(0.9) sepia(0.25); }
+.office img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+
+.last { position: relative; margin-top: clamp(72px, 11vw, 168px); min-height: 78svh; display: grid; align-items: end; isolation: isolate; }
+.last img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+.last::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgba(22, 20, 15, 0.92), rgba(22, 20, 15, 0.2) 70%); }
+.last__in { padding: 120px var(--pad) 40px; display: grid; gap: 22px; }
+.last h2 { font-size: clamp(2.5rem, 1.2rem + 6vw, 5.5rem); max-width: 12ch; }
+.end { padding: 26px var(--pad) 36px; border-top: 1px solid var(--line); display: grid; gap: 18px; font-size: 0.875rem; color: var(--dim); }
+.end ul { display: flex; flex-wrap: wrap; gap: 6px 20px; }
+.end a { color: var(--bone); }
+
+@media (min-width: 760px) {
+  .open__row { grid-template-columns: minmax(0, 1fr) auto; align-items: end; }
+  .sheet { grid-template-columns: 1.5fr 1fr; align-content: center; }
+  .islands { grid-template-columns: repeat(4, minmax(0, 1fr)); height: min(78vh, 760px); transition: grid-template-columns 0.9s var(--ease); }
+  .island { min-height: 0; }
+  .islands:has(.island:nth-child(1):is(:hover, :focus-visible)) { grid-template-columns: 2.4fr 1fr 1fr 1fr; }
+  .islands:has(.island:nth-child(2):is(:hover, :focus-visible)) { grid-template-columns: 1fr 2.4fr 1fr 1fr; }
+  .islands:has(.island:nth-child(3):is(:hover, :focus-visible)) { grid-template-columns: 1fr 1fr 2.4fr 1fr; }
+  .islands:has(.island:nth-child(4):is(:hover, :focus-visible)) { grid-template-columns: 1fr 1fr 1fr 2.4fr; }
+  .island__in { padding: 28px; }
+  .island__text { opacity: 0; transform: translateY(8px); transition: opacity 0.5s var(--ease), transform 0.5s var(--ease); width: 30ch; }
+  .island:hover .island__text, .island:focus-visible .island__text { opacity: 1; transform: none; }
+  .wide img { aspect-ratio: 2.39 / 1; }
+  .wide__cap { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px; padding-top: 36px; }
+  .wide__cap h2, .wide__cap h3 { grid-column: 1 / 7; }
+  .wide__cap > div { grid-column: 8 / 13; }
+  .wide--left .wide__cap h2, .wide--left .wide__cap h3 { grid-column: 6 / 13; }
+  .wide--left .wide__cap > div { grid-column: 1 / 5; grid-row: 1; }
+  .wide--pull img { margin-left: auto; width: 82%; }
+  .trio { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-left: 34%; }
+  .day { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px; align-items: end; }
+  .day > div { grid-column: 1 / 7; }
+  .day img { grid-column: 8 / 13; aspect-ratio: 4 / 5; margin-bottom: calc(clamp(56px, 8vw, 120px) * -1.6); position: relative; z-index: 2; }
+  .voices { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px 32px; }
+  .voices blockquote:first-child { grid-column: 1 / -1; }
+  .office { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px; align-items: start; }
+  .office > div:first-child { grid-column: 1 / 5; }
+  .office img { grid-column: 5 / 10; margin-top: 56px; }
+  .office iframe { grid-column: 10 / 13; height: 100%; min-height: 320px; }
+  .end { grid-template-columns: 1fr auto; align-items: end; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .open picture img { animation: none; }
+  .island img, .islands, .island__text, .go { transition: none; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="preview" role="region" aria-label="Design preview">
+  <strong>Design preview, not the live site</strong>
+  <a href="/concept-a/">A, Architectural Editorial</a>
+  <a href="/concept-b/" aria-current="page">B, Mediterranean Luxury</a>
+  <a href="/concept-c/">C, Luxury Meets Technology</a>
+  <a href="/">Live site</a>
+</div>
+
+<div style="position:relative">
+<header class="top">
+  <button class="top__menu" type="button" data-menu aria-expanded="false" aria-controls="sheet"><i aria-hidden="true"></i><span data-menu-label>Menu</span></button>
+  <a class="top__logo" href="/concept-b/" aria-label="Invenio Homes, home"><img src="/assets/img/invenio-logo-light.svg" alt="Invenio Homes" width="454" height="111"></a>
+  <a class="top__portal" href="https://portal-dev.invenio.tools/login">Go to the portal</a>
+</header>
+<nav class="sheet" id="sheet" aria-label="Main" hidden>
+  <div class="sheet__places">
+    <a href="/destinations/#ibiza">Ibiza</a>
+    <a href="/destinations/#formentera">Formentera</a>
+    <a href="/destinations/#mykonos">Mykonos</a>
+    <a href="/destinations/#bali">Bali</a>
+  </div>
+  <div class="sheet__rest">
+    <a href="/owners/">Owners</a>
+    <a href="/the-platform/">The Platform</a>
+    <a href="/about/">About us</a>
+    <a href="/the-team/">The team</a>
+    <a href="https://invenio-website-sales.vercel.app">Villas for sale</a>
+    <a href="/contact/">Talk to us</a>
+    <a href="https://portal-dev.invenio.tools/login">Go to the portal</a>
+  </div>
+</nav>
+
+<main id="main">
+  <section class="open" aria-labelledby="t-open">
+    <picture>
+      <source media="(max-width: 699px)" srcset="/assets/img/hero-mobile.webp" width="1100" height="1400">
+      <img src="/assets/img/hero.webp" alt="A white villa with a pool surrounded by palms in Ibiza" width="1800" height="1200" fetchpriority="high">
+    </picture>
+    <div class="open__in">
+      <h1 class="display" id="t-open"><span><span data-stat="villas" style="display:inline">990</span> villas.</span><span>50+ offers a day.</span><span><em>One standard.</em></span></h1>
+      <div class="open__row">
+        <p class="say">Ibiza is home. Formentera, Mykonos and Bali follow the same rules: every house is visited and vetted, every calendar is kept up to date, and our team is on the island to support every booking.</p>
+        <p class="open__acts"><a class="go go--fill" href="/the-platform/">Become a partner agency</a><a class="go" href="/owners/">List your villa with us</a></p>
+      </div>
+      <p class="credits"><span><b data-stat="users">2,788</b>registered users</span><span><b data-stat="villas">990</b>villas listed</span><span><b>50+</b>offers a day</span></p>
+    </div>
+  </section>
+
+  <section class="scene" aria-labelledby="t-islands">
+    <div class="scene__head">
+      <h2 class="display" id="t-islands">Four islands, one standard</h2>
+      <p class="text">Ibiza is home. Formentera, Mykonos and Bali are the same way of working, further from the office.</p>
+    </div>
+    <div class="islands">
+      <a class="island" href="/destinations/#ibiza"><img src="/assets/img/dest-ibiza.webp" alt="" width="1200" height="1500" loading="lazy"><span class="island__in"><span class="island__name">Ibiza</span><span class="island__say">The original</span><span class="island__text">The island we know best: private villas, long summers and a portfolio built over years.</span></span></a>
+      <a class="island" href="/destinations/#formentera"><img src="/assets/img/dest-formentera.webp" alt="" width="1200" height="1500" loading="lazy"><span class="island__in"><span class="island__name">Formentera</span><span class="island__say">Twenty minutes south</span><span class="island__text">White sand, shallow water and a slower rhythm, a short boat ride from Ibiza.</span></span></a>
+      <a class="island" href="/destinations/#mykonos"><img src="/assets/img/dest-mykonos.webp" alt="" width="1200" height="1500" loading="lazy"><span class="island__in"><span class="island__name">Mykonos</span><span class="island__say">The Aegean</span><span class="island__text">Cycladic light, private pools and the same standard of villa we look for in Ibiza.</span></span></a>
+      <a class="island" href="/destinations/#bali"><img src="/assets/img/dest-bali.webp" alt="" width="1200" height="1500" loading="lazy"><span class="island__in"><span class="island__name">Bali</span><span class="island__say">The long way round</span><span class="island__text">Tropical houses, open pavilions and a different kind of island luxury.</span></span></a>
+    </div>
+  </section>
+
+  <section class="scene" aria-labelledby="t-houses">
+    <div class="scene__head">
+      <h2 class="display" id="t-houses">A carefully selected portfolio</h2>
+      <p class="text">Three of the houses we look after. The full portfolio, and live availability, is inside the portal.</p>
+    </div>
+    <div class="reel" data-reel>
+      <ul class="reel__strip" data-reel-strip tabindex="0" aria-label="Houses from the portfolio">
+        <li><a class="frame" href="/villas/can-nemo/"><img src="/assets/img/card-can-nemo.webp" alt="Can Nemo, a villa in Cap Martinet, Ibiza" width="900" height="1125" loading="lazy">
+          <h3>Can Nemo</h3><p>Cap Martinet, Ibiza. 6 bedrooms, 5 baths, sleeps 12. <span class="lic">Licence ETV-1461-E</span></p><p>A modern estate in acres of gardens at Cap Martinet, with sea views across to Formentera.</p></a></li>
+        <li><a class="frame" href="/villas/villa-marielle/"><img src="/assets/img/card-villa-marielle.webp" alt="Villa Marielle, a villa in San José, Ibiza" width="900" height="1125" loading="lazy">
+          <h3>Villa Marielle</h3><p>San José, Ibiza. 5 bedrooms, 5 baths, sleeps 10. <span class="lic">Licence ETV-2077-E</span></p><p>Gardens of palms and pines near Cala Jondal, with a long infinity pool and a padel court.</p></a></li>
+        <li><a class="frame" href="/villas/villa-shiva/"><img src="/assets/img/card-villa-shiva.webp" alt="Villa Shiva, a villa in Can Rimbau, Ibiza" width="900" height="1125" loading="lazy">
+          <h3>Villa Shiva</h3><p>Can Rimbau, Ibiza. 4 bedrooms, 4 baths, sleeps 8. <span class="lic">Licence ETV-1911-E</span></p><p>A refurbished villa above Ibiza Town, with views over Dalt Vila to Formentera.</p></a></li>
+        <li><a class="frame frame--still" href="https://portal-dev.invenio.tools/login"><img src="/assets/img/card-can-beso.webp" alt="A villa from the Invenio portfolio" width="900" height="1125" loading="lazy">
+          <h3>The full portfolio</h3><p>Every house is visited and vetted by our team. The full portfolio, live availability and net rates are inside the portal.</p></a></li>
+      </ul>
+      <div class="reel__bar">
+        <a class="go" href="https://portal-dev.invenio.tools/login">Search the full portfolio</a>
+        <div class="reel__steps">
+          <button type="button" data-reel-step="-1" aria-label="Previous house"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></button>
+          <button type="button" data-reel-step="1" aria-label="Next house"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M10 6l6 6-6 6"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene" aria-labelledby="t-company">
+    <div class="wide">
+      <img src="/assets/img/about.webp" alt="A white villa and pool in Ibiza" width="1920" height="1080" loading="lazy">
+      <div class="wide__cap">
+        <h2 class="display" id="t-company">A curated network of luxury villas and professional agents</h2>
+        <div>
+          <p class="text">Invenio Homes was founded by experienced professionals and born from a passion for property. Between us, we have decades of experience in the real estate rental market, and we pride ourselves on constantly growing and evolving.</p>
+          <p class="text" style="margin-top:1em">Our standards are unwaveringly high. We take care to form honest relationships with our partners, based on trust, integrity and the very highest level of care, across Ibiza, Formentera, Mykonos and Bali.</p>
+          <p style="margin-top:22px"><a href="/about/">More about us</a></p>
+        </div>
+      </div>
+      <dl class="trio">
+        <div><dt>Technology</dt><dd>A custom-built search tool and dashboard, developed alongside market leaders.</dd></div>
+        <div><dt>Villas</dt><dd>Every house is vetted to our best-of-class standard and constantly monitored.</dd></div>
+        <div><dt>People</dt><dd>Account managers who know the houses, the owners and the island.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="scene" aria-labelledby="t-platform">
+    <div class="wide wide--left wide--pull">
+      <img src="/assets/img/platform.webp" alt="A shaded terrace at an Ibiza villa" width="1600" height="1067" loading="lazy">
+      <div class="wide__cap">
+        <h2 class="display" id="t-platform">One platform for agents and owners</h2>
+        <div>
+          <p class="text">Built by people who rent villas every day: live calendars, net prices and offers in a few clicks for agents, and full visibility of bookings for owners.</p>
+          <p style="margin-top:22px"><a class="go" href="/the-platform/">Visit The Platform</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene" aria-labelledby="t-owners">
+    <div class="wide">
+      <img src="/assets/img/owners-section.webp" alt="A long lunch on the terrace of an Ibiza villa" width="1600" height="1067" loading="lazy">
+      <div class="wide__cap">
+        <h2 class="display" id="t-owners">Your property is our priority</h2>
+        <div>
+          <p class="text">Everything you need to give your property maximum exposure in a competitive market, at your fingertips and under your control, fully supported by a dedicated team.</p>
+          <p style="margin-top:22px"><a class="go" href="/owners/">Learn more</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="day" aria-labelledby="t-sales">
+    <div>
+      <h2 class="display" id="t-sales">Villas for sale, known from the inside</h2>
+      <p class="text" style="margin-top:22px">Most of the homes we sell are villas we already look after as rentals. We know the licence, the layout and the paperwork, and our sales team takes buyers from the first viewing to the notary.</p>
+      <p class="day__acts"><a class="go go--ink" href="https://invenio-website-sales.vercel.app">Properties for sale</a><a class="go go--ink" href="https://invenio-website-sales.vercel.app/sell">Sell your villa</a></p>
+    </div>
+    <img src="/assets/img/villa-can-ariel.webp" alt="A villa above the sea in Ibiza" width="1600" height="1200" loading="lazy">
+  </section>
+
+  <section class="scene" aria-labelledby="t-voices">
+    <div class="scene__head"><h2 class="vh" id="t-voices">Trusted by agents and owners across the island</h2></div>
+    <div class="voices">
+      <blockquote><p>I trust them so much they have the keys of my property. Year after year they defend my product and give me peace of mind.</p><footer>Villa Enji</footer></blockquote>
+      <blockquote><p>With profound market knowledge and an extensive property inventory, Invenio Homes provides clients with the most competitive price points.</p><footer>One Fine Stay</footer></blockquote>
+      <blockquote><p>Their handling of the clients' stay and the continuous support was outstanding. Now, the clients have decided to come back next year. Thank you, Invenio!</p><footer>Villa Azaria</footer></blockquote>
+      <blockquote><p>Invenio Homes has a clever pricing model that supports the owners. Quick payments and easy to work with, a real asset in the real estate sector of Ibiza.</p><footer>Villa Ivy</footer></blockquote>
+    </div>
+  </section>
+
+  <section class="scene" aria-labelledby="t-office">
+    <div class="scene__head">
+      <h2 class="display" id="t-office">Our office, on the ground in Ibiza</h2>
+    </div>
+    <div class="office">
+      <div>
+        <p class="text">Based on the island year-round, our team knows every villa in the portfolio first-hand. Drop by, call or message us. We're always happy to talk through a property in person.</p>
+        <address style="margin-top:22px">Invenio Homes SL<br>C. San Lorenzo y Molins de Rei, 12<br>07840 Santa Eulària des Riu, Ibiza</address>
+        <p class="office__links">
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=C.+San+Lorenzo+y+Molins+de+Rei+12+07840+Santa+Eul%C3%A0ria+des+Riu" target="_blank" rel="noopener">Directions</a>
+          <a href="mailto:find@inveniohomes.com">Email us</a>
+          <a href="tel:+34671349592">+34 671 349 592</a>
+          <a href="https://wa.me/34671349592?text=Hello%20Invenio%20Homes%2C%20I%20would%20like%20to%20talk%20about%20a%20villa%20or%20the%20portfolio." target="_blank" rel="noopener">WhatsApp</a>
+        </p>
+      </div>
+      <img src="/assets/img/office-team.webp?v=2" alt="A colleague at work on a laptop in the Invenio Homes office in Santa Eulària" width="1800" height="1350" loading="lazy">
+      <iframe title="Map: Invenio Homes office in Santa Eulària des Riu" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=1.5299%2C38.9830%2C1.5419%2C38.9890&amp;layer=mapnik&amp;marker=38.98603%2C1.53589"></iframe>
+    </div>
+  </section>
+
+  <section class="last" aria-labelledby="t-last">
+    <img src="/assets/img/owners-cover.webp" alt="An Ibiza terrace at sunset" width="1920" height="1080" loading="lazy">
+    <div class="last__in">
+      <h2 class="display" id="t-last">Let's talk about your portfolio</h2>
+      <p class="say">For agents, concierges and owners: tell us what you need and we will show you the houses, the platform and the people behind them.</p>
+      <p class="open__acts"><a class="go go--fill" href="/contact/">Talk to us</a><a class="go" href="https://portal-dev.invenio.tools/login">Go to the portal</a></p>
+    </div>
+  </section>
+</main>
+
+<footer class="end">
+  <ul>
+    <li><a href="/owners/">Owners</a></li><li><a href="/the-platform/">The Platform</a></li><li><a href="/about/">About Invenio</a></li><li><a href="/the-team/">The Team</a></li><li><a href="/contact/">Contact us</a></li><li><a href="https://portal-dev.invenio.tools/login#create">Create an agent account</a></li><li><a href="https://www.instagram.com/inveniohomes/">Instagram</a></li><li><a href="https://www.linkedin.com/company/invenio-homes/">LinkedIn</a></li>
+  </ul>
+  <small>Invenio Homes SL, Ibiza. Balearic agents register GOIBE766172/2024. © 2026 Invenio Homes</small>
+</footer>
+</div>
+<script src="/assets/concepts/concepts.js?v=20261211a" defer></script>
+</body>
+</html>
