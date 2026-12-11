@@ -100,18 +100,17 @@ button, select { font: inherit; color: inherit; }
       { id: "gemini-a", name: "Gemini, A Architectural Editorial", url: "gemini/?c=a#/concept-a", note: "Invented villas, prices, commission figures and phone number, stock photos, and a wordmark in place of the logo. Its own bar at the bottom switches concept and opens a villa view." },
       { id: "gemini-c", name: "Gemini, C Luxury Meets Technology", url: "gemini/?c=c#/concept-c", note: "Invented villas, prices, commission figures and phone number, stock photos, and a wordmark in place of the logo. Its own bar at the bottom switches concept and opens a villa view." }
     ] },
-    { group: "Lovable", items: [
-      { id: "lovable-b", name: "Lovable, B Mediterranean Luxury", url: "lovable/", note: "Home page only. Real logo, photos and houses; the copy is rewritten and some figures are not Invenio's (for example 553 registered agents)." }
-    ] },
     { group: "Deepseek", items: [
-      { id: "deepseek-b", name: "Deepseek, B (screenshots only)", url: "deepseek/", note: "The archive held images, not a page, so nothing can be clicked. The design matches the Lovable file." }
+      { id: "deepseek-b", name: "Deepseek, B Mediterranean Luxury", url: "deepseek/concept-b/", note: "Home page only. Real logo, photos, houses and links; the copy is rewritten and some figures are not Invenio's (553 registered agents, where the portal counts 1,805)." },
+      { id: "deepseek-a", name: "Deepseek, A Architectural Editorial", url: "deepseek/concept-a/", note: "Home page only. Real logo, photos, houses and links; the copy is rewritten and some figures and labels are invented (553 registered agents, Vol. 08)." },
+      { id: "deepseek-c", name: "Deepseek, C Luxury Meets Technology", url: "deepseek/concept-c/", note: "Home page only. Real logo, photos, houses and links; the copy is rewritten; its search runs over three houses only and 553 registered agents is not Invenio's figure." }
     ] }
   ];
   var flat = {};
   ENTRIES.forEach(function (g) { g.items.forEach(function (i) { flat[i.id] = i; }); });
 
   var panes = document.getElementById("panes");
-  var state = { l: "claude-b", r: "lovable-b", layout: "one", size: "desktop" };
+  var state = { l: "claude-b", r: "deepseek-b", layout: "one", size: "desktop" };
   location.hash.replace(/^#/, "").split("&").forEach(function (kv) {
     var p = kv.split("=");
     if (p[0] === "l" && flat[p[1]]) state.l = p[1];

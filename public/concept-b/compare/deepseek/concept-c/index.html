@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invenio Homes — Luxury Meets Technology concept</title>
+<meta name="description" content="Concept C — Luxury Meets Technology. The Invenio portfolio as a private index: precise records, a working portal preview and four islands on one system.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0b1311">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/geistmono-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/c.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar">
+  <div class="bar__progress" aria-hidden="true"><span data-scroll-progress></span></div>
+  <a class="bar__brand" href="#top" aria-label="Invenio Homes — home">
+    <img src="../assets/img/invenio-logo-light.svg" alt="Invenio Homes" width="454" height="111">
+  </a>
+  <p class="bar__status"><span class="dot" aria-hidden="true"></span>1,000+ houses indexed</p>
+  <nav class="bar__nav" aria-label="Primary">
+    <a href="#register">Index</a>
+    <a href="#portal">Portal</a>
+    <a href="#coverage">Islands</a>
+    <a href="#owners">Owners</a>
+    <a href="https://invenio-website-sales.vercel.app">Sales</a>
+  </nav>
+  <a class="bar__cta" href="https://portal-dev.invenio.tools/login">Portal <span aria-hidden="true">↗</span></a>
+  <button class="bar__menu" type="button" aria-expanded="false" aria-controls="navmenu" aria-label="Open menu">
+    <span aria-hidden="true"><i></i><i></i></span>
+  </button>
+</header>
+
+<div class="navmenu" id="navmenu" hidden>
+  <div class="navmenu__head">
+    <p class="mono">Invenio Homes — Navigation</p>
+    <button class="navmenu__close" type="button">Close <span aria-hidden="true">×</span></button>
+  </div>
+  <nav aria-label="Mobile">
+    <a href="#register"><span class="mono">01</span>Index</a>
+    <a href="#portal"><span class="mono">02</span>Portal</a>
+    <a href="#coverage"><span class="mono">03</span>Islands</a>
+    <a href="#owners"><span class="mono">04</span>Owners</a>
+    <a href="https://invenio-website-sales.vercel.app"><span class="mono">05</span>Sales</a>
+    <a href="https://portal-dev.invenio.tools/login"><span class="mono">06</span>Portal login</a>
+  </nav>
+  <div class="navmenu__foot">
+    <p><a href="mailto:find@inveniohomes.com">find@inveniohomes.com</a><br><a href="tel:+34671349592">+34 671 349 592</a></p>
+    <p class="mono">Ibiza · Formentera · Mykonos · Bali</p>
+  </div>
+</div>
+
+<main id="main">
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="hero__grid">
+      <div class="hero__copy">
+        <p class="mono hero__kicker"><span>Invenio Homes</span><span>Private index / 2027</span></p>
+        <h1 id="hero-title">The<br>Mediterranean,<br><span class="accent">indexed.</span></h1>
+        <p class="hero__lede">A thousand vetted houses across four islands, with live availability and net rates for the agencies and owners who work with us.</p>
+
+        <form class="finder" data-finder aria-describedby="finder-note">
+          <p class="mono finder__label">Search the index</p>
+          <div class="finder__fields">
+            <label class="field">
+              <span class="mono">Island</span>
+              <select name="island">
+                <option value="all">All islands</option>
+                <option value="ibiza">Ibiza</option>
+                <option value="formentera">Formentera</option>
+                <option value="mykonos">Mykonos</option>
+                <option value="bali">Bali</option>
+              </select>
+            </label>
+            <label class="field">
+              <span class="mono">Bedrooms</span>
+              <select name="beds">
+                <option value="all">Any</option>
+                <option value="4">4 or more</option>
+                <option value="5">5 or more</option>
+                <option value="6">6 or more</option>
+              </select>
+            </label>
+            <button class="finder__submit" type="submit">Search <span aria-hidden="true">→</span></button>
+          </div>
+          <p class="mono finder__note" id="finder-note">Preview index — three houses. The full register is inside the portal.</p>
+        </form>
+      </div>
+
+      <figure class="hero__media">
+        <img src="../assets/img/hero.webp" alt="A white villa and pool above the Mediterranean, framed by palms" width="1800" height="1200" fetchpriority="high">
+        <span class="hero__ruler" aria-hidden="true"></span>
+        <figcaption class="hero__tag">
+          <span class="mono">Ibiza / ES — 38.98° N</span>
+          <strong>Can Nemo</strong>
+          <span class="mono">6 bed · 5 bath · vetted</span>
+        </figcaption>
+        <span class="hero__corner hero__corner--tl" aria-hidden="true"></span>
+        <span class="hero__corner hero__corner--br" aria-hidden="true"></span>
+      </figure>
+    </div>
+
+    <dl class="telemetry">
+      <div><dt class="mono">Houses indexed</dt><dd>1,000+</dd><span class="mono">01</span></div>
+      <div><dt class="mono">Registered agents</dt><dd>553</dd><span class="mono">02</span></div>
+      <div><dt class="mono">Offers a day</dt><dd>50+</dd><span class="mono">03</span></div>
+      <div><dt class="mono">Islands</dt><dd>04</dd><span class="mono">04</span></div>
+    </dl>
+  </section>
+
+  <section class="register-section" id="register" aria-labelledby="register-title">
+    <div class="section-head">
+      <p class="mono">01 / The register</p>
+      <h2 id="register-title">On the record.</h2>
+      <p class="section-head__note">Three houses from the index, with the details agents ask for first. Every record carries a licence, a location and a team that knows the house.</p>
+    </div>
+
+    <div class="register-tools">
+      <div class="chips" role="group" aria-label="Filter the register by island">
+        <button class="chip is-active" type="button" data-filter-island="all" aria-pressed="true">All <span data-count="all">03</span></button>
+        <button class="chip" type="button" data-filter-island="ibiza" aria-pressed="false">Ibiza <span data-count="ibiza">03</span></button>
+        <button class="chip" type="button" data-filter-island="formentera" aria-pressed="false">Formentera <span data-count="formentera">00</span></button>
+        <button class="chip" type="button" data-filter-island="mykonos" aria-pressed="false">Mykonos <span data-count="mykonos">00</span></button>
+        <button class="chip" type="button" data-filter-island="bali" aria-pressed="false">Bali <span data-count="bali">00</span></button>
+      </div>
+      <p class="register-tools__count mono" aria-live="polite" data-result-count>03 records</p>
+    </div>
+
+    <div class="register">
+      <div class="register__head mono" aria-hidden="true">
+        <span>No.</span><span>House</span><span>Location</span><span>Beds</span><span>Licence</span><span>Record</span>
+      </div>
+      <ul class="register__list" data-register>
+        <li class="register__item" data-island="ibiza" data-beds="6">
+          <button class="register__row" type="button" aria-expanded="true" aria-controls="rec-can-nemo">
+            <span class="register__no mono">01</span>
+            <span class="register__house"><span class="register__name">Can Nemo</span><span class="register__place mono">Cap Martinet</span></span>
+            <span class="register__loc mono">Cap Martinet · Ibiza</span>
+            <span class="register__beds mono">6</span>
+            <span class="register__lic mono">ETV-1461-E</span>
+            <span class="register__action mono">Record <i aria-hidden="true"></i></span>
+          </button>
+          <div class="register__panel" id="rec-can-nemo">
+            <figure class="register__figure">
+              <img src="../assets/img/villas/can-nemo/02.webp" alt="Can Nemo, a white villa with steps down to an infinity pool" width="1800" height="1200" loading="lazy">
+            </figure>
+            <div class="register__detail">
+              <p class="mono">Record 01 — Can Nemo</p>
+              <p class="register__copy">A modern estate in acres of gardens at Cap Martinet, with sea views across to Formentera. Six bedrooms, five baths, and a team that has the keys.</p>
+              <dl class="register__specs">
+                <div><dt class="mono">Bedrooms</dt><dd>6</dd></div>
+                <div><dt class="mono">Baths</dt><dd>5</dd></div>
+                <div><dt class="mono">Sleeps</dt><dd>12</dd></div>
+                <div><dt class="mono">Licence</dt><dd>ETV-1461-E</dd></div>
+              </dl>
+              <a class="btn" href="https://full-website-and-identity.vercel.app/villas/can-nemo/">Open the villa <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </li>
+        <li class="register__item" data-island="ibiza" data-beds="5">
+          <button class="register__row" type="button" aria-expanded="false" aria-controls="rec-villa-marielle">
+            <span class="register__no mono">02</span>
+            <span class="register__house"><span class="register__name">Villa Marielle</span><span class="register__place mono">San José</span></span>
+            <span class="register__loc mono">San José · Ibiza</span>
+            <span class="register__beds mono">5</span>
+            <span class="register__lic mono">ETV-2077-E</span>
+            <span class="register__action mono">Record <i aria-hidden="true"></i></span>
+          </button>
+          <div class="register__panel" id="rec-villa-marielle" hidden>
+            <figure class="register__figure">
+              <img src="../assets/img/card-villa-marielle.webp" alt="Villa Marielle, a long infinity pool running alongside lawns" width="900" height="1125" loading="lazy">
+            </figure>
+            <div class="register__detail">
+              <p class="mono">Record 02 — Villa Marielle</p>
+              <p class="register__copy">Gardens of palms and pines near Cala Jondal, with a long infinity pool and a padel court. Five bedrooms and a house that opens entirely to its garden.</p>
+              <dl class="register__specs">
+                <div><dt class="mono">Bedrooms</dt><dd>5</dd></div>
+                <div><dt class="mono">Baths</dt><dd>5</dd></div>
+                <div><dt class="mono">Sleeps</dt><dd>10</dd></div>
+                <div><dt class="mono">Licence</dt><dd>ETV-2077-E</dd></div>
+              </dl>
+              <a class="btn" href="https://full-website-and-identity.vercel.app/villas/villa-marielle/">Open the villa <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </li>
+        <li class="register__item" data-island="ibiza" data-beds="4">
+          <button class="register__row" type="button" aria-expanded="false" aria-controls="rec-villa-shiva">
+            <span class="register__no mono">03</span>
+            <span class="register__house"><span class="register__name">Villa Shiva</span><span class="register__place mono">Can Rimbau</span></span>
+            <span class="register__loc mono">Can Rimbau · Ibiza</span>
+            <span class="register__beds mono">4</span>
+            <span class="register__lic mono">ETV-1911-E</span>
+            <span class="register__action mono">Record <i aria-hidden="true"></i></span>
+          </button>
+          <div class="register__panel" id="rec-villa-shiva" hidden>
+            <figure class="register__figure">
+              <img src="../assets/img/card-villa-shiva.webp" alt="Villa Shiva at sunset, with loungers beside the pool" width="900" height="1125" loading="lazy">
+            </figure>
+            <div class="register__detail">
+              <p class="mono">Record 03 — Villa Shiva</p>
+              <p class="register__copy">A refurbished villa above Ibiza Town, with views over Dalt Vila to Formentera. Four bedrooms, four baths, and a terrace that holds the last hour of light.</p>
+              <dl class="register__specs">
+                <div><dt class="mono">Bedrooms</dt><dd>4</dd></div>
+                <div><dt class="mono">Baths</dt><dd>4</dd></div>
+                <div><dt class="mono">Sleeps</dt><dd>8</dd></div>
+                <div><dt class="mono">Licence</dt><dd>ETV-1911-E</dd></div>
+              </dl>
+              <a class="btn" href="https://full-website-and-identity.vercel.app/villas/villa-shiva/">Open the villa <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </li>
+      </ul>
+      <div class="register__empty" data-empty hidden>
+        <p class="mono">No preview houses in this island.</p>
+        <p>The register holds houses on all four islands. Ask the team for access to the full index.</p>
+        <a class="btn btn--dark" href="mailto:find@inveniohomes.com?subject=Portal%20access">Request access <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="portal-section" id="portal" aria-labelledby="portal-title">
+    <div class="section-head section-head--dark">
+      <p class="mono">02 / The portal</p>
+      <h2 id="portal-title">The working end<br>of the index.</h2>
+      <p class="section-head__note">Live calendars, net rates and confirmed offers in one account. This is what the portfolio looks like from the inside.</p>
+    </div>
+
+    <div class="portal" data-portal>
+      <div class="portal__inner">
+      <div class="portal__topbar">
+        <span class="mono portal__mark">Invenio / Agent portal</span>
+        <div class="portal__tabs" role="tablist" aria-label="Portal preview">
+          <button id="tab-availability" role="tab" aria-selected="true" aria-controls="panel-availability" tabindex="0" type="button">Availability</button>
+          <button id="tab-offers" role="tab" aria-selected="false" aria-controls="panel-offers" tabindex="-1" type="button">Offers</button>
+          <button id="tab-houses" role="tab" aria-selected="false" aria-controls="panel-houses" tabindex="-1" type="button">Houses</button>
+        </div>
+        <span class="mono portal__account">A-118</span>
+      </div>
+
+      <div class="portal__body">
+        <div class="portal__main">
+          <div class="portal__view" id="panel-availability" role="tabpanel" aria-labelledby="tab-availability">
+            <div class="calendar__head">
+              <div>
+                <p class="mono">Availability / Can Nemo</p>
+                <p class="calendar__month">April 2027</p>
+              </div>
+              <span class="portal__badge mono"><i class="dot" aria-hidden="true"></i>Synced</span>
+            </div>
+            <div class="calendar" role="img" aria-label="Illustrative April 2027 calendar for Can Nemo: 16 available, 7 on hold, 7 confirmed">
+              <div class="calendar__dow mono" aria-hidden="true"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div>
+              <div class="calendar__days" aria-hidden="true">
+                <span class="cal cal--out">29</span><span class="cal cal--out">30</span><span class="cal cal--out">31</span><span class="cal">1</span><span class="cal">2</span><span class="cal cal--hold">3</span><span class="cal cal--hold">4</span>
+                <span class="cal">5</span><span class="cal">6</span><span class="cal cal--hold">7</span><span class="cal cal--hold">8</span><span class="cal cal--hold">9</span><span class="cal cal--booked">10</span><span class="cal cal--booked">11</span>
+                <span class="cal">12</span><span class="cal">13</span><span class="cal cal--booked">14</span><span class="cal cal--booked">15</span><span class="cal cal--booked">16</span><span class="cal">17</span><span class="cal">18</span>
+                <span class="cal">19</span><span class="cal">20</span><span class="cal">21</span><span class="cal cal--hold">22</span><span class="cal cal--hold">23</span><span class="cal">24</span><span class="cal">25</span>
+                <span class="cal">26</span><span class="cal">27</span><span class="cal">28</span><span class="cal cal--booked">29</span><span class="cal cal--booked">30</span><span class="cal cal--out">1</span><span class="cal cal--out">2</span>
+              </div>
+            </div>
+            <div class="calendar__legend mono">
+              <span><i class="key key--open" aria-hidden="true"></i>Available</span>
+              <span><i class="key key--hold" aria-hidden="true"></i>On hold</span>
+              <span><i class="key key--booked" aria-hidden="true"></i>Confirmed</span>
+            </div>
+          </div>
+
+          <div class="portal__view" id="panel-offers" role="tabpanel" aria-labelledby="tab-offers" hidden>
+            <div class="calendar__head">
+              <div>
+                <p class="mono">Offers / All houses</p>
+                <p class="calendar__month">This week</p>
+              </div>
+              <span class="portal__badge mono">04 open</span>
+            </div>
+            <ul class="offers">
+              <li><span class="mono">#2214</span><span>Can Nemo</span><span class="mono">14–21 Jun</span><span class="mono">6 nights</span><span class="state state--confirmed">Confirmed</span></li>
+              <li><span class="mono">#2211</span><span>Villa Marielle</span><span class="mono">02–08 Jul</span><span class="mono">6 nights</span><span class="state state--hold">On hold</span></li>
+              <li><span class="mono">#2209</span><span>Villa Shiva</span><span class="mono">19–24 Jul</span><span class="mono">5 nights</span><span class="state state--hold">On hold</span></li>
+              <li><span class="mono">#2202</span><span>Can Nemo</span><span class="mono">09–16 Aug</span><span class="mono">7 nights</span><span class="state state--confirmed">Confirmed</span></li>
+            </ul>
+            <p class="portal__micro mono">Illustrative data. Live offers are visible in the portal.</p>
+          </div>
+
+          <div class="portal__view" id="panel-houses" role="tabpanel" aria-labelledby="tab-houses" hidden>
+            <div class="calendar__head">
+              <div>
+                <p class="mono">Houses / Agency access</p>
+                <p class="calendar__month">3 records</p>
+              </div>
+              <span class="portal__badge mono">Ibiza</span>
+            </div>
+            <ul class="portal-houses">
+              <li><span class="mono">01</span><span>Can Nemo</span><span class="mono">6 bed</span><span class="mono">ETV-1461-E</span><span class="state state--confirmed">Vetted</span></li>
+              <li><span class="mono">02</span><span>Villa Marielle</span><span class="mono">5 bed</span><span class="mono">ETV-2077-E</span><span class="state state--confirmed">Vetted</span></li>
+              <li><span class="mono">03</span><span>Villa Shiva</span><span class="mono">4 bed</span><span class="mono">ETV-1911-E</span><span class="state state--confirmed">Vetted</span></li>
+            </ul>
+            <p class="portal__micro mono">Net rates and conditions are shared per agency inside the portal.</p>
+          </div>
+        </div>
+
+        <aside class="portal__aside">
+          <p class="mono">At a glance</p>
+          <div class="portal__stat"><span class="mono">Houses managed</span><strong>1,000+</strong></div>
+          <div class="portal__stat"><span class="mono">Agent accounts</span><strong>553</strong></div>
+          <div class="portal__stat"><span class="mono">Offers a day</span><strong>50+</strong></div>
+          <p class="portal__aside-note">One account, one team, one standard — on four islands.</p>
+          <a class="btn btn--light" href="https://portal-dev.invenio.tools/login">Open the portal <span aria-hidden="true">↗</span></a>
+        </aside>
+      </div>
+      </div>
+    </div>
+    <p class="portal__caption mono">Interface illustration — the live portal is at <a href="https://portal-dev.invenio.tools/login">portal-dev.invenio.tools</a></p>
+  </section>
+
+  <section class="coverage" id="coverage" aria-labelledby="coverage-title">
+    <div class="section-head section-head--dark">
+      <p class="mono">03 / Coverage</p>
+      <h2 id="coverage-title">Four islands,<br>one system.</h2>
+      <p class="section-head__note">The same standard of house, the same way of working. Coordinates approximate; the care is not.</p>
+    </div>
+
+    <div class="coverage__grid">
+      <div class="coverage__detail" aria-live="polite">
+        <p class="mono" data-island-index>Island 01 / 04</p>
+        <h3 data-island-name>Ibiza</h3>
+        <p class="coverage__coords mono" data-island-coords>38.98° N / 1.43° E · Balearic Islands</p>
+        <p class="coverage__copy" data-island-copy>The island we know best, and the office we answer from. The largest part of the register, and the place every standard was set.</p>
+        <a class="btn btn--light" href="https://full-website-and-identity.vercel.app/destinations/#ibiza" data-island-link>Ibiza in the portfolio <span aria-hidden="true">↗</span></a>
+      </div>
+
+      <div class="plot" aria-label="Schematic map of the four islands">
+        <span class="plot__axis mono plot__axis--x" aria-hidden="true">LONGITUDE →</span>
+        <span class="plot__axis mono plot__axis--y" aria-hidden="true">LATITUDE</span>
+        <svg class="plot__lines" viewBox="0 0 800 560" aria-hidden="true" preserveAspectRatio="none">
+          <path d="M0 140 H800 M0 280 H800 M0 420 H800 M200 0 V560 M400 0 V560 M600 0 V560" />
+          <path class="plot__route" d="M250 200 C330 150 420 160 490 190 C580 230 610 300 650 400" />
+        </svg>
+        <button class="node node--ibiza is-active" type="button" data-island="ibiza" aria-pressed="true" style="--x:31%;--y:36%">
+          <span class="node__dot" aria-hidden="true"></span><span class="node__label mono">Ibiza</span><span class="node__sub mono">38.98° N</span>
+        </button>
+        <button class="node node--formentera" type="button" data-island="formentera" aria-pressed="false" style="--x:39%;--y:54%">
+          <span class="node__dot" aria-hidden="true"></span><span class="node__label mono">Formentera</span><span class="node__sub mono">38.70° N</span>
+        </button>
+        <button class="node node--mykonos" type="button" data-island="mykonos" aria-pressed="false" style="--x:60%;--y:31%">
+          <span class="node__dot" aria-hidden="true"></span><span class="node__label mono">Mykonos</span><span class="node__sub mono">37.45° N</span>
+        </button>
+        <button class="node node--bali" type="button" data-island="bali" aria-pressed="false" style="--x:79%;--y:72%">
+          <span class="node__dot" aria-hidden="true"></span><span class="node__label mono">Bali</span><span class="node__sub mono">8.65° S</span>
+        </button>
+        <p class="plot__caption mono">Schematic — not to scale</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="owners" id="owners" aria-labelledby="owners-title">
+    <div class="owners__head">
+      <p class="mono">04 / For owners</p>
+      <h2 id="owners-title">The house is the asset.<br><span class="accent">We treat it that way.</span></h2>
+      <p class="owners__lede">Representation for owners who want their house looked after as carefully as it was built. One team, one statement, one standard — all year.</p>
+    </div>
+
+    <figure class="owners__band">
+      <img src="../assets/img/owners-section.webp" alt="A dining terrace set for lunch above the sea" width="1600" height="1067" loading="lazy">
+      <figcaption class="mono"><span>House management / Ibiza</span><span>Before service, 13:20</span></figcaption>
+    </figure>
+
+    <div class="owners__body">
+      <ol class="brief">
+        <li>
+          <span class="mono">01</span>
+          <div><h3>Representation</h3><p>One team, on the island, all year. Viewings, keys and the questions in between.</p></div>
+          <span class="brief__val mono">Included</span>
+        </li>
+        <li>
+          <span class="mono">02</span>
+          <div><h3>Revenue</h3><p>Rates set around the house, not against it. Net of costs and reported monthly.</p></div>
+          <span class="brief__val mono">Monthly</span>
+        </li>
+        <li>
+          <span class="mono">03</span>
+          <div><h3>Housekeeping</h3><p>Schedules built around the house and its calendar, not the other way round.</p></div>
+          <span class="brief__val mono">Managed</span>
+        </li>
+        <li>
+          <span class="mono">04</span>
+          <div><h3>Reporting</h3><p>One statement, one line, every month. No dashboards you have to interpret.</p></div>
+          <span class="brief__val mono">Clear</span>
+        </li>
+      </ol>
+      <div class="owners__actions">
+        <a class="btn btn--dark" href="https://full-website-and-identity.vercel.app/owners/">Request an owner brief <span aria-hidden="true">↗</span></a>
+        <a class="link" href="mailto:find@inveniohomes.com?subject=Owner%20enquiry">Speak to the team <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="closing" id="contact" aria-labelledby="closing-title">
+    <div class="closing__inner">
+      <p class="mono">05 / Enquiry</p>
+      <h2 id="closing-title">Open<br><span class="accent">the index.</span></h2>
+      <p class="closing__lede">Portal access is reviewed per agency. Tell us who you are and which islands you work with, and we will take it from there.</p>
+      <div class="closing__actions">
+        <a class="btn btn--light" href="mailto:find@inveniohomes.com?subject=Portal%20access">Request access <span aria-hidden="true">↗</span></a>
+        <a class="btn btn--ghost" href="https://portal-dev.invenio.tools/login">Portal login <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="closing__contact">
+        <div><p class="mono">Direct</p><a href="mailto:find@inveniohomes.com">find@inveniohomes.com</a><a href="tel:+34671349592">+34 671 349 592</a></div>
+        <div><p class="mono">Office</p><p>C. San Lorenzo y Molins de Rei 12<br>07840 Santa Eulària des Riu, Ibiza</p></div>
+        <div><p class="mono">Hours</p><p>Monday to Friday<br>09:00–18:00 CET</p></div>
+      </div>
+    </div>
+    <p class="closing__watermark" aria-hidden="true">1,008</p>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="footer__top">
+    <div class="footer__brand">
+      <img src="../assets/img/invenio-logo-light.svg" alt="Invenio Homes" width="454" height="111">
+      <p>A curated network of luxury villas and professional agents. Ibiza · Formentera · Mykonos · Bali.</p>
+    </div>
+    <div class="footer__links">
+      <div><p class="mono">Index</p><a href="#register">The register</a><a href="#portal">The portal</a><a href="#coverage">Islands</a><a href="#owners">Owners</a></div>
+      <div><p class="mono">Company</p><a href="https://full-website-and-identity.vercel.app/about/">About</a><a href="https://full-website-and-identity.vercel.app/the-team/">The team</a><a href="https://invenio-website-sales.vercel.app">Sales</a><a href="https://portal-dev.invenio.tools/login">Portal login</a></div>
+      <div><p class="mono">Contact</p><a href="mailto:find@inveniohomes.com">find@inveniohomes.com</a><a href="tel:+34671349592">+34 671 349 592</a><a href="https://www.instagram.com/inveniohomes/">Instagram</a><a href="https://www.linkedin.com/company/invenio-homes/">LinkedIn</a></div>
+    </div>
+  </div>
+  <div class="footer__base">
+    <p class="mono">© 2027 Invenio Homes SL</p>
+    <p class="mono">Concept C — Luxury Meets Technology</p>
+    <p class="mono">38.98° N / 1.43° E — <a href="https://full-website-and-identity.vercel.app/privacy/">Privacy</a> · <a href="https://full-website-and-identity.vercel.app/terms/">Terms</a></p>
+  </div>
+</footer>
+
+<script src="../assets/js/c.js"></script>
+</body>
+</html>
