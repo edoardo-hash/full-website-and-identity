@@ -22,11 +22,10 @@ export default async function Thanks({ params, searchParams }: { params: Promise
     <>
       <SiteHeader t={t} lang={lang} />
       <main id="main" className="wrap thanks">
-        <p className="eyebrow">{t.home.eyebrow}</p>
         <h1>{h}</h1>
         <p className="lede">{p}</p>
         <div className="btn-row">
-          <Link className="btn" href={href(lang, "/properties")}>{T.back}<Arrow /></Link>
+          <Link className="btn" href={href(lang, "/properties")}>{T.back}</Link>
           <Link className="btn btn--ghost" href={href(lang, "/")}>{T.home}</Link>
         </div>
       </main>

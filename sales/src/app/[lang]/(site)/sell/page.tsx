@@ -29,11 +29,10 @@ export default async function Sell({ params, searchParams }: { params: Params; s
             <img src="/assets/img/owners.webp" alt={t.home.ownersAlt} fetchPriority="high" width="1600" height="1067" />
           </div>
           <div className="wrap">
-            <p className="eyebrow eyebrow--light">{S.eyebrow}</p>
             <h1>{S.title}</h1>
             <p className="lede">{S.lead}</p>
             <div className="btn-row page-hero__actions">
-              <a className="btn btn--light" href="#valuation">{S.valuationCta}<Arrow /></a>
+              <a className="btn btn--light" href="#valuation">{S.valuationCta}</a>
               <a className="btn btn--ghost-light" href="#how">{S.howCta}</a>
             </div>
           </div>
@@ -42,7 +41,7 @@ export default async function Sell({ params, searchParams }: { params: Params; s
         <section id="how" className="section section--tight">
           <div className="wrap">
             <div className="section-head">
-              <div><p className="eyebrow">{S.howEyebrow}</p><h2>{S.howTitle}</h2></div>
+              <div><h2>{S.howTitle}</h2></div>
             </div>
             <div className="steps">
               {[[S.p1Title, S.p1Text], [S.p2Title, S.p2Text], [S.p3Title, S.p3Text], [S.p4Title, S.p4Text]].map(([title, text], i) => (
@@ -55,7 +54,7 @@ export default async function Sell({ params, searchParams }: { params: Params; s
         <section className="section section--tight">
           <div className="wrap">
             <div className="section-head">
-              <div><p className="eyebrow">{S.exposureEyebrow}</p><h2>{S.exposureTitle}</h2></div>
+              <div><h2>{S.exposureTitle}</h2></div>
               <div className="section-head__aside"><p className="lede">{S.exposureLead}</p></div>
             </div>
             <div className="cards-grid cards-grid--four">
@@ -70,7 +69,6 @@ export default async function Sell({ params, searchParams }: { params: Params; s
           <div className="wrap">
             <div className="list-block">
               <div>
-                <p className="eyebrow">{S.docsEyebrow}</p>
                 <h2>{S.docsTitle}</h2>
                 <p className="lede" style={{ marginBottom: 22 }}>{S.docsLead}</p>
               </div>
@@ -82,7 +80,7 @@ export default async function Sell({ params, searchParams }: { params: Params; s
         <section className="section section--tight">
           <div className="wrap">
             <div className="section-head">
-              <div><p className="eyebrow">{S.faqEyebrow}</p><h2>{S.faqTitle}</h2></div>
+              <div><h2>{S.faqTitle}</h2></div>
             </div>
             <div className="faq">
               {[[S.q1, S.a1], [S.q2, S.a2], [S.q3, S.a3], [S.q4, S.a4]].map(([q, a]) => (
@@ -96,7 +94,6 @@ export default async function Sell({ params, searchParams }: { params: Params; s
           <div className="wrap">
             <div className="brief-layout">
               <div>
-                <p className="eyebrow">{S.valuationEyebrow}</p>
                 <h2>{S.valuationTitle}</h2>
                 <p className="lede">{S.valuationLead}</p>
               </div>
@@ -114,7 +111,7 @@ export default async function Sell({ params, searchParams }: { params: Params; s
                 <div className="field field--wide"><label htmlFor="v-msg">{S.anythingToKnow}</label><textarea id="v-msg" name="message" rows={3} placeholder={S.anythingExample} /></div>
                 <label className="check-line"><input type="checkbox" name="consent" required /><span>{t.property.consent}</span></label>
                 <div className="brief-form__submit">
-                  <button className="btn" type="submit">{S.valuationCta}<Arrow /></button>
+                  <button className="btn" type="submit">{S.valuationCta}</button>
                   <span className="form-note">{S.davidWillCall}</span>
                 </div>
               </form>

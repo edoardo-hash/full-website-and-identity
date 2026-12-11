@@ -288,7 +288,7 @@ export function ExpertCard({ t, lang, text, cta = true }: { t: Dict; lang: Lang;
           <a href={`mailto:${DAVID.email}`}><Icon.mail /> {DAVID.email}</a>
         </div>
       </div>
-      {cta ? <a className="btn btn--ghost" href={`${href(lang, "/properties")}#brief`}>{t.nav.sendBrief}<Arrow /></a> : null}
+      {cta ? <a className="btn btn--ghost" href={`${href(lang, "/properties")}#brief`}>{t.nav.sendBrief}</a> : null}
     </div>
   );
 }

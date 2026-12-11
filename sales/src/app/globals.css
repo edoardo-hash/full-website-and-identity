@@ -4223,3 +4223,8 @@ dialog.lightbox::backdrop { background: transparent; }
    is 5:1; the current page is in ink so it still reads as "you are here". */
 .breadcrumbs span { opacity: 1; }
 .breadcrumbs span[aria-current], .breadcrumbs span:last-child { color: var(--ink); }
+
+/* Design pass, 12 Dec 2026. Headings speak in one voice: no single phrase picked out in italic or colour. */
+:is(h1, h2, h3, .hero__title, #sales h2) em { font-style: normal; color: inherit; }
+/* Sections are simply there when the reader arrives; no fade-and-rise on scroll. */
+.js .reveal { opacity: 1; transform: none; transition: none; }
