@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Can Nemo, Cap Martinet — Concept B — Invenio Homes</title>
+<meta name="theme-color" content="#16140f">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/concepts/fonts/fraunces-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/img/villas/can-nemo/01.webp" as="image" type="image/webp">
+<style>
+/* Concept B, villa page. Same film language as /concept-b/: the house opens at full bleed, the photographs run as
+   a strip you move sideways, facts are set as credits. Content and photos are the live villa page's. */
+@font-face { font-family: "Fraunces"; src: url("/assets/concepts/fonts/fraunces-latin-opsz-normal.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Fraunces"; src: url("/assets/concepts/fonts/fraunces-latin-opsz-italic.woff2") format("woff2"); font-weight: 100 900; font-style: italic; font-display: swap; }
+@font-face { font-family: "Instrument Sans"; src: url("/assets/concepts/fonts/instrument-sans-latin-wdth-normal.woff2") format("woff2"); font-weight: 400 700; font-stretch: 75% 100%; font-display: swap; }
+:root {
+  --bone: #f6f1e7; --sand: #ddd1bd; --ink: #16140f; --ink-2: #2b2720; --clay: #a2623c; --clay-dark: #8a512f; --clay-soft: #d3a07a;
+  --dim: rgba(246, 241, 231, 0.74); --line: rgba(246, 241, 231, 0.2); --line-ink: rgba(22, 20, 15, 0.18);
+  --display: "Fraunces", "Iowan Old Style", Georgia, serif; --sans: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+  --pad: clamp(20px, 4.6vw, 80px); --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--ink); color: var(--bone); font-family: var(--sans); font-size: 1rem; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-underline-offset: 0.24em; text-decoration-thickness: 1px; }
+:focus-visible { outline: 2px solid var(--clay-soft); outline-offset: 3px; }
+::selection { background: var(--clay); color: var(--bone); }
+h1, h2, h3, p, figure, ul, ol, dl, dd, blockquote { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+button { font: inherit; color: inherit; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: absolute; left: -9999px; }
+.skip:focus { left: 12px; top: 12px; z-index: 90; background: var(--bone); color: var(--ink); padding: 10px 14px; }
+
+.preview { background: var(--bone); color: var(--ink); font-size: 0.8125rem; display: flex; flex-wrap: wrap; gap: 4px 18px; align-items: center; padding: 8px var(--pad); }
+.preview strong { font-weight: 600; margin-right: auto; }
+.preview a { padding: 6px 2px; }
+
+.display { font-family: var(--display); font-weight: 300; font-variation-settings: "opsz" 144; letter-spacing: -0.018em; line-height: 1; text-wrap: balance; }
+.say { font-family: var(--display); font-variation-settings: "opsz" 36; font-weight: 300; font-size: clamp(1.25rem, 1rem + 0.9vw, 1.625rem); line-height: 1.4; }
+.text { color: var(--dim); max-width: 58ch; }
+.go { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 26px; border: 1px solid var(--bone); border-radius: 999px; text-decoration: none; font-size: 0.9375rem; background: none; cursor: pointer; transition: background-color 0.3s var(--ease), color 0.3s var(--ease); }
+.go:hover { background: var(--bone); color: var(--ink); }
+.go--ink { border-color: var(--ink); color: var(--ink); }
+.go--ink:hover { background: var(--ink); color: var(--bone); }
+.go--solid { background: var(--ink); color: var(--bone); border-color: var(--ink); }
+.go--solid:hover { background: var(--clay-dark); border-color: var(--clay-dark); color: var(--bone); }
+
+.top { position: absolute; left: 0; right: 0; z-index: 30; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 18px var(--pad); }
+.top__menu { justify-self: start; background: none; border: 0; padding: 12px 0; min-height: 44px; cursor: pointer; font-size: 0.9375rem; display: inline-flex; align-items: center; gap: 12px; }
+.top__menu i { width: 26px; height: 9px; border-top: 1px solid currentColor; border-bottom: 1px solid currentColor; }
+.top__logo img { width: clamp(104px, 9vw, 138px); }
+.top__portal { justify-self: end; font-size: 0.9375rem; padding: 12px 0; }
+.menu-open .top { position: fixed; top: 0; }
+.menu-open { overflow: hidden; }
+.sheet { position: fixed; inset: 0; z-index: 25; background: var(--ink); padding: 112px var(--pad) 32px; overflow-y: auto; display: grid; gap: 36px; align-content: start; }
+.sheet[hidden] { display: none; }
+.sheet__places a { display: block; font-family: var(--display); font-variation-settings: "opsz" 144; font-weight: 300; font-size: clamp(2.5rem, 1.4rem + 6.4vw, 6rem); line-height: 1.04; letter-spacing: -0.03em; text-decoration: none; }
+.sheet__places a:hover, .sheet__places a:focus-visible { font-style: italic; color: var(--clay-soft); }
+.sheet__rest { display: grid; gap: 6px; font-size: 1.125rem; align-content: start; }
+.sheet__rest a { padding: 8px 0; text-decoration: none; border-bottom: 1px solid var(--line); }
+.sheet__rest a:hover { color: var(--clay-soft); }
+
+/* Opening frame */
+.open { position: relative; min-height: 100svh; display: grid; align-items: end; overflow: hidden; isolation: isolate; }
+.open > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; animation: drift 26s var(--ease) both; transform-origin: 50% 60%; }
+@keyframes drift { from { transform: scale(1.12); } to { transform: scale(1); } }
+.open::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgba(22, 20, 15, 0.92) 0%, rgba(22, 20, 15, 0.4) 44%, rgba(22, 20, 15, 0.12) 68%, rgba(22, 20, 15, 0.55) 100%); }
+.open__in { padding: 150px var(--pad) 0; }
+.crumbs { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 0.9375rem; color: var(--dim); margin-bottom: 18px; }
+.crumbs a { color: var(--bone); padding: 4px 0; }
+.crumbs li + li::before { content: "/"; margin-right: 10px; color: var(--dim); }
+.open h1 { font-size: clamp(3.5rem, 1.4rem + 10vw, 6rem); }
+.open__where { font-family: var(--display); font-style: italic; font-variation-settings: "opsz" 36; font-size: 1.25rem; color: var(--clay-soft); margin-top: 6px; }
+.open__say { margin-top: clamp(18px, 2.4vw, 30px); max-width: 36ch; }
+.credits { margin-top: clamp(28px, 5vh, 60px); border-top: 1px solid var(--line); padding: 16px var(--pad) 20px; margin-left: calc(var(--pad) * -1); margin-right: calc(var(--pad) * -1); display: flex; flex-wrap: wrap; gap: 6px 36px; font-size: 0.9375rem; color: var(--dim); }
+.credits b { color: var(--bone); font-family: var(--display); font-weight: 400; font-size: 1.25rem; font-variant-numeric: tabular-nums; margin-right: 6px; }
+
+/* The strip of photographs */
+.strip { padding-top: clamp(28px, 4vw, 56px); }
+.strip__row { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x proximity; padding: 0 var(--pad) 18px; scrollbar-color: var(--clay) transparent; scrollbar-width: thin; }
+.strip__row li { flex: 0 0 auto; scroll-snap-align: start; scroll-margin-left: var(--pad); }
+.strip__row button { display: block; padding: 0; border: 0; background: none; cursor: zoom-in; }
+.strip__row img { height: clamp(220px, 42vh, 460px); width: auto; aspect-ratio: 3 / 2; object-fit: cover; transition: opacity 0.3s var(--ease); }
+.strip__row li:nth-child(3n + 2) img { aspect-ratio: 4 / 5; }
+.strip__row li:nth-child(4n + 4) img { aspect-ratio: 16 / 9; }
+.strip__row button:hover img { opacity: 0.86; }
+.strip__bar { padding: 10px var(--pad) 0; display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between; }
+.strip__steps { display: flex; gap: 8px; }
+.strip__steps button { width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--line); background: none; cursor: pointer; display: grid; place-items: center; }
+.strip__steps button:hover { border-color: var(--bone); }
+.strip__steps svg { width: 18px; height: 18px; }
+
+.scene { padding: clamp(64px, 10vw, 150px) var(--pad) 0; }
+.scene h2 { font-size: clamp(2.25rem, 1.2rem + 4.6vw, 4.5rem); }
+
+/* Story and the portal card */
+.story { display: grid; gap: 40px; }
+.story__text .say { max-width: 32ch; }
+.story__text .text { margin-top: 1.1em; }
+.card { background: var(--bone); color: var(--ink); padding: clamp(22px, 3vw, 36px); align-self: start; }
+.card h2 { font-family: var(--display); font-variation-settings: "opsz" 96; font-weight: 300; font-size: 2rem; line-height: 1.05; letter-spacing: -0.02em; }
+.card__where { font-family: var(--display); font-style: italic; color: var(--clay-dark); }
+.card dl { margin-top: 18px; border-top: 1px solid var(--line-ink); }
+.card dl div { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line-ink); font-size: 0.9375rem; }
+.card dd { font-weight: 600; font-variant-numeric: tabular-nums; }
+.card__note { margin-top: 16px; font-size: 0.9375rem; color: var(--ink-2); }
+.card__acts { margin-top: 18px; display: grid; gap: 10px; }
+.card__contact { margin-top: 18px; display: grid; gap: 4px; font-size: 0.9375rem; }
+.card__contact a { padding: 5px 0; }
+
+.wide { margin-top: clamp(64px, 10vw, 150px); }
+.wide img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.wide--pull img { width: 100%; }
+
+/* The house: four lists */
+.house { margin-top: clamp(28px, 4vw, 56px); display: grid; gap: 32px 24px; }
+.house h3 { font-family: var(--display); font-style: italic; font-weight: 300; font-variation-settings: "opsz" 72; font-size: 1.625rem; line-height: 1.1; color: var(--clay-soft); padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+.house li { padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 0.9375rem; color: var(--dim); }
+
+/* Nearby */
+.near { margin-top: clamp(28px, 4vw, 56px); border-top: 1px solid var(--line); }
+.near li { display: grid; grid-template-columns: 1fr auto; gap: 2px 16px; padding: 14px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+.near__what { font-size: 0.875rem; color: var(--clay-soft); grid-column: 1 / -1; }
+.near__name { font-family: var(--display); font-variation-settings: "opsz" 36; font-weight: 300; font-size: 1.25rem; line-height: 1.25; }
+.near__km { font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* Good to know: daylight */
+.day { background: var(--bone); color: var(--ink); margin-top: clamp(64px, 10vw, 150px); padding: clamp(56px, 8vw, 110px) var(--pad); }
+.day h2 { font-size: clamp(2.25rem, 1.2rem + 4.6vw, 4.5rem); }
+.know { margin-top: clamp(24px, 3vw, 44px); display: grid; gap: 0 32px; border-top: 1px solid var(--line-ink); }
+.know div { padding: 14px 0; border-bottom: 1px solid var(--line-ink); display: grid; gap: 2px; }
+.know dt { font-size: 0.875rem; color: var(--clay-dark); }
+.know dd { font-family: var(--display); font-variation-settings: "opsz" 36; font-weight: 300; font-size: 1.25rem; line-height: 1.3; }
+
+/* Other houses and end */
+.others { display: grid; gap: 4px; margin-top: clamp(28px, 4vw, 56px); margin-left: calc(var(--pad) * -1); margin-right: calc(var(--pad) * -1); }
+.other { position: relative; display: block; min-height: 44vh; overflow: hidden; text-decoration: none; isolation: isolate; }
+.other img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; transition: transform 1.4s var(--ease); }
+.other::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgba(22, 20, 15, 0.86), rgba(22, 20, 15, 0.08) 62%); }
+.other span { position: absolute; left: var(--pad); right: var(--pad); bottom: 22px; }
+.other b { display: block; font-family: var(--display); font-variation-settings: "opsz" 144; font-weight: 300; font-size: clamp(2rem, 1.4rem + 2.6vw, 3.25rem); line-height: 1; letter-spacing: -0.02em; }
+.other i { display: block; margin-top: 6px; color: var(--clay-soft); font-family: var(--display); }
+.other:hover img, .other:focus-visible img { transform: scale(1.05); }
+.end { margin-top: clamp(64px, 10vw, 150px); padding: 26px var(--pad) 36px; border-top: 1px solid var(--line); display: grid; gap: 18px; font-size: 0.875rem; color: var(--dim); }
+.end ul { display: flex; flex-wrap: wrap; gap: 6px 20px; }
+.end a { color: var(--bone); }
+
+/* Lightbox */
+.lightbox { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: rgba(22, 20, 15, 0.97); color: var(--bone); }
+.lightbox[open] { display: grid; grid-template-rows: auto 1fr auto; }
+.lightbox::backdrop { background: rgba(22, 20, 15, 0.9); }
+.lightbox__top, .lightbox__foot { display: flex; justify-content: space-between; align-items: center; padding: 12px var(--pad); font-size: 0.9375rem; font-variant-numeric: tabular-nums; }
+.lightbox__foot { color: var(--dim); font-family: var(--display); font-style: italic; }
+.lightbox__stage { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 8px; min-height: 0; padding: 0 8px; }
+.lightbox__stage img { max-width: 100%; max-height: 100%; width: auto; height: auto; margin: auto; object-fit: contain; min-height: 0; }
+.lightbox button { background: none; border: 1px solid var(--line); border-radius: 999px; min-width: 48px; min-height: 48px; padding: 0 16px; cursor: pointer; display: inline-grid; place-items: center; }
+.lightbox button:hover { border-color: var(--bone); }
+.lightbox svg { width: 18px; height: 18px; }
+
+@media (min-width: 760px) {
+  .sheet { grid-template-columns: 1.5fr 1fr; align-content: center; }
+  .story { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px; }
+  .story__text { grid-column: 1 / 8; }
+  .card { grid-column: 9 / 13; position: sticky; top: 24px; margin-top: -120px; z-index: 3; }
+  .wide img { aspect-ratio: 2.39 / 1; }
+  .wide--pull img { width: 82%; margin-left: auto; }
+  .house { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .house > div:nth-child(2) { margin-top: 56px; }
+  .house > div:nth-child(3) { margin-top: 20px; }
+  .house > div:nth-child(4) { margin-top: 84px; }
+  .near { margin-left: 34%; }
+  .near li { grid-template-columns: 9rem 1fr auto; }
+  .near__what { grid-column: auto; }
+  .know { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .others { grid-template-columns: 1.3fr 1fr; height: min(64vh, 620px); }
+  .other { min-height: 0; }
+  .end { grid-template-columns: 1fr auto; align-items: end; }
+}
+@media (min-width: 1100px) { .know { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (prefers-reduced-motion: reduce) {
+  .open > img { animation: none; }
+  .other img, .go, .strip__row img { transition: none; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="preview" role="region" aria-label="Design preview">
+  <strong>Design preview, not the live site. Concept B, villa page</strong>
+  <a href="/concept-b/">Concept B home</a>
+  <a href="/villas/can-nemo/">This page on the live site</a>
+</div>
+
+<div style="position:relative">
+<header class="top">
+  <button class="top__menu" type="button" data-menu aria-expanded="false" aria-controls="sheet"><i aria-hidden="true"></i><span data-menu-label>Menu</span></button>
+  <a class="top__logo" href="/concept-b/" aria-label="Invenio Homes, home"><img src="/assets/img/invenio-logo-light.svg" alt="Invenio Homes" width="454" height="111"></a>
+  <a class="top__portal" href="https://portal-dev.invenio.tools/login">Go to the portal</a>
+</header>
+<nav class="sheet" id="sheet" aria-label="Main" hidden>
+  <div class="sheet__places">
+    <a href="/destinations/#ibiza">Ibiza</a>
+    <a href="/destinations/#formentera">Formentera</a>
+    <a href="/destinations/#mykonos">Mykonos</a>
+    <a href="/destinations/#bali">Bali</a>
+  </div>
+  <div class="sheet__rest">
+    <a href="/owners/">Owners</a>
+    <a href="/the-platform/">The Platform</a>
+    <a href="/about/">About us</a>
+    <a href="/the-team/">The team</a>
+    <a href="https://invenio-website-sales.vercel.app">Villas for sale</a>
+    <a href="/contact/">Talk to us</a>
+    <a href="https://portal-dev.invenio.tools/login">Go to the portal</a>
+  </div>
+</nav>
+
+<main id="main">
+  <section class="open" aria-labelledby="t-name">
+    <img src="/assets/img/villas/can-nemo/01.webp" alt="Can Nemo at dusk, the pool and the house lit up" width="1800" height="1200" fetchpriority="high">
+    <div class="open__in">
+      <nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="/concept-b/">Home</a></li><li><a href="/destinations/#ibiza">Ibiza</a></li><li aria-current="page">Can Nemo</li></ol></nav>
+      <h1 class="display" id="t-name">Can Nemo</h1>
+      <p class="open__where">Cap Martinet, Ibiza</p>
+      <p class="say open__say">An estate in acres of gardens at Cap Martinet, five minutes from Ibiza Town, with the sea and Formentera on the horizon.</p>
+      <p class="credits"><span><b>6</b>bedrooms</span><span><b>5</b>bathrooms</span><span><b>12</b>guests</span><span><b>ETV-1461-E</b>licence no.</span></p>
+    </div>
+  </section>
+
+  <section class="strip" aria-labelledby="t-photos" data-reel>
+    <h2 class="vh" id="t-photos">Photographs</h2>
+    <ul class="strip__row" data-reel-strip data-gallery tabindex="0" aria-label="Photographs of Can Nemo">
+      <li><button type="button" data-photo="1" aria-label="Open photo 2 of 14"><img src="/assets/img/villas/can-nemo/02.webp" alt="Can Nemo, the pool terrace and the house by day" width="1800" height="1200" loading="lazy"></button></li>
+      <li><button type="button" data-photo="2" aria-label="Open photo 3 of 14"><img src="/assets/img/villas/can-nemo/03.webp" alt="Can Nemo seen from above, the pool and terraces" width="1800" height="1200" loading="lazy"></button></li>
+      <li><button type="button" data-photo="3" aria-label="Open photo 4 of 14"><img src="/assets/img/villas/can-nemo/04.webp" alt="Can Nemo, the pool lit at night" width="1800" height="1200" loading="lazy"></button></li>
+      <li><button type="button" data-photo="4" aria-label="Open photo 5 of 14"><img src="/assets/img/villas/can-nemo/05.webp" alt="Can Nemo, the lawn and the house" width="1800" height="1200" loading="lazy"></button></li>
+      <li><button type="button" data-photo="5" aria-label="Open photo 6 of 14"><img src="/assets/img/villas/can-nemo/06.webp" alt="Can Nemo and its grounds from the air" width="1800" height="1200" loading="lazy"></button></li>
+      <li><button type="button" data-photo="11" aria-label="Open photo 12 of 14"><img src="/assets/img/villas/can-nemo/12.webp" alt="Can Nemo at dusk from the lawn" width="1800" height="1200" loading="lazy"></button></li>
+      <li><button type="button" data-photo="12" aria-label="Open photo 13 of 14"><img src="/assets/img/villas/can-nemo/13.webp" alt="Can Nemo, the garden path" width="1800" height="1200" loading="lazy"></button></li>
+    </ul>
+    <div class="strip__bar" data-gallery>
+      <button class="go" type="button" data-photo="0">View all 14 photos</button>
+      <div class="strip__steps">
+        <button type="button" data-reel-step="-1" aria-label="Previous photographs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></button>
+        <button type="button" data-reel-step="1" aria-label="Next photographs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M10 6l6 6-6 6"/></svg></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene" aria-labelledby="t-story">
+    <h2 class="vh" id="t-story">About the house</h2>
+    <div class="story">
+      <div class="story__text">
+        <p class="say">Can Nemo sits in landscaped grounds in the quiet enclave of Cap Martinet, a few hundred metres from the sea and minutes from Ibiza Town and the marinas. The house is contemporary and private, with wide terraces looking south across the Mediterranean to Formentera.</p>
+        <p class="text">The bedrooms open onto light-filled living spaces and terraces, and the master suites have their own terraces and dressing areas. At the centre of the estate is a full wellness area — sauna, hammam, cold plunge, massage room, yoga and Pilates space and a gym — with a private padel court in the gardens.</p>
+        <p class="text">Indoor and outdoor dining spaces, bars and a professional kitchen are made for a private chef. A team of five looks after the house, the gardens and the guests during the stay.</p>
+      </div>
+      <aside class="card" aria-label="Rates and availability for Can Nemo">
+        <h2>Rates and availability</h2>
+        <p class="card__where">Can Nemo, Cap Martinet</p>
+        <dl>
+          <div><dt>Bedrooms</dt><dd>6</dd></div>
+          <div><dt>Bathrooms</dt><dd>5</dd></div>
+          <div><dt>Guests</dt><dd>12</dd></div>
+          <div><dt>Minimum stay</dt><dd>7 nights</dd></div>
+        </dl>
+        <p class="card__note">Live calendars, weekly rates and offers for your clients are inside the portal for registered agents.</p>
+        <p class="card__acts">
+          <a class="go go--solid" href="https://portal-dev.invenio.tools/login" target="_blank" rel="noopener">Sign in to the portal</a>
+          <a class="go go--ink" href="https://portal-dev.invenio.tools/login" target="_blank" rel="noopener">Create an agent account</a>
+        </p>
+        <p class="card__contact">
+          <a href="mailto:find@inveniohomes.com?subject=Can%20Nemo">find@inveniohomes.com</a>
+          <a href="https://wa.me/34671349592?text=Hello%20Invenio%20Homes,%20I%20would%20like%20to%20ask%20about%20Can%20Nemo." target="_blank" rel="noopener">WhatsApp +34 671 349 592</a>
+        </p>
+      </aside>
+    </div>
+  </section>
+
+  <div class="wide" data-gallery><img src="/assets/img/villas/can-nemo/09.webp" alt="Can Nemo, the pool and the view to the sea" width="1800" height="1200" loading="lazy"></div>
+
+  <section class="scene" aria-labelledby="t-house">
+    <h2 class="display" id="t-house">The house</h2>
+    <div class="house">
+      <div><h3>Wellness and sport</h3><ul><li>Sauna and hammam</li><li>Cold plunge pool</li><li>Massage area</li><li>Yoga area</li><li>Gym</li><li>Padel court</li></ul></div>
+      <div><h3>Outdoors</h3><ul><li>Swimming pool</li><li>Landscaped gardens and lawn</li><li>Roof terrace</li><li>Outdoor kitchen and bar</li><li>Outdoor jacuzzi</li><li>Pizza oven</li></ul></div>
+      <div><h3>Inside</h3><ul><li>Cinema room</li><li>Games and club room</li><li>Professional and preparation kitchens</li><li>Wine cellar</li><li>Fireplace</li><li>Office space</li></ul></div>
+      <div><h3>Service</h3><ul><li>House manager</li><li>Daily housekeeping</li><li>Waiter service</li><li>Gated, with CCTV and alarm</li><li>Private parking</li><li>Air conditioning and underfloor heating</li></ul></div>
+    </div>
+  </section>
+
+  <div class="wide wide--pull"><img src="/assets/img/villas/can-nemo/11.webp" alt="Can Nemo, the pool and terraces lit at night" width="1800" height="1200" loading="lazy"></div>
+
+  <section class="scene" aria-labelledby="t-near">
+    <h2 class="display" id="t-near">What's nearby</h2>
+    <p class="text" style="margin-top:14px">Distances by road.</p>
+    <ul class="near">
+      <li><span class="near__what">Beach</span><span class="near__name">Platja de Figueres</span><span class="near__km">1.7 km</span></li>
+      <li><span class="near__what">Village</span><span class="near__name">Jesús</span><span class="near__km">3.2 km</span></li>
+      <li><span class="near__what">Town</span><span class="near__name">Ibiza Town</span><span class="near__km">5.9 km</span></li>
+      <li><span class="near__what">Supermarket</span><span class="near__name">Supermercado Ses Figueres (Ibiza Town)</span><span class="near__km">1.5 km</span></li>
+      <li><span class="near__what">Airport</span><span class="near__name">Ibiza airport</span><span class="near__km">13.5 km</span></li>
+      <li><span class="near__what">Restaurant</span><span class="near__name">Clap House Ibiza</span><span class="near__km">1.0 km</span></li>
+      <li><span class="near__what">Restaurant</span><span class="near__name">Up &amp; Down Restaurant</span><span class="near__km">1.1 km</span></li>
+      <li><span class="near__what">Restaurant</span><span class="near__name">Sa Punta</span><span class="near__km">1.2 km</span></li>
+    </ul>
+  </section>
+
+  <section class="day" aria-labelledby="t-know">
+    <h2 class="display" id="t-know">Good to know</h2>
+    <dl class="know">
+      <div><dt>Location</dt><dd>Cap Martinet, Ibiza</dd></div>
+      <div><dt>Built area</dt><dd>930 m²</dd></div>
+      <div><dt>Plot</dt><dd>15,000 m²</dd></div>
+      <div><dt>Views</dt><dd>Sea and Formentera</dd></div>
+      <div><dt>Check-in / check-out</dt><dd>From 16:00 / by 10:00</dd></div>
+      <div><dt>Minimum stay</dt><dd>7 nights</dd></div>
+      <div><dt>Tourist licence</dt><dd>No. ETV-1461-E</dd></div>
+      <div><dt>Exact address</dt><dd>Shared once the booking is confirmed</dd></div>
+    </dl>
+  </section>
+
+  <section class="scene" aria-labelledby="t-others">
+    <h2 class="display" id="t-others">More houses</h2>
+    <div class="others">
+      <a class="other" href="/villas/villa-marielle/"><img src="/assets/img/card-villa-marielle.webp" alt="" width="900" height="1125" loading="lazy"><span><b>Villa Marielle</b><i>San José, Ibiza</i></span></a>
+      <a class="other" href="/villas/villa-shiva/"><img src="/assets/img/card-villa-shiva.webp" alt="" width="900" height="1125" loading="lazy"><span><b>Villa Shiva</b><i>Can Rimbau, Ibiza</i></span></a>
+    </div>
+  </section>
+</main>
+
+<footer class="end">
+  <ul>
+    <li><a href="/owners/">Owners</a></li><li><a href="/the-platform/">The Platform</a></li><li><a href="/about/">About Invenio</a></li><li><a href="/the-team/">The Team</a></li><li><a href="/contact/">Contact us</a></li><li><a href="https://portal-dev.invenio.tools/login#create">Create an agent account</a></li><li><a href="https://www.instagram.com/inveniohomes/">Instagram</a></li><li><a href="https://www.linkedin.com/company/invenio-homes/">LinkedIn</a></li>
+  </ul>
+  <small>Invenio Homes SL, Ibiza. Balearic agents register GOIBE766172/2024. © 2026 Invenio Homes</small>
+</footer>
+</div>
+
+<dialog class="lightbox" aria-label="Can Nemo photos" data-lightbox data-photos='["/assets/img/villas/can-nemo/01.webp", "/assets/img/villas/can-nemo/02.webp", "/assets/img/villas/can-nemo/03.webp", "/assets/img/villas/can-nemo/04.webp", "/assets/img/villas/can-nemo/05.webp", "/assets/img/villas/can-nemo/06.webp", "/assets/img/villas/can-nemo/07.webp", "/assets/img/villas/can-nemo/08.webp", "/assets/img/villas/can-nemo/09.webp", "/assets/img/villas/can-nemo/10.webp", "/assets/img/villas/can-nemo/11.webp", "/assets/img/villas/can-nemo/12.webp", "/assets/img/villas/can-nemo/13.webp", "/assets/img/villas/can-nemo/14.webp"]' data-name="Can Nemo">
+  <div class="lightbox__top"><span data-count></span><button type="button" data-close>Close</button></div>
+  <div class="lightbox__stage">
+    <button type="button" aria-label="Previous photo" data-prev><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></button>
+    <img alt="" data-img>
+    <button type="button" aria-label="Next photo" data-next><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M10 6l6 6-6 6"/></svg></button>
+  </div>
+  <div class="lightbox__foot"><span>Can Nemo</span><span>Cap Martinet, Ibiza</span></div>
+</dialog>
+<script src="/assets/concepts/concepts.js?v=20261211a" defer></script>
+<script src="/assets/js/villa.js?v=20261108d" defer></script>
+</body>
+</html>
