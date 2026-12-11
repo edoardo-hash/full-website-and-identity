@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { headers } from "next/headers";
+import { photo } from "@/lib/img";
 import type { Listing } from "@/lib/data";
 import type { Dict } from "@/lib/i18n/en";
 import { fmt, href, LANG_NAMES, LANGS, type Lang } from "@/lib/i18n";
@@ -218,7 +219,7 @@ export function ListingRow({ t, lang, l, eager }: { t: Dict; lang: Lang; l: List
     <article className="property-row">
       <Link className="property-row__media" href={to}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        {l.photos[0] ? <img src={l.photos[0]} alt={`${title}, ${l.area}`} loading={eager ? "eager" : "lazy"} width="1600" height="1200" /> : null}
+        {l.photos[0] ? <img {...photo(l.photos[0], "(max-width: 900px) 100vw, 55vw", 1200)} alt={`${title}, ${l.area}`} loading={eager ? "eager" : "lazy"} width="1600" height="1200" /> : null}
         <span className="property-badge">{under ? t.card.underOffer : t.property.forSale} · Ref. {l.ref}</span>
       </Link>
       <div className="property-row__body">
@@ -245,7 +246,7 @@ export function ListingCard({ t, lang, l, as: H = "h3" }: { t: Dict; lang: Lang;
       <Link className="villa-card__link" href={to}>
         <div className="villa-card__media">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          {l.photos[0] ? <img src={l.photos[0]} alt={`${title}, ${l.area}`} loading="lazy" width="1200" height="1500" /> : null}
+          {l.photos[0] ? <img {...photo(l.photos[0], "(max-width: 760px) 100vw, (max-width: 1080px) 50vw, 33vw", 1200)} alt={`${title}, ${l.area}`} loading="lazy" width="1200" height="1500" /> : null}
           <span className="villa-card__tag">{under ? t.card.underOffer : `Ref. ${l.ref}`}</span>
         </div>
         <div className="villa-card__body">

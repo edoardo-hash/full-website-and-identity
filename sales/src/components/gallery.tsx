@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { photo } from "@/lib/img";
 
 /**
  * The company site's gallery and lightbox: up to five photos in the grid, each opening the lightbox (a <dialog>),
@@ -34,7 +35,7 @@ export function Gallery({ photos, alts, note, close }: { photos: string[]; alts:
         {shown.map((src, i) => (
           <button key={src} className={`gallery__item${i === 0 ? " gallery__item--main" : ""}`} type="button" onClick={() => setIndex(i)} aria-label={`${alt(i + 1)} (${i + 1}/${shown.length})`}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={src} alt={alt(i + 1)} loading={i ? "lazy" : "eager"} width="1600" height="1200" />
+            <img {...photo(src, i === 0 ? "(max-width: 760px) 100vw, 60vw" : "(max-width: 760px) 50vw, 25vw", i === 0 ? 1920 : 1200)} alt={alt(i + 1)} loading={i ? "lazy" : "eager"} fetchPriority={i ? undefined : "high"} width="1600" height="1200" />
           </button>
         ))}
         {note ? <span className="gallery__all">{note}</span> : null}
@@ -49,7 +50,7 @@ export function Gallery({ photos, alts, note, close }: { photos: string[]; alts:
             <div className="lightbox__stage">
               {shown.length > 1 ? <button className="lightbox__btn lightbox__btn--prev" type="button" aria-label="Previous photo" onClick={() => setIndex((index - 1 + shown.length) % shown.length)}>←</button> : null}
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={shown[index]} alt={alt(index + 1)} />
+              <img {...photo(shown[index], "100vw")} alt={alt(index + 1)} />
               {shown.length > 1 ? <button className="lightbox__btn lightbox__btn--next" type="button" aria-label="Next photo" onClick={() => setIndex((index + 1) % shown.length)}>→</button> : null}
             </div>
             <div className="lightbox__foot"><span>{alt(index + 1)}</span><span>← → · Esc</span></div>

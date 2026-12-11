@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { photo } from "@/lib/img";
 import { publicListings } from "@/lib/data";
 import { fmt, href, isLang, type Lang } from "@/lib/i18n";
 import { getDict } from "@/lib/i18n/translate";
@@ -141,7 +142,7 @@ export default async function Home({ params }: { params: Params }) {
                 <article className="property-feature">
                   <Link className="property-feature__media" href={href(lang, `/properties/${encodeURIComponent(first.ref)}`)} aria-label={listingTitle(t, first)}>
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    {first.photos[0] ? <img src={first.photos[0]} alt={`${listingTitle(t, first)}, ${first.area}`} loading="eager" width="1600" height="1200" /> : null}
+                    {first.photos[0] ? <img {...photo(first.photos[0], "(max-width: 900px) 100vw, 55vw", 1200)} alt={`${listingTitle(t, first)}, ${first.area}`} loading="eager" width="1600" height="1200" /> : null}
                     <span className="property-badge">{first.status === "under_offer" ? t.card.underOffer : P.forSale} · Ref. {first.ref}</span>
                   </Link>
                   <div className="property-feature__body">

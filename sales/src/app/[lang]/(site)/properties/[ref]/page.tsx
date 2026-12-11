@@ -78,7 +78,7 @@ export default async function Property({ params, searchParams }: { params: Param
         <section className="villa-head">
           <div className="wrap">
             <nav className="breadcrumbs" aria-label={P.breadcrumb}>
-              <Link href={href(lang, "/")}>{t.nav.sales}</Link><span>/</span><Link href={href(lang, "/properties")}>{t.nav.properties}</Link><span>/</span><span>{l.ref}</span>
+              <Link href={href(lang, "/")}>{t.nav.sales}</Link><span>/</span><Link href={href(lang, "/properties")}>{t.nav.properties}</Link><span>/</span><span aria-current="page">{l.ref}</span>
             </nav>
             <div className="villa-head__top">
               <div>

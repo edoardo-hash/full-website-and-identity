@@ -551,7 +551,9 @@ body.menu-open .site-menu { opacity: 1; visibility: visible; }
   margin-bottom: 26px;
 }
 .breadcrumbs a:hover { color: var(--clay); }
-.breadcrumbs span { opacity: 0.5; }
+/* Full-strength muted text (5:1 on cream); the current page in ink. Was opacity 0.5 = 2.1:1. */
+.breadcrumbs span { opacity: 1; }
+.breadcrumbs span[aria-current], .breadcrumbs span:last-child { color: var(--ink); }
 
 /* Intro / stats ---------------------------------------------------------- */
 .intro-grid {
