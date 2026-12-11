@@ -15,6 +15,47 @@
     window.addEventListener("scroll", onScroll, { passive: true });
   }
 
+  /* Hero photos: a slow crossfade between houses, with previous, next and pause.
+     It starts by itself only when the visitor has not asked for reduced motion; the buttons always work. */
+  const slidesRoot = $("[data-hero-slides]");
+  const heroNav = $("[data-hero-nav]");
+  if (slidesRoot && heroNav) {
+    const slides = $$(".hero-slide", slidesRoot);
+    const caption = $("[data-hero-caption]", heroNav);
+    const count = $("[data-hero-count]", heroNav);
+    const pauseBtn = $("[data-hero-pause]", heroNav);
+    let at = 0, timer = null, paused = reduceMotion;
+    const load = (el) => { const img = $("img[data-src]", el); if (img) { img.src = img.dataset.src; img.removeAttribute("data-src"); } };
+    const show = (n) => {
+      at = (n + slides.length) % slides.length;
+      const el = slides[at];
+      load(el); load(slides[(at + 1) % slides.length]);
+      const img = $("img", el);
+      const reveal = () => {
+        slides.forEach((s, i) => s.classList.toggle("is-active", i === at));
+        if (el.dataset.name) { caption.textContent = el.dataset.name + ", " + el.dataset.area; caption.href = el.dataset.href; caption.hidden = false; }
+        else caption.hidden = true;
+        count.textContent = (at + 1) + " / " + slides.length;
+      };
+      if (img.complete && img.naturalWidth) reveal(); else { img.addEventListener("load", reveal, { once: true }); img.addEventListener("error", () => show(at + 1), { once: true }); }
+    };
+    const stop = () => { clearInterval(timer); timer = null; };
+    const start = () => { stop(); if (!paused) timer = setInterval(() => show(at + 1), 7000); };
+    const setPaused = (p) => {
+      paused = p;
+      pauseBtn.setAttribute("aria-pressed", String(p));
+      pauseBtn.setAttribute("aria-label", p ? "Play the photos" : "Pause the photos");
+      p ? stop() : start();
+    };
+    $("[data-hero-prev]", heroNav).addEventListener("click", () => { show(at - 1); start(); });
+    $("[data-hero-next]", heroNav).addEventListener("click", () => { show(at + 1); start(); });
+    pauseBtn.addEventListener("click", () => setPaused(!paused));
+    document.addEventListener("visibilitychange", () => (document.hidden ? stop() : start()));
+    heroNav.hidden = false;
+    setPaused(paused);
+    window.addEventListener("load", () => load(slides[1]), { once: true });
+  }
+
   /* Menu --------------------------------------------------------------- */
   const toggle = $("[data-menu-toggle]");
   const menu = $("#site-menu");
