@@ -6,7 +6,7 @@ import { getDict } from "@/lib/i18n/translate";
 import { Arrow, COMPANY_SITE, DAVID, DbNotice, ExpertCard, firstSentence, Icon, ListingCard, listingPrice, listingTitle, SiteFooter, SiteHeader, Specs } from "@/components/site";
 import { BriefForm } from "@/components/brief-form";
 import { Em } from "@/components/em";
-import { FEW_LISTINGS, SEARCH_FORM_FROM } from "@/lib/catalogue";
+import { FEW_LISTINGS, PRICE_STEPS, priceStepLabel, SEARCH_FORM_FROM } from "@/lib/catalogue";
 
 export const dynamic = "force-dynamic";
 type Params = Promise<{ lang: string }>;
@@ -33,7 +33,7 @@ export default async function Home({ params }: { params: Params }) {
 
   return (
     <>
-      <SiteHeader t={t} lang={lang} />
+      <SiteHeader t={t} lang={lang} home />
       <main id="main">
         <section className="hero hero--sales">
           <div className="hero__media">
@@ -48,7 +48,7 @@ export default async function Home({ params }: { params: Params }) {
             <h1 className="hero__title hero__title--sales"><Em text={h.title} /></h1>
             <p className="hero__lede">{h.lead}</p>
             <div className="hero__actions">
-              <a className="btn btn--light" href={few ? "#brief" : `${href(lang, "/properties")}#brief`}>{t.nav.sendBrief}<Arrow /></a>
+              <a className="btn btn--light" href="#brief">{t.nav.sendBrief}<Arrow /></a>
               <Link className="btn btn--ghost-light" href={href(lang, "/properties")}>{h.seeProperties}</Link>
             </div>
           </div>
@@ -76,9 +76,17 @@ export default async function Home({ params }: { params: Params }) {
                 </select>
               </div>
               <div className="search-field">
-                <label htmlFor="h-price">{t.search.budget}</label>
-                <select id="h-price" name="price" defaultValue="">
-                  <option value="">{t.search.anyPrice}</option><option value="0-5">{t.search.upTo5}</option><option value="5-10">{t.search.from5to10}</option><option value="10-">{t.search.over10}</option>
+                <label htmlFor="h-min">{t.search.budgetFrom}</label>
+                <select id="h-min" name="min" defaultValue="">
+                  <option value="">{t.search.noMin}</option>
+                  {PRICE_STEPS.map((n) => <option key={n} value={n}>{priceStepLabel(n)}</option>)}
+                </select>
+              </div>
+              <div className="search-field">
+                <label htmlFor="h-max">{t.search.budgetTo}</label>
+                <select id="h-max" name="max" defaultValue="">
+                  <option value="">{t.search.noMax}</option>
+                  {PRICE_STEPS.map((n) => <option key={n} value={n}>{priceStepLabel(n)}</option>)}
                 </select>
               </div>
               <div className="search-field">
@@ -240,7 +248,7 @@ export default async function Home({ params }: { params: Params }) {
           </div>
         </section>
       </main>
-      <SiteFooter t={t} lang={lang} />
+      <SiteFooter t={t} lang={lang} home />
     </>
   );
 }

@@ -8,16 +8,16 @@ import type { Lang } from "@/lib/i18n";
 export function BriefForm({ t, lang, error, compact }: { t: Dict; lang: Lang; error?: boolean; compact?: boolean }) {
   const B = t.brief;
   return (
-    <form action={submitBrief} aria-label={B.aria} className={`brief-form${compact ? " brief-form--compact" : ""}`}><div className="hp" aria-hidden="true"><label>Website<input name="website" tabIndex={-1} autoComplete="off" /></label></div>
+    <form action={submitBrief} aria-label={B.aria} data-contact-either={B.error} className={`brief-form${compact ? " brief-form--compact" : ""}`}><div className="hp" aria-hidden="true"><label>Website<input name="website" tabIndex={-1} autoComplete="off" /></label></div>
       <input type="hidden" name="lang" value={lang} />
       {error ? <p className="note-err" role="alert">{B.error}</p> : null}
       <div className="brief-form__grid">
         <div className="field"><label htmlFor="b-name">{B.name} <span aria-hidden="true">*</span></label><input id="b-name" name="name" autoComplete="name" required aria-required="true" /></div>
-        <div className="field"><label htmlFor="b-email">{B.email}</label><input id="b-email" name="email" type="email" autoComplete="email" /></div>
-        <div className="field"><label htmlFor="b-phone">{B.phone}</label><input id="b-phone" name="phone" type="tel" autoComplete="tel" /></div>
+        <div className="field"><label htmlFor="b-email">{B.email} <span aria-hidden="true">*</span></label><input id="b-email" name="email" type="email" autoComplete="email" aria-describedby="b-contact-note" /></div>
+        <div className="field"><label htmlFor="b-phone">{B.phone} <span aria-hidden="true">*</span></label><input id="b-phone" name="phone" type="tel" autoComplete="tel" aria-describedby="b-contact-note" /></div>
         <div className="field">
           <label htmlFor="b-timing">{B.timing}</label>
-          <select id="b-timing" name="timing"><option value="Within 3 months">{B.timing1}</option><option value="3 to 12 months">{B.timing2}</option><option value="Just looking">{B.timing3}</option></select>
+          <select id="b-timing" name="timing" defaultValue=""><option value="">{B.timingSelect}</option><option value="Within 3 months">{B.timing1}</option><option value="3 to 12 months">{B.timing2}</option><option value="Just looking">{B.timing3}</option></select>
         </div>
         <div className="field"><label htmlFor="b-min">{B.budgetFrom}</label><input id="b-min" name="min" inputMode="numeric" placeholder={B.examplePrice1} /></div>
         <div className="field"><label htmlFor="b-max">{B.budgetTo}</label><input id="b-max" name="max" inputMode="numeric" placeholder={B.examplePrice2} /></div>
@@ -34,6 +34,7 @@ export function BriefForm({ t, lang, error, compact }: { t: Dict; lang: Lang; er
         <button className="btn" type="submit">{B.send}<Arrow /></button>
         <span className="form-note">{B.orWrite} <a href={`mailto:${DAVID.email}`}>{DAVID.email}</a></span>
       </div>
+      <p className="form-note" id="b-contact-note">* {B.contactNote}</p>
     </form>
   );
 }

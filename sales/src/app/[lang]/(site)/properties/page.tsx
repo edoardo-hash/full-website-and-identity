@@ -7,7 +7,7 @@ import { getDict } from "@/lib/i18n/translate";
 import { DbNotice, ExpertCard, Icon, isPlot, ListingRow, SiteFooter, SiteHeader } from "@/components/site";
 import { BriefForm } from "@/components/brief-form";
 import { MustHaveChips } from "@/components/must-haves";
-import { FEW_LISTINGS } from "@/lib/catalogue";
+import { FEW_LISTINGS, PRICE_STEPS, priceStepLabel } from "@/lib/catalogue";
 
 export const dynamic = "force-dynamic";
 
@@ -32,7 +32,12 @@ export default async function Properties({ params, searchParams }: { params: Par
   const showFilters = all.length >= FEW_LISTINGS;
   const areas = [...new Set(all.map((l) => l.area))].sort();
   const area = one(sp.area);
-  const [lo, hi] = one(sp.price).split("-").map((x) => (x ? Number(x) * 1e6 : null));
+  // Budget: ?min= and ?max= in euros (from / to, 11 Dec 2026). Old links with ?price=0-5 (millions) still work.
+  const euros = (v: string) => (Number(v) > 0 ? Number(v) : null);
+  const [oldLo, oldHi] = one(sp.price).split("-").map((x) => (Number(x) > 0 ? Number(x) * 1e6 : null));
+  let lo = euros(one(sp.min)) ?? oldLo ?? null;
+  let hi = euros(one(sp.max)) ?? oldHi ?? null;
+  if (lo !== null && hi !== null && lo > hi) [lo, hi] = [hi, lo];
   const beds = Number(one(sp.beds)) || 0;
   // ?licence=1 is the home page's "licensed villas" link.
   const must = MUST_HAVES.filter((m) => one(sp[`m_${m.key}`]) === "on" || (m.key === "licence" && one(sp.licence) === "1"));
@@ -42,8 +47,8 @@ export default async function Properties({ params, searchParams }: { params: Par
     (l) =>
       (!area || l.area === area) &&
       (!beds || (!isPlot(l) && (l.legalBedrooms ?? l.bedrooms) >= beds)) &&
-      (lo === null || lo === undefined || (l.askingPrice ?? Infinity) >= lo) &&
-      (hi === null || hi === undefined || (l.askingPrice ?? 0) <= hi) &&
+      (lo === null || (l.askingPrice ?? Infinity) >= lo) &&
+      (hi === null || (l.askingPrice ?? 0) <= hi) &&
       must.every((m) => m.match(l)),
   );
   if (sort === "price-desc") list = [...list].sort((a, b) => (b.askingPrice ?? 0) - (a.askingPrice ?? 0));
@@ -85,8 +90,13 @@ export default async function Properties({ params, searchParams }: { params: Par
                   <select className="filter-select" name="beds" defaultValue={one(sp.beds)} aria-label={t.search.bedrooms}>
                     <option value="">{t.search.anyBedrooms}</option><option value="4">4+</option><option value="5">5+</option><option value="6">6+</option><option value="7">7+</option>
                   </select>
-                  <select className="filter-select" name="price" defaultValue={one(sp.price)} aria-label={t.search.budget}>
-                    <option value="">{t.search.anyPrice}</option><option value="0-5">{t.search.upTo5}</option><option value="5-10">{t.search.from5to10}</option><option value="10-">{t.search.over10}</option>
+                  <select className="filter-select" name="min" defaultValue={lo !== null && PRICE_STEPS.includes(lo) ? String(lo) : ""} aria-label={t.search.budgetFrom}>
+                    <option value="">{t.search.budgetFrom}</option>
+                    {PRICE_STEPS.map((n) => <option key={n} value={n}>{priceStepLabel(n)}</option>)}
+                  </select>
+                  <select className="filter-select" name="max" defaultValue={hi !== null && PRICE_STEPS.includes(hi) ? String(hi) : ""} aria-label={t.search.budgetTo}>
+                    <option value="">{t.search.budgetTo}</option>
+                    {PRICE_STEPS.map((n) => <option key={n} value={n}>{priceStepLabel(n)}</option>)}
                   </select>
                   <select className="filter-select" name="sort" defaultValue={sort} aria-label={Li.sortBy}>
                     <option value="price">{Li.priceLow}</option><option value="price-desc">{Li.priceHigh}</option><option value="new">{Li.newest}</option>

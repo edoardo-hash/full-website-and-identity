@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { PORTAL_LOGIN_URL } from "@/lib/portal-link";
 import { headers } from "next/headers";
 import type { Listing } from "@/lib/data";
 import type { Dict } from "@/lib/i18n/en";
@@ -32,8 +31,15 @@ export const Icon = {
   lock: () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="1" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></svg>,
 };
 
-export async function SiteHeader({ t, lang, current }: { t: Dict; lang: Lang; current?: "properties" | "sell" }) {
+/**
+ * Where "Send your brief" goes: the form on the home page when we are on it, else the one on Properties
+ * (11 Dec 2026: on the home page the header sent people to another page for a form that was already there).
+ */
+const briefHref = (lang: Lang, home?: boolean) => (home ? "#brief" : `${href(lang, "/properties")}#brief`);
+
+export async function SiteHeader({ t, lang, current, home }: { t: Dict; lang: Lang; current?: "properties" | "sell"; home?: boolean }) {
   const path = (await headers()).get("x-path") || "/";
+  const brief = briefHref(lang, home);
   const items = [
     [href(lang, "/properties"), t.nav.properties, current === "properties"],
     [href(lang, "/sell"), t.nav.sell, current === "sell"],
@@ -73,7 +79,7 @@ export async function SiteHeader({ t, lang, current }: { t: Dict; lang: Lang; cu
             {langs}
             <a className="header-phone" href={`mailto:${DAVID.email}`}>{DAVID.email}</a>
             {/* A plain link, so the jump to the form on another page always scrolls. */}
-            <a className="btn btn--small btn--ghost" href={`${href(lang, "/properties")}#brief`}>{t.nav.sendBrief}</a>
+            <a className="btn btn--small btn--ghost" href={brief}>{t.nav.sendBrief}</a>
             <button className="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" data-menu-toggle>
               <span /><span /><span className="sr-only">{t.nav.menu}</span>
             </button>
@@ -82,7 +88,7 @@ export async function SiteHeader({ t, lang, current }: { t: Dict; lang: Lang; cu
       </header>
       <div className="site-menu" id="site-menu" aria-hidden="true">
         <nav className="site-menu__nav" aria-label="Mobile">
-          <ul>{links}<li><a href={`${href(lang, "/properties")}#brief`}>{t.nav.sendBrief}</a></li></ul>
+          <ul>{links}<li><a href={brief}>{t.nav.sendBrief}</a></li></ul>
           {langs}
         </nav>
         <div className="site-menu__aside">
@@ -106,7 +112,7 @@ export async function SiteHeader({ t, lang, current }: { t: Dict; lang: Lang; cu
   );
 }
 
-export function SiteFooter({ t, lang }: { t: Dict; lang: Lang }) {
+export function SiteFooter({ t, lang, home }: { t: Dict; lang: Lang; home?: boolean }) {
   return (
     <footer className="site-footer">
       <div className="wrap">
@@ -132,7 +138,7 @@ export function SiteFooter({ t, lang }: { t: Dict; lang: Lang }) {
               <ul>
                 <li><Link href={href(lang, "/properties")}>{t.nav.properties}</Link></li>
                 <li><Link href={href(lang, "/sell")}>{t.nav.sell}</Link></li>
-                <li><a href={`${href(lang, "/properties")}#brief`}>{t.nav.sendBrief}</a></li>
+                <li><a href={briefHref(lang, home)}>{t.nav.sendBrief}</a></li>
               </ul>
             </div>
             <div className="footer-col">
@@ -140,7 +146,6 @@ export function SiteFooter({ t, lang }: { t: Dict; lang: Lang }) {
               <ul>
                 <li><a href={COMPANY_SITE} target="_blank" rel="noopener">{t.footer.villaRentals}</a></li>
                 <li><a href={`${COMPANY_SITE}/owners/`} target="_blank" rel="noopener">{t.footer.forOwners}</a></li>
-                <li><a href={PORTAL_LOGIN_URL}>{t.nav.agentSignIn}</a></li>
               </ul>
             </div>
             <div className="footer-col">
