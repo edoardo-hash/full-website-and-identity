@@ -4203,3 +4203,8 @@ dialog.lightbox::backdrop { background: transparent; }
   .brief-form--compact .brief-form__grid .field:has(input[name="name"]), .brief-form--compact .brief-form__grid .field:has(input[name="email"]),
   .brief-form--compact .brief-form__grid .field:has(input[name="phone"]), .brief-form--compact .brief-form__grid .field:has(input[name="areas"]) { grid-column: 1 / -1; }
 }
+
+/* Properties page head without the count block (11 Dec 2026): the title has the full width and stays on one line
+   where it fits. */
+.page-head__top > div:only-child { grid-column: 1 / -1; }
+.page-head__top > div:only-child h1 { max-width: none; }
