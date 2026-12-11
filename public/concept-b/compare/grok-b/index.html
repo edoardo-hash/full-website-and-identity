@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Concept B — Mediterranean Luxury | Invenio Homes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bone: #f6f1e7;
+      --bone-2: #efece6;
+      --white: #fffdf8;
+      --ink: #16140f;
+      --ink-2: #2b2720;
+      --muted: #625c4e;
+      --clay: #8a512f;
+      --clay-soft: #c08a63;
+      --sand: #ddd1bd;
+      --sea: #1d2a26;
+      --line: rgba(22, 20, 15, 0.1);
+      --serif: "Cormorant Garamond", "Times New Roman", serif;
+      --sans: "Jost", "Helvetica Neue", Arial, sans-serif;
+      --max: 1600px;
+      --gutter: clamp(20px, 5vw, 72px);
+      --ease: cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--sans);
+      font-weight: 300;
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--ink);
+      background: var(--bone);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    img { max-width: 100%; display: block; height: auto; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; border: none; background: none; cursor: pointer; color: inherit; }
+
+    /* ——— Cinematic header ——— */
+    .site-header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      height: 80px;
+      display: flex;
+      align-items: center;
+      transition: background 0.5s var(--ease), color 0.5s;
+    }
+    .site-header.is-scrolled {
+      background: rgba(246, 241, 231, 0.94);
+      backdrop-filter: blur(16px);
+      color: var(--ink);
+      box-shadow: 0 1px 0 var(--line);
+    }
+    .header-inner {
+      width: 100%;
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 var(--gutter);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand img { height: 26px; width: auto; }
+    .brand--light { display: block; }
+    .brand--dark { display: none; }
+    .site-header.is-scrolled .brand--light { display: none; }
+    .site-header.is-scrolled .brand--dark { display: block; }
+    .site-header:not(.is-scrolled) { color: var(--white); }
+
+    .nav-primary {
+      display: flex;
+      gap: 36px;
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 400;
+    }
+    .nav-primary a {
+      opacity: 0.8;
+      transition: opacity 0.25s;
+      position: relative;
+    }
+    .nav-primary a::after {
+      content: "";
+      position: absolute;
+      left: 0; right: 0; bottom: -4px;
+      height: 1px;
+      background: currentColor;
+      transform: scaleX(0);
+      transition: transform 0.3s var(--ease);
+    }
+    .nav-primary a:hover { opacity: 1; }
+    .nav-primary a:hover::after { transform: scaleX(1); }
+
+    .btn-portal {
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 12px 22px;
+      border: 1px solid currentColor;
+      border-radius: 999px;
+      opacity: 0.9;
+      transition: all 0.3s;
+    }
+    .btn-portal:hover { opacity: 1; background: rgba(255,255,255,0.1); }
+    .site-header.is-scrolled .btn-portal:hover { background: rgba(22,20,15,0.06); }
+
+    .menu-toggle { display: none; }
+
+    /* ——— Full-bleed cinematic hero ——— */
+    .hero {
+      position: relative;
+      height: 100vh;
+      height: 100dvh;
+      min-height: 640px;
+      display: flex;
+      align-items: flex-end;
+      color: var(--white);
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+    .hero-bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 35%;
+      transform: scale(1.04);
+    }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to top,
+        rgba(22, 20, 15, 0.72) 0%,
+        rgba(22, 20, 15, 0.28) 45%,
+        rgba(22, 20, 15, 0.15) 100%
+      );
+      z-index: 1;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 var(--gutter) clamp(56px, 8vh, 100px);
+    }
+    .hero-eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      opacity: 0.75;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .hero-eyebrow::before {
+      content: "";
+      width: 36px;
+      height: 1px;
+      background: currentColor;
+    }
+    .hero h1 {
+      font-family: var(--serif);
+      font-weight: 300;
+      font-size: clamp(48px, 7.5vw, 92px);
+      line-height: 1.02;
+      letter-spacing: -0.025em;
+      max-width: 14ch;
+      margin-bottom: 24px;
+    }
+    .hero h1 em {
+      font-style: italic;
+      color: var(--sand);
+    }
+    .hero-lead {
+      font-size: clamp(15px, 1.3vw, 18px);
+      line-height: 1.65;
+      max-width: 38ch;
+      opacity: 0.88;
+      margin-bottom: 36px;
+      font-weight: 300;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 48px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 16px 28px;
+      border-radius: 999px;
+      transition: all 0.3s var(--ease);
+    }
+    .btn--solid {
+      background: var(--white);
+      color: var(--ink);
+    }
+    .btn--solid:hover { background: var(--bone); transform: translateY(-1px); }
+    .btn--ghost {
+      border: 1px solid rgba(255,255,255,0.4);
+      color: var(--white);
+    }
+    .btn--ghost:hover { border-color: rgba(255,255,255,0.85); background: rgba(255,255,255,0.06); }
+
+    .hero-stats {
+      display: flex;
+      gap: 48px;
+      border-top: 1px solid rgba(255,255,255,0.18);
+      padding-top: 28px;
+    }
+    .stat-value {
+      font-family: var(--serif);
+      font-size: 32px;
+      font-weight: 300;
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+    .stat-label {
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      opacity: 0.55;
+    }
+
+    /* ——— Cinematic chapter: Portfolio ——— */
+    .chapter {
+      padding: clamp(100px, 14vw, 160px) 0;
+    }
+    .chapter--bone { background: var(--bone); }
+    .chapter--white { background: var(--white); }
+    .chapter--ink { background: var(--ink); color: var(--white); }
+
+    .chapter-header {
+      max-width: var(--max);
+      margin: 0 auto 64px;
+      padding: 0 var(--gutter);
+      text-align: center;
+    }
+    .chapter-header .label {
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--clay);
+      margin-bottom: 18px;
+    }
+    .chapter--ink .chapter-header .label { color: var(--clay-soft); }
+    .chapter-header h2 {
+      font-family: var(--serif);
+      font-weight: 300;
+      font-size: clamp(36px, 4.5vw, 56px);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      max-width: 18ch;
+      margin: 0 auto 20px;
+    }
+    .chapter-header p {
+      font-size: 16px;
+      color: var(--muted);
+      max-width: 42ch;
+      margin: 0 auto;
+      font-weight: 300;
+    }
+    .chapter--ink .chapter-header p { color: rgba(255,255,255,0.65); }
+
+    /* Portfolio as film stills */
+    .film-grid {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 var(--gutter);
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 24px;
+    }
+    .film-card {
+      position: relative;
+      overflow: hidden;
+      display: block;
+      color: var(--white);
+    }
+    .film-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 1.2s var(--ease);
+    }
+    .film-card:hover img { transform: scale(1.05); }
+    .film-card--large { grid-row: span 2; min-height: 620px; }
+    .film-card--small { min-height: 298px; }
+    .film-caption {
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      padding: 28px 28px 24px;
+      background: linear-gradient(to top, rgba(22,20,15,0.75), transparent);
+    }
+    .film-caption .loc {
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      opacity: 0.75;
+      margin-bottom: 6px;
+    }
+    .film-caption h3 {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: 26px;
+      margin-bottom: 4px;
+    }
+    .film-caption .specs {
+      font-size: 13px;
+      opacity: 0.7;
+      font-weight: 300;
+    }
+
+    .chapter-cta {
+      text-align: center;
+      margin-top: 48px;
+    }
+    .chapter-cta a {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--clay);
+      border-bottom: 1px solid transparent;
+      padding-bottom: 2px;
+      transition: border-color 0.25s;
+    }
+    .chapter-cta a:hover { border-color: var(--clay); }
+
+    /* ——— Destinations as atmospheric panels ——— */
+    .dest-panels {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      min-height: 520px;
+    }
+    .dest-panel {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-end;
+      color: var(--white);
+      min-height: 420px;
+    }
+    .dest-panel img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 1.4s var(--ease);
+    }
+    .dest-panel:hover img { transform: scale(1.06); }
+    .dest-panel::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(22,20,15,0.7) 0%, rgba(22,20,15,0.15) 60%);
+      z-index: 1;
+    }
+    .dest-panel-content {
+      position: relative;
+      z-index: 2;
+      padding: 32px 28px;
+      width: 100%;
+    }
+    .dest-panel .num {
+      font-family: var(--serif);
+      font-size: 14px;
+      opacity: 0.6;
+      margin-bottom: 8px;
+      letter-spacing: 0.08em;
+    }
+    .dest-panel h3 {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: 28px;
+      margin-bottom: 8px;
+    }
+    .dest-panel p {
+      font-size: 13px;
+      opacity: 0.75;
+      font-weight: 300;
+      max-width: 22ch;
+      line-height: 1.5;
+    }
+
+    /* ——— Story block ——— */
+    .story {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 var(--gutter);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    .story-media {
+      position: relative;
+    }
+    .story-media img {
+      width: 100%;
+      aspect-ratio: 4/5;
+      object-fit: cover;
+    }
+    .story-content .label {
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--clay);
+      margin-bottom: 16px;
+    }
+    .story-content h2 {
+      font-family: var(--serif);
+      font-weight: 300;
+      font-size: clamp(32px, 3.8vw, 46px);
+      line-height: 1.12;
+      margin-bottom: 22px;
+      max-width: 14ch;
+    }
+    .story-content > p {
+      font-size: 16px;
+      color: var(--ink-2);
+      max-width: 38ch;
+      margin-bottom: 36px;
+      font-weight: 300;
+      line-height: 1.7;
+    }
+    .story-pillars {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .story-pillar {
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+    }
+    .story-pillar .num {
+      font-family: var(--serif);
+      font-size: 20px;
+      color: var(--clay);
+      min-width: 28px;
+    }
+    .story-pillar h4 {
+      font-size: 15px;
+      font-weight: 500;
+      margin-bottom: 4px;
+    }
+    .story-pillar p {
+      font-size: 14px;
+      color: var(--muted);
+      font-weight: 300;
+      line-height: 1.5;
+    }
+
+    /* ——— Platform as invitation ——— */
+    .platform-invite {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 var(--gutter);
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 64px;
+      align-items: center;
+    }
+    .platform-invite h2 {
+      font-family: var(--serif);
+      font-weight: 300;
+      font-size: clamp(32px, 3.8vw, 48px);
+      line-height: 1.1;
+      margin-bottom: 20px;
+    }
+    .platform-invite p {
+      font-size: 16px;
+      opacity: 0.75;
+      max-width: 36ch;
+      margin-bottom: 32px;
+      font-weight: 300;
+    }
+    .platform-invite .btn--solid {
+      background: var(--white);
+      color: var(--ink);
+    }
+    .platform-invite img {
+      width: 100%;
+      aspect-ratio: 16/11;
+      object-fit: cover;
+    }
+
+    /* ——— Closing invitation ——— */
+    .closing {
+      text-align: center;
+      padding: clamp(100px, 14vw, 160px) var(--gutter);
+      background: var(--bone-2);
+    }
+    .closing h2 {
+      font-family: var(--serif);
+      font-weight: 300;
+      font-size: clamp(36px, 4.5vw, 56px);
+      line-height: 1.1;
+      max-width: 16ch;
+      margin: 0 auto 24px;
+    }
+    .closing p {
+      font-size: 16px;
+      color: var(--muted);
+      max-width: 40ch;
+      margin: 0 auto 36px;
+      font-weight: 300;
+    }
+    .closing .btn--solid {
+      background: var(--ink);
+      color: var(--white);
+    }
+    .closing .btn--solid:hover { background: var(--ink-2); }
+
+    /* ——— Footer ——— */
+    .site-footer {
+      background: var(--ink);
+      color: var(--white);
+      padding: 72px 0 40px;
+    }
+    .footer-inner {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 var(--gutter);
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 56px;
+    }
+    .footer-brand img {
+      height: 24px;
+      margin-bottom: 20px;
+      filter: brightness(0) invert(1);
+    }
+    .footer-brand p {
+      font-size: 14px;
+      opacity: 0.55;
+      max-width: 26ch;
+      font-weight: 300;
+      line-height: 1.6;
+    }
+    .footer-col h5 {
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      opacity: 0.45;
+      margin-bottom: 18px;
+    }
+    .footer-col a {
+      display: block;
+      font-size: 14px;
+      opacity: 0.7;
+      margin-bottom: 12px;
+      transition: opacity 0.2s;
+    }
+    .footer-col a:hover { opacity: 1; }
+    .footer-bottom {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 28px var(--gutter) 0;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      opacity: 0.4;
+    }
+
+    .concept-badge {
+      position: fixed;
+      bottom: 24px;
+      left: 24px;
+      z-index: 200;
+      background: var(--ink);
+      color: var(--white);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 10px 16px;
+      border-radius: 4px;
+      opacity: 0.9;
+      pointer-events: none;
+    }
+
+    /* Responsive */
+    @media (max-width: 1100px) {
+      .film-grid { grid-template-columns: 1fr 1fr; }
+      .film-card--large { grid-row: auto; min-height: 420px; }
+      .dest-panels { grid-template-columns: 1fr 1fr; }
+      .story, .platform-invite { grid-template-columns: 1fr; gap: 40px; }
+      .footer-inner { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 720px) {
+      .nav-primary { display: none; }
+      .hero-stats { flex-wrap: wrap; gap: 28px; }
+      .film-grid { grid-template-columns: 1fr; }
+      .dest-panels { grid-template-columns: 1fr; }
+      .footer-inner { grid-template-columns: 1fr; gap: 32px; }
+      .footer-bottom { flex-direction: column; gap: 8px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="concept-badge">Concept B · Mediterranean Luxury</div>
+
+  <header class="site-header" id="header">
+    <div class="header-inner">
+      <a class="brand" href="#" aria-label="Invenio Homes">
+        <img class="brand--dark" src="https://full-website-and-identity.vercel.app/assets/img/invenio-logo.svg" alt="Invenio Homes" width="150" height="37" />
+        <img class="brand--light" src="https://full-website-and-identity.vercel.app/assets/img/invenio-logo-light.svg" alt="" width="150" height="37" />
+      </a>
+      <nav class="nav-primary" aria-label="Primary">
+        <a href="#portfolio">Portfolio</a>
+        <a href="#destinations">Destinations</a>
+        <a href="#about">About</a>
+        <a href="#platform">Platform</a>
+        <a href="#">Sales</a>
+      </nav>
+      <a class="btn-portal" href="https://portal-dev.invenio.tools/login">Go to the portal</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Full-bleed cinematic hero -->
+    <section class="hero">
+      <div class="hero-bg">
+        <img src="https://full-website-and-identity.vercel.app/assets/img/hero.webp" alt="A white villa with a pool surrounded by palms in Ibiza" width="1920" height="1280" />
+      </div>
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <p class="hero-eyebrow">Private villas · Ibiza & beyond</p>
+        <h1>1,009 villas.<br />50+ offers a day.<br /><em>One standard.</em></h1>
+        <p class="hero-lead">
+          Ibiza is home. Formentera, Mykonos and Bali follow the same rules: every house is visited and vetted, every calendar is kept up to date, and our team is on the island to support every booking.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn--solid" href="#">Become a partner agency →</a>
+          <a class="btn btn--ghost" href="#">List your villa with us</a>
+        </div>
+        <div class="hero-stats">
+          <div>
+            <div class="stat-value">2,796</div>
+            <div class="stat-label">Registered users</div>
+          </div>
+          <div>
+            <div class="stat-value">1,009</div>
+            <div class="stat-label">Villas listed</div>
+          </div>
+          <div>
+            <div class="stat-value">50+</div>
+            <div class="stat-label">Offers a day</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Portfolio as film stills -->
+    <section class="chapter chapter--bone" id="portfolio">
+      <div class="chapter-header">
+        <p class="label">The portfolio</p>
+        <h2>Houses we look after</h2>
+        <p>Three of the properties in our care. The full portfolio and live availability live inside the portal.</p>
+      </div>
+      <div class="film-grid">
+        <a class="film-card film-card--large" href="#">
+          <img src="https://full-website-and-identity.vercel.app/assets/img/card-can-nemo.webp" alt="Can Nemo, Cap Martinet, Ibiza" />
+          <div class="film-caption">
+            <p class="loc">Cap Martinet · Ibiza</p>
+            <h3>Can Nemo</h3>
+            <p class="specs">6 bedrooms · 5 baths · sleeps 12</p>
+          </div>
+        </a>
+        <a class="film-card film-card--small" href="#">
+          <img src="https://full-website-and-identity.vercel.app/assets/img/card-villa-marielle.webp" alt="Villa Marielle, San José, Ibiza" />
+          <div class="film-caption">
+            <p class="loc">San José · Ibiza</p>
+            <h3>Villa Marielle</h3>
+            <p class="specs">5 bedrooms · sleeps 10</p>
+          </div>
+        </a>
+        <a class="film-card film-card--small" href="#">
+          <img src="https://full-website-and-identity.vercel.app/assets/img/card-villa-shiva.webp" alt="Villa Shiva, Can Rimbau, Ibiza" />
+          <div class="film-caption">
+            <p class="loc">Can Rimbau · Ibiza</p>
+            <h3>Villa Shiva</h3>
+            <p class="specs">4 bedrooms · sleeps 8</p>
+          </div>
+        </a>
+      </div>
+      <div class="chapter-cta">
+        <a href="https://portal-dev.invenio.tools/login">Search the full portfolio →</a>
+      </div>
+    </section>
+
+    <!-- Destinations as atmospheric full panels -->
+    <section id="destinations">
+      <div class="chapter-header" style="padding-top: 100px; background: var(--white); margin-bottom: 0;">
+        <p class="label">Destinations</p>
+        <h2>Four islands, one standard</h2>
+        <p>Different light, different rhythm. The same way of working.</p>
+      </div>
+      <div class="dest-panels">
+        <a class="dest-panel" href="#">
+          <img src="https://full-website-and-identity.vercel.app/assets/img/dest-ibiza.webp" alt="Ibiza" />
+          <div class="dest-panel-content">
+            <p class="num">01</p>
+            <h3>Ibiza</h3>
+            <p>The original. Private villas, long summers, a portfolio built over years.</p>
+          </div>
+        </a>
+        <a class="dest-panel" href="#">
+          <img src="https://full-website-and-identity.vercel.app/assets/img/dest-formentera.webp" alt="Formentera" />
+          <div class="dest-panel-content">
+            <p class="num">02</p>
+            <h3>Formentera</h3>
+            <p>White sand, shallow water and a slower rhythm, twenty minutes south.</p>
+          </div>
+        </a>
+        <a class="dest-panel" href="#">
+          <img src="https://full-website-and-identity.vercel.app/assets/img/dest-mykonos.webp" alt="Mykonos" />
+          <div class="dest-panel-content">
+            <p class="num">03</p>
+            <h3>Mykonos</h3>
+            <p>Cycladic light, private pools and the same standard of villa.</p>
+          </div>
+        </a>
+        <a class="dest-panel" href="#">
+          <img src="https://full-website-and-identity.vercel.app/assets/img/dest-bali.webp" alt="Bali" />
+          <div class="dest-panel-content">
+            <p class="num">04</p>
+            <h3>Bali</h3>
+            <p>Tropical houses, open pavilions and a different kind of island luxury.</p>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- Company story -->
+    <section class="chapter chapter--bone" id="about">
+      <div class="story">
+        <div class="story-media">
+          <img src="https://full-website-and-identity.vercel.app/assets/img/about.webp" alt="A white villa and pool in Ibiza" />
+        </div>
+        <div class="story-content">
+          <p class="label">The company</p>
+          <h2>A curated network of luxury villas and professional agents</h2>
+          <p>Invenio Homes was founded by experienced professionals and born from a passion for property. Our standards are unwaveringly high — across Ibiza, Formentera, Mykonos and Bali.</p>
+          <div class="story-pillars">
+            <div class="story-pillar">
+              <span class="num">01</span>
+              <div>
+                <h4>Technology</h4>
+                <p>A custom-built search tool and dashboard, developed alongside market leaders.</p>
+              </div>
+            </div>
+            <div class="story-pillar">
+              <span class="num">02</span>
+              <div>
+                <h4>Villas</h4>
+                <p>Every house is vetted to our best-of-class standard and constantly monitored.</p>
+              </div>
+            </div>
+            <div class="story-pillar">
+              <span class="num">03</span>
+              <div>
+                <h4>People</h4>
+                <p>Account managers who know the houses, the owners and the island.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Platform -->
+    <section class="chapter chapter--ink" id="platform">
+      <div class="platform-invite">
+        <div>
+          <p class="label" style="color: var(--clay-soft); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; margin-bottom: 16px;">Always evolving</p>
+          <h2>One platform for agents and owners</h2>
+          <p>Built by people who rent villas every day: live calendars, net prices and offers in a few clicks for agents, and full visibility of bookings for owners.</p>
+          <a class="btn btn--solid" href="#">Visit the platform →</a>
+        </div>
+        <div>
+          <img src="https://full-website-and-identity.vercel.app/assets/img/platform.webp" alt="A shaded terrace at an Ibiza villa" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Closing invitation -->
+    <section class="closing">
+      <h2>Let’s talk about your portfolio</h2>
+      <p>For agents, concierges and owners — tell us what you need and we will show you the houses, the platform and the people behind them.</p>
+      <a class="btn btn--solid" href="#">Get in touch →</a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img src="https://full-website-and-identity.vercel.app/assets/img/invenio-logo.svg" alt="Invenio Homes" width="140" height="34" />
+        <p>Private villas in Ibiza, Formentera, Mykonos and Bali. One standard. On the island.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Explore</h5>
+        <a href="#">Portfolio</a>
+        <a href="#">Destinations</a>
+        <a href="#">The Platform</a>
+        <a href="#">Sales</a>
+      </div>
+      <div class="footer-col">
+        <h5>Company</h5>
+        <a href="#">About us</a>
+        <a href="#">The team</a>
+        <a href="#">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h5>Contact</h5>
+        <a href="mailto:david@inveniohomes.com">david@inveniohomes.com</a>
+        <a href="#">Santa Eulària, Ibiza</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© Invenio Homes SL · Santa Eulària des Riu, Ibiza</span>
+      <span>Concept B preview — Mediterranean Luxury</span>
+    </div>
+  </footer>
+
+  <script>
+    const header = document.getElementById('header');
+    const onScroll = () => {
+      header.classList.toggle('is-scrolled', window.scrollY > 60);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  </script>
+</body>
+</html>

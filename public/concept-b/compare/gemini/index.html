@@ -1,0 +1,1315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>INVENIO — Mediterranean Luxury Villa Portfolio | Concept Preview</title>
+
+  <!-- Google Fonts: Editorial, Luxury Serif, Geometric Sans, Technical Mono, Avant-Garde Display -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=IBM+Plex+Mono:wght@300;400;500&family=Instrument+Serif:ital@0;1&family=Syne:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            cormorant: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            instrument: ['"Instrument Serif"', 'Georgia', 'serif'],
+            dm: ['"DM Sans"', 'sans-serif'],
+            mono: ['"IBM Plex Mono"', 'monospace'],
+            syne: ['"Syne"', 'sans-serif'],
+          },
+          colors: {
+            limestone: '#F6F3EC',
+            travertine: '#EAE3D6',
+            plaster: '#F2EBE0',
+            sand: '#DFD5C5',
+            alabaster: '#F4F3EF',
+            obsidian: '#111110',
+            charcoal: '#1A1917',
+            espresso: '#241E1A',
+            olive: '#2E382E',
+            oliveDark: '#222922',
+            terracotta: '#9C5B3C',
+            brass: '#B89F7D',
+            stoneMuted: '#6E6960',
+            hairline: '#D6CFC2',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Base Reset & Smooth Typography */
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      background-color: #F6F3EC;
+      color: #1A1917;
+    }
+
+    /* Custom Scrollbar Removal for Lookbook */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Concept B: Subtle Slow Cinema Zoom */
+    @keyframes slowCinemaZoom {
+      0% { transform: scale(1.0); }
+      100% { transform: scale(1.07); }
+    }
+    .animate-cinema {
+      animation: slowCinemaZoom 22s ease-out forwards;
+    }
+
+    /* Subtle Fade In for Route Transitions */
+    @keyframes conceptFadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .concept-enter {
+      animation: conceptFadeIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Architectural Image Fallback Gradients */
+    .img-fallback-warm {
+      background: linear-gradient(135deg, #DED6C8 0%, #C5B8A5 50%, #9E8E78 100%);
+    }
+    .img-fallback-dark {
+      background: linear-gradient(135deg, #262523 0%, #181715 60%, #2C2722 100%);
+    }
+
+    /* Hairline Borders */
+    .border-hairline {
+      border-color: #D6CFC2;
+    }
+
+    /* Range Slider Styling for Concept C */
+    input[type="range"].precision-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      background: #262624;
+      height: 1px;
+      outline: none;
+    }
+    input[type="range"].precision-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 12px;
+      height: 12px;
+      background: #B89B72;
+      cursor: pointer;
+      border-radius: 0;
+    }
+  </style>
+</head>
+<body class="selection:bg-[#9C5B3C] selection:text-[#F6F3EC]">
+
+  <!-- ===================================================================== -->
+  <!-- MAIN APPLICATION CONTAINER (Dynamic Concept & View Rendering)         -->
+  <!-- ===================================================================== -->
+  <div id="app-root" class="min-h-screen pb-28"></div>
+
+  <!-- ===================================================================== -->
+  <!-- GLOBAL DRAWER / MODAL OVERLAY (Index Menu & B2B Offer Feedback)       -->
+  <!-- ===================================================================== -->
+  <div id="global-drawer" class="fixed inset-0 z-50 hidden">
+    <div id="drawer-backdrop" class="absolute inset-0 bg-black/40 backdrop-blur-[2px] transition-opacity"></div>
+    <div id="drawer-panel" class="absolute top-0 right-0 h-full w-full max-w-md bg-[#F6F3EC] text-[#1A1917] border-l border-[#D6CFC2] p-8 md:p-12 flex flex-col justify-between overflow-y-auto transition-transform duration-300">
+      <!-- Populated dynamically by JS -->
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- FLOATING ARCHITECTURAL PREVIEW & ROUTE SWITCHER BAR                   -->
+  <!-- ===================================================================== -->
+  <div class="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 w-[94vw] max-w-4xl">
+    <div class="bg-[#141413]/95 backdrop-blur-md text-[#F4F3EF] border border-[#2D2C29] px-3 py-2.5 md:px-5 md:py-3 flex flex-col md:flex-row items-center justify-between gap-3 shadow-2xl">
+      
+      <!-- Left: Active Route Indicator & Concept Switcher -->
+      <div class="flex flex-wrap items-center justify-center md:justify-start gap-1.5 md:gap-2 w-full md:w-auto">
+        <span id="active-route-badge" class="font-mono text-[10px] tracking-[0.18em] uppercase text-[#B89F7D] pr-2 border-r border-[#2D2C29] hidden sm:inline-block">
+          /concept-a
+        </span>
+        <button data-route="concept-a" class="route-btn font-mono text-[10px] md:text-[11px] tracking-[0.12em] uppercase px-2.5 py-1.5 transition-colors border border-transparent">
+          A · Editorial
+        </button>
+        <button data-route="concept-b" class="route-btn font-mono text-[10px] md:text-[11px] tracking-[0.12em] uppercase px-2.5 py-1.5 transition-colors border border-transparent">
+          B · Luxury
+        </button>
+        <button data-route="concept-c" class="route-btn font-mono text-[10px] md:text-[11px] tracking-[0.12em] uppercase px-2.5 py-1.5 transition-colors border border-transparent">
+          C · Luxury × Tech
+        </button>
+      </div>
+
+      <!-- Right: Secondary View Toggle (Landing vs Villa & B2B Offer) -->
+      <div class="flex items-center gap-1 border-t md:border-t-0 md:border-l border-[#2D2C29] pt-2 md:pt-0 md:pl-3 w-full md:w-auto justify-center">
+        <button data-view="landing" class="view-btn font-mono text-[10px] tracking-[0.12em] uppercase px-2.5 py-1.5 transition-colors">
+          Portfolio
+        </button>
+        <button data-view="villa" class="view-btn font-mono text-[10px] tracking-[0.12em] uppercase px-2.5 py-1.5 transition-colors">
+          Villa &amp; B2B Offer
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION LOGIC & DATA                                              -->
+  <!-- ===================================================================== -->
+  <script>
+    /**
+     * INVENIO PORTFOLIO DATA
+     * Cohesive Mediterranean luxury villa dataset shared across all 3 concepts.
+     */
+    const VILLAS = [
+      {
+        id: 'can-sola',
+        plate: 'PLATE 01',
+        name: 'Can Sola',
+        region: 'Santa Agnès',
+        zone: 'Ibiza North',
+        coordinates: '39.0389° N, 1.3358° E',
+        bedrooms: 6,
+        sqm: 640,
+        plotSqm: 24000,
+        weeklyRate: 38500,
+        nightlyRate: 5500,
+        netMargin: '15%',
+        status: 'LIVE FEED · INSTANT HOLD',
+        statusShort: 'INSTANT HOLD',
+        poeticNote: 'Limestone terraces suspended above almond valleys, where morning light enters like a quiet tide.',
+        architect: 'Studio Blakstad & Atelier Nord',
+        imgMain: 'https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1600&q=85',
+        imgDetail: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=85',
+        imgPortrait: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1000&q=85'
+      },
+      {
+        id: 'villa-es-vedra',
+        plate: 'PLATE 02',
+        name: 'Villa Es Vedrà',
+        region: 'Cala Carbó',
+        zone: 'West Coast',
+        coordinates: '38.8781° N, 1.2294° E',
+        bedrooms: 7,
+        sqm: 820,
+        plotSqm: 18500,
+        weeklyRate: 54000,
+        nightlyRate: 7715,
+        netMargin: '14%',
+        status: 'LIVE FEED · DIRECT OWNER',
+        statusShort: 'DIRECT OWNER',
+        poeticNote: 'Cantilevered travertine facing the silent limestone monolith of Es Vedrà at dusk.',
+        architect: 'Estudio Vila 13',
+        imgMain: 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1600&q=85',
+        imgDetail: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1200&q=85',
+        imgPortrait: 'https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=1000&q=85'
+      },
+      {
+        id: 'finca-blanca',
+        plate: 'PLATE 03',
+        name: 'Finca Blanca',
+        region: 'San Lorenzo',
+        zone: 'Ibiza North',
+        coordinates: '39.0124° N, 1.4481° E',
+        bedrooms: 5,
+        sqm: 510,
+        plotSqm: 32000,
+        weeklyRate: 29000,
+        nightlyRate: 4140,
+        netMargin: '16%',
+        status: 'LIVE FEED · INSTANT HOLD',
+        statusShort: 'INSTANT HOLD',
+        poeticNote: 'A 19th-century sabina-wood finca restored with lime-washed silence and wild olive groves.',
+        architect: 'Atelier Balear',
+        imgMain: 'https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=1600&q=85',
+        imgDetail: 'https://images.unsplash.com/photo-1600573472591-ee6b68d14c68?auto=format&fit=crop&w=1200&q=85',
+        imgPortrait: 'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1000&q=85'
+      },
+      {
+        id: 'casa-tramuntana',
+        plate: 'PLATE 04',
+        name: 'Casa Tramuntana',
+        region: 'Cap de Barbaria',
+        zone: 'Formentera',
+        coordinates: '38.6472° N, 1.3910° E',
+        bedrooms: 5,
+        sqm: 480,
+        plotSqm: 15000,
+        weeklyRate: 42000,
+        nightlyRate: 6000,
+        netMargin: '15%',
+        status: 'LIVE FEED · EXCLUSIVE',
+        statusShort: 'EXCLUSIVE',
+        poeticNote: 'Raw coastal concrete and bleached cedar overlooking the southern horizon of Formentera.',
+        architect: 'M. Castelló Architecture',
+        imgMain: 'https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1600&q=85',
+        imgDetail: 'https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1200&q=85',
+        imgPortrait: 'https://images.unsplash.com/photo-1600585152220-90363fe7e115?auto=format&fit=crop&w=1000&q=85'
+      }
+    ];
+
+    /**
+     * APPLICATION STATE
+     */
+    const state = {
+      concept: 'concept-a', // 'concept-a' | 'concept-b' | 'concept-c'
+      view: 'landing',      // 'landing' | 'villa'
+      activeVillaIndex: 0,  // Used in Concept A ledger & Concept C telemetry
+      cHeroFrame: 0,        // Used in Concept C hero frame switcher
+      cZoneFilter: 'All',   // Used in Concept C telemetry filter
+      cNights: 7,           // Used in Concept C B2B calculator
+      bOfferGenerated: false // Used in Concept B partner atelier micro-interaction
+    };
+
+    const appRoot = document.getElementById('app-root');
+    const drawer = document.getElementById('global-drawer');
+    const drawerPanel = document.getElementById('drawer-panel');
+    const drawerBackdrop = document.getElementById('drawer-backdrop');
+
+    // Currency Formatter
+    const formatEUR = (num) => new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(num);
+
+    // Image fallback handler to guarantee zero broken icons
+    window.handleImgError = function(img, theme = 'warm') {
+      img.onerror = null;
+      img.style.opacity = '0';
+      if (img.parentElement) {
+        img.parentElement.classList.add(theme === 'dark' ? 'img-fallback-dark' : 'img-fallback-warm');
+      }
+    };
+
+    /**
+     * DRAWER CONTROLLER (Index Menu / Partner Access / Offer Request)
+     */
+    function openDrawer(type) {
+      let html = '';
+      if (type === 'index') {
+        html = `
+          <div>
+            <div class="flex items-center justify-between pb-6 border-b border-[#D6CFC2]">
+              <span class="font-mono text-[11px] tracking-[0.2em] uppercase text-[#6E6960]">INVENIO — INDEX</span>
+              <button onclick="closeDrawer()" class="font-mono text-[11px] tracking-[0.15em] uppercase hover:text-[#9C5B3C]">CLOSE [×]</button>
+            </div>
+            <nav class="mt-12 space-y-6">
+              <div>
+                <p class="font-mono text-[10px] tracking-[0.2em] uppercase text-[#6E6960] mb-3">PORTFOLIO ROUTES</p>
+                <ul class="space-y-4 font-cormorant text-3xl">
+                  <li><button onclick="navigate('concept-a', 'landing'); closeDrawer();" class="hover:italic hover:text-[#9C5B3C] transition-all text-left">01. Architectural Editorial (/concept-a)</button></li>
+                  <li><button onclick="navigate('concept-b', 'landing'); closeDrawer();" class="hover:italic hover:text-[#9C5B3C] transition-all text-left">02. Mediterranean Luxury (/concept-b)</button></li>
+                  <li><button onclick="navigate('concept-c', 'landing'); closeDrawer();" class="hover:italic hover:text-[#9C5B3C] transition-all text-left">03. Luxury Meets Tech (/concept-c)</button></li>
+                </ul>
+              </div>
+              <div class="pt-8 border-t border-[#D6CFC2]">
+                <p class="font-mono text-[10px] tracking-[0.2em] uppercase text-[#6E6960] mb-3">ACTIVE VIEWS</p>
+                <ul class="space-y-3 font-dm text-sm">
+                  <li><button onclick="setView('landing'); closeDrawer();" class="underline underline-offset-4 hover:text-[#9C5B3C]">Landing / Portfolio Overview</button></li>
+                  <li><button onclick="setView('villa'); closeDrawer();" class="underline underline-offset-4 hover:text-[#9C5B3C]">Villa Detail &amp; B2B Offer Architecture</button></li>
+                </ul>
+              </div>
+            </nav>
+          </div>
+          <div class="pt-8 border-t border-[#D6CFC2] font-mono text-[10px] tracking-[0.15em] text-[#6E6960] uppercase space-y-1">
+            <p>EIVISSA · FORMENTERA · BALEARIC ISLANDS</p>
+            <p>B2B PARTNER DESK — +34 971 000 412</p>
+          </div>
+        `;
+      } else if (type === 'offer') {
+        const v = VILLAS[state.activeVillaIndex] || VILLAS[0];
+        html = `
+          <div>
+            <div class="flex items-center justify-between pb-6 border-b border-[#D6CFC2]">
+              <span class="font-mono text-[11px] tracking-[0.2em] uppercase text-[#6E6960]">B2B WHITE-LABEL OFFER</span>
+              <button onclick="closeDrawer()" class="font-mono text-[11px] tracking-[0.15em] uppercase hover:text-[#9C5B3C]">CLOSE [×]</button>
+            </div>
+            <div class="mt-8">
+              <p class="font-mono text-[10px] tracking-[0.2em] uppercase text-[#9C5B3C]">SELECTED ESTATE</p>
+              <h3 class="font-cormorant text-4xl mt-1">${v.name}</h3>
+              <p class="font-mono text-xs text-[#6E6960] mt-1">${v.region} · ${v.bedrooms} Bedrooms · ${formatEUR(v.weeklyRate)} / wk</p>
+            </div>
+            <form id="offer-form" onsubmit="submitOfferRequest(event)" class="mt-8 space-y-5 font-dm">
+              <div>
+                <label class="block font-mono text-[10px] tracking-[0.18em] uppercase text-[#6E6960] mb-2">AGENCY / ADVISOR NAME</label>
+                <input type="text" required placeholder="e.g. Atelier Voyage London" class="w-full bg-transparent border-b border-[#1A1917] py-2 text-sm focus:outline-none focus:border-[#9C5B3C]" />
+              </div>
+              <div class="grid grid-cols-2 gap-4">
+                <div>
+                  <label class="block font-mono text-[10px] tracking-[0.18em] uppercase text-[#6E6960] mb-2">CHECK-IN</label>
+                  <input type="text" value="14 Jul 2026" class="w-full bg-transparent border-b border-[#1A1917] py-2 text-sm focus:outline-none focus:border-[#9C5B3C]" />
+                </div>
+                <div>
+                  <label class="block font-mono text-[10px] tracking-[0.18em] uppercase text-[#6E6960] mb-2">DURATION</label>
+                  <input type="text" value="7 Nights" class="w-full bg-transparent border-b border-[#1A1917] py-2 text-sm focus:outline-none focus:border-[#9C5B3C]" />
+                </div>
+              </div>
+              <div>
+                <label class="block font-mono text-[10px] tracking-[0.18em] uppercase text-[#6E6960] mb-2">CLIENT BRANDING MODE</label>
+                <select class="w-full bg-transparent border-b border-[#1A1917] py-2 text-sm focus:outline-none focus:border-[#9C5B3C]">
+                  <option>White-Label (Your Agency Header)</option>
+                  <option>Co-Branded with INVENIO</option>
+                  <option>Direct Net Rate Sheet (Internal)</option>
+                </select>
+              </div>
+              <button type="submit" class="w-full mt-4 bg-[#1A1917] text-[#F6F3EC] font-mono text-[11px] tracking-[0.2em] uppercase py-4 hover:bg-[#9C5B3C] transition-colors">
+                GENERATE LIVE OFFER LINK
+              </button>
+            </form>
+            <div id="offer-confirmation" class="hidden mt-8 p-5 border border-[#2E382E] bg-[#EAE3D6]/50">
+              <p class="font-mono text-[10px] tracking-[0.2em] uppercase text-[#2E382E]">OFFER LINK COMPILED</p>
+              <p class="font-dm text-sm mt-2 text-[#1A1917]">A private white-label dossier for <strong>${v.name}</strong> has been generated with 48-hour soft-hold telemetry.</p>
+              <p class="font-mono text-[11px] mt-3 text-[#9C5B3C] break-all">https://invenio.ibiza/offer/WL-8842-${v.id}</p>
+            </div>
+          </div>
+          <div class="pt-6 border-t border-[#D6CFC2] font-mono text-[10px] text-[#6E6960] uppercase">
+            DIRECT OWNER FEED · ZERO INTERMEDIARIES
+          </div>
+        `;
+      }
+      drawerPanel.innerHTML = html;
+      drawer.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeDrawer() {
+      drawer.classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    window.submitOfferRequest = function(e) {
+      e.preventDefault();
+      document.getElementById('offer-form').classList.add('hidden');
+      document.getElementById('offer-confirmation').classList.remove('hidden');
+    };
+
+    drawerBackdrop.addEventListener('click', closeDrawer);
+
+    /* ===================================================================== */
+    /* CONCEPT A: ARCHITECTURAL EDITORIAL (/concept-a)                       */
+    /* ===================================================================== */
+    function renderConceptA() {
+      document.body.style.backgroundColor = '#F6F3EC';
+      document.body.style.color = '#1A1917';
+
+      const activeVilla = VILLAS[state.activeVillaIndex];
+
+      // Shared Editorial Top Bar
+      const nav = `
+        <header class="w-full border-b border-[#D6CFC2] bg-[#F6F3EC] sticky top-0 z-30">
+          <div class="max-w-[1600px] mx-auto px-5 md:px-10 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-8">
+              <button onclick="setView('landing')" class="font-cormorant text-2xl tracking-[0.22em] uppercase font-normal">INVENIO</button>
+              <span class="hidden md:inline-block font-mono text-[10px] tracking-[0.2em] uppercase text-[#6E6960] border-l border-[#D6CFC2] pl-6">
+                FOLIO 01 — IBIZA / FORMENTERA
+              </span>
+            </div>
+            <div class="flex items-center gap-6">
+              <button onclick="setView(state.view === 'landing' ? 'villa' : 'landing')" class="hidden sm:inline-block font-mono text-[10px] tracking-[0.18em] uppercase text-[#6E6960] hover:text-[#1A1917] transition-colors">
+                ${state.view === 'landing' ? 'VIEW: MONOGRAPH SPREAD' : 'BACK TO INDEX'}
+              </button>
+              <button onclick="openDrawer('index')" class="font-mono text-[11px] tracking-[0.2em] uppercase border-l border-[#D6CFC2] pl-6 h-16 flex items-center hover:text-[#9C5B3C] transition-colors">
+                INDEX [+]
+              </button>
+            </div>
+          </div>
+        </header>
+      `;
+
+      if (state.view === 'villa') {
+        // CONCEPT A: VILLA & B2B OFFER MONOGRAPH SPREAD
+        return `
+          <div class="concept-enter font-dm bg-[#F6F3EC] text-[#1A1917]">
+            ${nav}
+            <main class="max-w-[1600px] mx-auto px-5 md:px-10 pt-10 pb-24">
+              <!-- Monograph Header -->
+              <div class="grid grid-cols-1 lg:grid-cols-12 border-b border-[#D6CFC2] pb-10 gap-8 items-end">
+                <div class="lg:col-span-5">
+                  <p class="font-mono text-[10px] tracking-[0.22em] uppercase text-[#6E6960] mb-4">MONOGRAPH NO. 01 · ${activeVilla.region.toUpperCase()}</p>
+                  <h1 class="font-cormorant text-5xl md:text-7xl font-light leading-[0.95] tracking-tight">${activeVilla.name}</h1>
+                </div>
+                <div class="lg:col-span-4 font-dm text-sm text-[#6E6960] leading-relaxed">
+                  ${activeVilla.poeticNote}
+                </div>
+                <div class="lg:col-span-3 lg:text-right">
+                  <button onclick="openDrawer('offer')" class="w-full lg:w-auto border border-[#1A1917] px-6 py-3.5 font-mono text-[10px] tracking-[0.2em] uppercase hover:bg-[#1A1917] hover:text-[#F6F3EC] transition-colors">
+                    REQUEST B2B OFFER
+                  </button>
+                </div>
+              </div>
+
+              <!-- Asymmetric Editorial Spread -->
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 pt-10">
+                <div class="lg:col-span-8">
+                  <div class="relative bg-[#EAE3D6] aspect-[16/10] overflow-hidden">
+                    <img src="${activeVilla.imgMain}" alt="${activeVilla.name}" onerror="handleImgError(this, 'warm')" class="w-full h-full object-cover" />
+                  </div>
+                  <div class="flex justify-between items-center pt-3 font-mono text-[10px] tracking-[0.18em] text-[#6E6960] uppercase">
+                    <span>${activeVilla.plate} — ARCHITECTURAL ELEVATION</span>
+                    <span>${activeVilla.coordinates}</span>
+                  </div>
+                </div>
+
+                <!-- Specification Ledger -->
+                <div class="lg:col-span-4 border-t lg:border-t-0 lg:border-l border-[#D6CFC2] pt-8 lg:pt-0 lg:pl-8 flex flex-col justify-between">
+                  <div>
+                    <p class="font-mono text-[10px] tracking-[0.22em] uppercase text-[#6E6960] mb-6">TECHNICAL SPECIFICATION</p>
+                    <dl class="divide-y divide-[#D6CFC2] text-sm">
+                      <div class="py-3.5 flex justify-between">
+                        <dt class="font-mono text-[11px] uppercase text-[#6E6960]">INTERIOR AREA</dt>
+                        <dd class="font-dm">${activeVilla.sqm} m²</dd>
+                      </div>
+                      <div class="py-3.5 flex justify-between">
+                        <dt class="font-mono text-[11px] uppercase text-[#6E6960]">PRIVATE LAND</dt>
+                        <dd class="font-dm">${activeVilla.plotSqm.toLocaleString()} m²</dd>
+                      </div>
+                      <div class="py-3.5 flex justify-between">
+                        <dt class="font-mono text-[11px] uppercase text-[#6E6960]">SUITES</dt>
+                        <dd class="font-dm">${activeVilla.bedrooms} En-Suite Bedrooms</dd>
+                      </div>
+                      <div class="py-3.5 flex justify-between">
+                        <dt class="font-mono text-[11px] uppercase text-[#6E6960]">ARCHITECT</dt>
+                        <dd class="font-dm">${activeVilla.architect}</dd>
+                      </div>
+                      <div class="py-3.5 flex justify-between">
+                        <dt class="font-mono text-[11px] uppercase text-[#6E6960]">WEEKLY GROSS</dt>
+                        <dd class="font-mono">${formatEUR(activeVilla.weeklyRate)}</dd>
+                      </div>
+                      <div class="py-3.5 flex justify-between">
+                        <dt class="font-mono text-[11px] uppercase text-[#6E6960]">B2B COMMISSION</dt>
+                        <dd class="font-mono text-[#9C5B3C]">${activeVilla.netMargin} NET</dd>
+                      </div>
+                    </dl>
+                  </div>
+
+                  <div class="mt-10 pt-6 border-t border-[#D6CFC2]">
+                    <p class="font-mono text-[10px] tracking-[0.2em] uppercase text-[#6E6960] mb-3">PARTNER DISTRIBUTION</p>
+                    <p class="text-xs text-[#6E6960] leading-relaxed mb-5">
+                      Real-time calendar availability synced directly with the estate owner. Export a white-label client presentation in one click.
+                    </p>
+                    <button onclick="openDrawer('offer')" class="w-full bg-[#1A1917] text-[#F6F3EC] py-3.5 font-mono text-[10px] tracking-[0.2em] uppercase hover:bg-[#9C5B3C] transition-colors">
+                      COMPILE WHITE-LABEL DOSSIER
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </main>
+          </div>
+        `;
+      }
+
+      // CONCEPT A: LANDING / PORTFOLIO VIEW
+      return `
+        <div class="concept-enter font-dm bg-[#F6F3EC] text-[#1A1917]">
+          ${nav}
+
+          <!-- HERO: Asymmetric 12-Column Monograph Grid -->
+          <section class="max-w-[1600px] mx-auto px-5 md:px-10 pt-8 md:pt-14 pb-20 border-b border-[#D6CFC2]">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
+              <!-- Left 4 Columns: Quiet Metadata & Bottom Statement -->
+              <div class="lg:col-span-4 flex flex-col justify-between order-2 lg:order-1">
+                <div class="space-y-3 border-t border-[#D6CFC2] pt-4 lg:border-t-0 lg:pt-0">
+                  <p class="font-mono text-[10px] tracking-[0.22em] uppercase text-[#6E6960]">
+                    B2B VILLA CURATION &amp;<br/>DISTRIBUTION INFRASTRUCTURE
+                  </p>
+                  <p class="font-mono text-[10px] tracking-[0.18em] text-[#9C5B3C]">
+                    38.9067° N, 1.4206° E
+                  </p>
+                </div>
+
+                <div class="mt-12 lg:mt-0">
+                  <h1 class="font-cormorant text-4xl md:text-5xl xl:text-[54px] font-light leading-[1.05] tracking-tight">
+                    Private architecture of the Balearics, structured for discerning travel partners.
+                  </h1>
+                  <p class="mt-6 text-sm text-[#6E6960] leading-relaxed max-w-xs">
+                    Direct owner inventory, verified architectural provenance, and white-label offer infrastructure for luxury agencies.
+                  </p>
+                  <div class="mt-8 flex items-center gap-6">
+                    <button onclick="openDrawer('offer')" class="border-b border-[#1A1917] pb-1 font-mono text-[11px] tracking-[0.18em] uppercase hover:text-[#9C5B3C] hover:border-[#9C5B3C] transition-colors">
+                      PARTNER ACCESS
+                    </button>
+                    <button onclick="setView('villa')" class="font-mono text-[11px] tracking-[0.18em] uppercase text-[#6E6960] hover:text-[#1A1917] transition-colors">
+                      INSPECT PLATE 01 →
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Right 8 Columns: Tall Offset Uncropped Photograph -->
+              <div class="lg:col-span-8 order-1 lg:order-2">
+                <div class="relative bg-[#EAE3D6] aspect-[4/3] lg:aspect-[16/11] overflow-hidden">
+                  <img src="${VILLAS[0].imgMain}" alt="Can Sola Ibiza" onerror="handleImgError(this, 'warm')" class="w-full h-full object-cover" />
+                  <div class="absolute bottom-4 left-4 bg-[#F6F3EC]/95 px-3.5 py-2 border border-[#D6CFC2]">
+                    <span class="font-mono text-[10px] tracking-[0.2em] uppercase text-[#1A1917]">PLATE 01 — CAN SOLA, SANTA AGNÈS</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- SECTION 1: Asymmetric Editorial Manifesto Split -->
+          <section class="max-w-[1600px] mx-auto px-5 md:px-10 py-20 md:py-28 border-b border-[#D6CFC2]">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+              <div class="lg:col-span-3">
+                <span class="font-mono text-[10px] tracking-[0.22em] uppercase text-[#6E6960]">01 / EDITORIAL THESIS</span>
+              </div>
+              <div class="lg:col-span-5">
+                <p class="font-cormorant text-3xl md:text-4xl font-light leading-[1.22] text-[#1A1917]">
+                  We reject the noise of mass-market brokerage. Every residence in the Invenio ledger is selected for its spatial quietude, material honesty, and direct relationship with the island landscape.
+                </p>
+                <p class="mt-8 text-sm text-[#6E6960] leading-relaxed">
+                  Behind the editorial restraint lies a proprietary B2B distribution engine—connecting private family offices, concierges, and luxury travel advisors directly to live estate calendars without friction.
+                </p>
+              </div>
+              <div class="lg:col-span-4 lg:pl-8">
+                <div class="bg-[#EAE3D6] aspect-[3/4] overflow-hidden">
+                  <img src="${VILLAS[2].imgPortrait}" alt="Mediterranean Interior Detail" onerror="handleImgError(this, 'warm')" class="w-full h-full object-cover" />
+                </div>
+                <p class="mt-3 font-mono text-[10px] tracking-[0.18em] uppercase text-[#6E6960]">FIG. 02 — LIME PLASTER &amp; SABINA TIMBER</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- SECTION 2: Curated Villa Index (Interactive Architectural Ledger) -->
+          <section class="max-w-[1600px] mx-auto px-5 md:px-10 py-20 md:py-28 border-b border-[#D6CFC2]">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+              <div>
+                <span class="font-mono text-[10px] tracking-[0.22em] uppercase text-[#6E6960]">02 / PORTFOLIO LEDGER</span>
+                <h2 class="font-cormorant text-4xl md:text-5xl font-light mt-2">Curated Villa Index</h2>
+              </div>
+              <p class="font-mono text-[10px] tracking-[0.18em] uppercase text-[#6E6960]">
+                SELECT OR HOVER AN ESTATE TO INSPECT PLATE
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+              <!-- Ledger Table (7 cols) -->
+              <div class="lg:col-span-7 overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                  <thead>
+                    <tr class="border-b border-[#1A1917] font-mono text-[10px] tracking-[0.18em] uppercase text-[#6E6960]">
+                      <th class="py-3 pr-4 font-normal">ESTATE</th>
+                      <th class="py-3 px-3 font-normal">REGION</th>
+                      <th class="py-3 px-3 font-normal">BEDS</th>
+                      <th class="py-3 px-3 font-normal">WEEKLY</th>
+                      <th class="py-3 pl-3 font-normal text-right">B2B FEED</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-[#D6CFC2]">
+                    ${VILLAS.map((v, idx) => `
+                      <tr
+                        onmouseenter="updateConceptAPlate(${idx})"
+                        onclick="updateConceptAPlate(${idx})"
+                        class="cursor-pointer transition-colors ${idx === state.activeVillaIndex ? 'bg-[#EAE3D6]/70' : 'hover:bg-[#EAE3D6]/40'}"
+                      >
+                        <td class="py-5 pr-4 font-cormorant text-2xl">${v.name}</td>
+                        <td class="py-5 px-3 font-dm text-xs text-[#6E6960]">${v.region}</td>
+                        <td class="py-5 px-3 font-mono text-xs">${v.bedrooms}</td>
+                        <td class="py-5 px-3 font-mono text-xs">${formatEUR(v.weeklyRate)}</td>
+                        <td class="py-5 pl-3 font-mono text-[10px] tracking-[0.12em] text-right text-[#2E382E]">${v.statusShort}</td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+
+              <!-- Pinned Editorial Photograph Plate (5 cols) -->
+              <div class="lg:col-span-5">
+                <div class="border border-[#D6CFC2] p-4 bg-[#F6F3EC]">
+                  <div class="aspect-[4/3] bg-[#EAE3D6] overflow-hidden">
+                    <img id="concept-a-plate-img" src="${activeVilla.imgMain}" alt="${activeVilla.name}" onerror="handleImgError(this, 'warm')" class="w-full h-full object-cover transition-opacity duration-300" />
+                  </div>
+                  <div class="pt-4 flex items-end justify-between">
+                    <div>
+                      <p id="concept-a-plate-meta" class="font-mono text-[10px] tracking-[0.2em] uppercase text-[#6E6960]">${activeVilla.plate} · ${activeVilla.region.toUpperCase()}</p>
+                      <p id="concept-a-plate-title" class="font-cormorant text-2xl mt-0.5">${activeVilla.name}</p>
+                    </div>
+                    <button onclick="setView('villa')" class="font-mono text-[10px] tracking-[0.18em] uppercase border-b border-[#1A1917] pb-0.5 hover:text-[#9C5B3C] hover:border-[#9C5B3C]">
+                      OPEN SPREAD →
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- SECTION 3: B2B Technology as Craft (3-Column Typographic Spec Sheet, Zero Icons) -->
+          <section class="max-w-[1600px] mx-auto px-5 md:px-10 py-20 md:py-28">
+            <div class="mb-14">
+              <span class="font-mono text-[10px] tracking-[0.22em] uppercase text-[#6E6960]">03 / INFRASTRUCTURE AS CRAFT</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#D6CFC2] border-t border-b border-[#D6CFC2]">
+              <div class="py-10 md:pr-10">
+                <span class="font-mono text-xs text-[#9C5B3C]">01</span>
+                <h3 class="font-cormorant text-3xl mt-4 mb-3">Real-Time Inventory API</h3>
+                <p class="text-sm text-[#6E6960] leading-relaxed">
+                  Direct synchronization with estate calendars across Ibiza and Formentera. Eliminate manual availability checks and double-booked dates.
+                </p>
+              </div>
+              <div class="py-10 md:px-10">
+                <span class="font-mono text-xs text-[#9C5B3C]">02</span>
+                <h3 class="font-cormorant text-3xl mt-4 mb-3">White-Label Client Offers</h3>
+                <p class="text-sm text-[#6E6960] leading-relaxed">
+                  Generate bespoke, agency-branded editorial dossiers in seconds—complete with tailored pricing, floor plans, and private viewing links.
+                </p>
+              </div>
+              <div class="py-10 md:pl-10">
+                <span class="font-mono text-xs text-[#9C5B3C]">03</span>
+                <h3 class="font-cormorant text-3xl mt-4 mb-3">Verified Owner Direct</h3>
+                <p class="text-sm text-[#6E6960] leading-relaxed">
+                  Every residence is contracted directly with its owner or family office, guaranteeing transparent net margins and on-island concierge continuity.
+                </p>
+              </div>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    window.updateConceptAPlate = function(idx) {
+      state.activeVillaIndex = idx;
+      const v = VILLAS[idx];
+      const img = document.getElementById('concept-a-plate-img');
+      const meta = document.getElementById('concept-a-plate-meta');
+      const title = document.getElementById('concept-a-plate-title');
+      if (img) img.src = v.imgMain;
+      if (meta) meta.textContent = `${v.plate} · ${v.region.toUpperCase()}`;
+      if (title) title.textContent = v.name;
+    };
+
+    /* ===================================================================== */
+    /* CONCEPT B: MEDITERRANEAN LUXURY (/concept-b)                          */
+    /* ===================================================================== */
+    function renderConceptB() {
+      document.body.style.backgroundColor = '#F2EBE0';
+      document.body.style.color = '#241E1A';
+
+      const activeVilla = VILLAS[state.activeVillaIndex];
+
+      // Ultra-minimal floating top bar
+      const nav = `
+        <header class="fixed top-0 left-0 right-0 z-30 px-6 md:px-12 py-6 flex items-center justify-between mix-blend-difference text-[#F2EBE0]">
+          <button onclick="openDrawer('index')" class="font-dm text-xs tracking-[0.22em] uppercase hover:opacity-70 transition-opacity">Menu</button>
+          <button onclick="setView('landing')" class="font-instrument text-2xl md:text-3xl tracking-[0.25em] uppercase">INVENIO</button>
+          <button onclick="openDrawer('offer')" class="font-dm text-xs tracking-[0.22em] uppercase hover:opacity-70 transition-opacity">Partner Access</button>
+        </header>
+      `;
+
+      if (state.view === 'villa') {
+        // CONCEPT B: IMMERSIVE CINEMATIC VILLA STORY
+        return `
+          <div class="concept-enter font-dm bg-[#F2EBE0] text-[#241E1A]">
+            ${nav}
+            <!-- Full-bleed Villa Cinema Hero -->
+            <section class="relative h-[85vh] w-full overflow-hidden bg-[#241E1A]">
+              <img src="${activeVilla.imgMain}" alt="${activeVilla.name}" onerror="handleImgError(this, 'dark')" class="w-full h-full object-cover opacity-85 animate-cinema" />
+              <div class="absolute inset-0 bg-gradient-to-t from-[#241E1A]/80 via-transparent to-[#241E1A]/30"></div>
+              <div class="absolute bottom-14 left-6 md:left-16 right-6 max-w-3xl text-[#F2EBE0]">
+                <p class="font-dm text-xs tracking-[0.25em] uppercase text-[#DFD5C5] mb-3">${activeVilla.region} · ${activeVilla.zone}</p>
+                <h1 class="font-instrument italic text-5xl md:text-7xl lg:text-8xl leading-[0.95]">${activeVilla.name}</h1>
+                <p class="font-cormorant text-xl md:text-2xl mt-5 text-[#F2EBE0]/90 max-w-xl">${activeVilla.poeticNote}</p>
+              </div>
+            </section>
+
+            <!-- Intimate Story & Bespoke Offer Panel -->
+            <section class="max-w-[1400px] mx-auto px-6 md:px-16 py-20 md:py-28">
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-14 items-start">
+                <div class="lg:col-span-7 space-y-10">
+                  <p class="font-cormorant text-3xl md:text-4xl leading-snug text-[#241E1A]">
+                    Set across ${activeVilla.plotSqm.toLocaleString()} square meters of private Balearic terrain, ${activeVilla.name} balances raw limestone geometry with effortless coastal warmth.
+                  </p>
+                  <div class="grid grid-cols-2 gap-6">
+                    <div class="aspect-[4/5] bg-[#DFD5C5] overflow-hidden">
+                      <img src="${activeVilla.imgPortrait}" alt="Detail" onerror="handleImgError(this, 'warm')" class="w-full h-full object-cover" />
+                    </div>
+                    <div class="aspect-[4/5] bg-[#DFD5C5] overflow-hidden mt-10">
+                      <img src="${activeVilla.imgDetail}" alt="Terrace" onerror="handleImgError(this, 'warm')" class="w-full h-full object-cover" />
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Bespoke B2B Advisor Panel -->
+                <div class="lg:col-span-5 bg-[#222922] text-[#F2EBE0] p-8 md:p-12">
+                  <p class="font-dm text-[10px] tracking-[0.28em] uppercase text-[#B89F7D]">PRIVATE ADVISOR ATELIER</p>
+                  <h2 class="font-instrument italic text-4xl mt-3">Curate Private Offer</h2>
+                  <p class="font-dm text-sm text-[#DFD5C5]/80 mt-4 leading-relaxed">
+                    Prepare a sensory, white-label digital presentation of ${activeVilla.name} tailored for your client's dates.
+                  </p>
+                  <div class="mt-8 pt-6 border-t border-[#F2EBE0]/15 space-y-3 text-sm font-dm">
+                    <div class="flex justify-between">
+                      <span class="text-[#DFD5C5]/70">Weekly Estate Tariff</span>
+                      <span>${formatEUR(activeVilla.weeklyRate)}</span>
+                    </div>
+                    <div class="flex justify-between">
+                      <span class="text-[#DFD5C5]/70">Suites / Interior</span>
+                      <span>${activeVilla.bedrooms} Suites · ${activeVilla.sqm} m²</span>
+                    </div>
+                    <div class="flex justify-between">
+                      <span class="text-[#DFD5C5]/70">Partner Allocation</span>
+                      <span class="text-[#B89F7D]">${activeVilla.netMargin} Commission</span>
+                    </div>
+                  </div>
+                  <button onclick="openDrawer('offer')" class="w-full mt-10 border border-[#F2EBE0] py-4 font-dm text-xs tracking-[0.24em] uppercase hover:bg-[#F2EBE0] hover:text-[#222922] transition-colors">
+                    PREPARE CLIENT PRESENTATION
+                  </button>
+                </div>
+              </div>
+            </section>
+          </div>
+        `;
+      }
+
+      // CONCEPT B: LANDING / PORTFOLIO VIEW
+      return `
+        <div class="concept-enter font-dm bg-[#F2EBE0] text-[#241E1A]">
+          ${nav}
+
+          <!-- HERO: Full-Viewport Atmospheric Cinema Frame -->
+          <section class="relative h-screen w-full overflow-hidden bg-[#241E1A]">
+            <img src="${VILLAS[1].imgMain}" alt="Mediterranean Villa Dusk" onerror="handleImgError(this, 'dark')" class="w-full h-full object-cover opacity-80 animate-cinema" />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#241E1A]/75 via-[#241E1A]/15 to-[#241E1A]/35"></div>
+
+            <!-- Asymmetric Lower-Third Poetic Headline -->
+            <div class="absolute bottom-16 md:bottom-24 left-6 md:left-16 right-6 max-w-4xl">
+              <p class="font-dm text-[11px] tracking-[0.28em] uppercase text-[#DFD5C5] mb-5">IBIZA &amp; FORMENTERA · PRIVATE RESIDENCES</p>
+              <h1 class="font-instrument italic text-5xl sm:text-6xl md:text-8xl text-[#F2EBE0] leading-[0.94] font-normal">
+                The Quiet Architecture of Mediterranean Living
+              </h1>
+            </div>
+
+            <!-- Subtle Scroll Indicator -->
+            <div class="absolute bottom-8 right-8 hidden md:flex items-center gap-3 text-[#F2EBE0]/80">
+              <span class="font-dm text-[10px] tracking-[0.25em] uppercase">SCROLL TO EXPLORE</span>
+              <span class="w-8 h-[1px] bg-[#F2EBE0]/60"></span>
+            </div>
+          </section>
+
+          <!-- SECTION 1: Poetic Interlude & Overlapping Offset Diptych -->
+          <section class="max-w-[1440px] mx-auto px-6 md:px-16 py-24 md:py-36">
+            <div class="max-w-3xl">
+              <p class="font-dm text-[10px] tracking-[0.28em] uppercase text-[#A05A3B] mb-6">THE COLLECTION</p>
+              <blockquote class="font-cormorant text-3xl sm:text-4xl md:text-5xl font-light leading-[1.2] text-[#241E1A]">
+                “True luxury is felt in the hush of sun-warmed stone, the scent of wild pine, and the effortless grace of a stay arranged behind closed doors.”
+              </blockquote>
+            </div>
+
+            <!-- Overlapping Offset Gallery Diptych -->
+            <div class="mt-20 grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+              <div class="md:col-span-5 md:col-start-2">
+                <div class="aspect-[3/4] bg-[#DFD5C5] overflow-hidden">
+                  <img src="${VILLAS[0].imgPortrait}" alt="Sunlit Stone" onerror="handleImgError(this, 'warm')" class="w-full h-full object-cover" />
+                </div>
+                <p class="mt-4 font-cormorant italic text-lg text-[#6E6960]">Morning light across Santa Agnès</p>
+              </div>
+              <div class="md:col-span-5 md:col-start-8 md:-mt-24">
+                <div class="aspect-[16/10] bg-[#DFD5C5] overflow-hidden">
+                  <img src="${VILLAS[3].imgDetail}" alt="Coastal Terrace" onerror="handleImgError(this, 'warm')" class="w-full h-full object-cover" />
+                </div>
+                <p class="mt-4 font-dm text-xs text-[#6E6960] leading-relaxed max-w-sm">
+                  Curated exclusively for private travel advisors, family offices, and luxury concierges seeking unrepeatable Balearic sanctuaries.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <!-- SECTION 2: Lookbook Horizontal Gallery -->
+          <section class="py-20 bg-[#EAE3D6]/60 border-t border-b border-[#DFD5C5]">
+            <div class="max-w-[1440px] mx-auto px-6 md:px-16 flex items-end justify-between mb-10">
+              <div>
+                <p class="font-dm text-[10px] tracking-[0.28em] uppercase text-[#A05A3B]">SIGNATURE RESIDENCES</p>
+                <h2 class="font-instrument italic text-4xl md:text-5xl mt-2">The Lookbook</h2>
+              </div>
+              <div class="flex items-center gap-3">
+                <button onclick="scrollLookbook(-1)" class="w-11 h-11 border border-[#241E1A]/30 flex items-center justify-center hover:bg-[#241E1A] hover:text-[#F2EBE0] transition-colors">←</button>
+                <button onclick="scrollLookbook(1)" class="w-11 h-11 border border-[#241E1A]/30 flex items-center justify-center hover:bg-[#241E1A] hover:text-[#F2EBE0] transition-colors">→</button>
+              </div>
+            </div>
+
+            <div id="lookbook-track" class="flex gap-8 overflow-x-auto no-scrollbar px-6 md:px-16 pb-4 snap-x snap-mandatory">
+              ${VILLAS.map((v, idx) => `
+                <article onclick="state.activeVillaIndex=${idx}; setView('villa');" class="min-w-[82vw] sm:min-w-[55vw] lg:min-w-[44vw] snap-start cursor-pointer group">
+                  <div class="aspect-[16/11] bg-[#DFD5C5] overflow-hidden relative">
+                    <img src="${v.imgMain}" alt="${v.name}" onerror="handleImgError(this, 'warm')" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+                  </div>
+                  <div class="mt-5 flex items-baseline justify-between">
+                    <div>
+                      <h3 class="font-instrument italic text-3xl">${v.name}</h3>
+                      <p class="font-dm text-xs tracking-[0.15em] uppercase text-[#6E6960] mt-1">${v.region} · ${v.bedrooms} Suites</p>
+                    </div>
+                    <span class="font-cormorant text-lg text-[#A05A3B]">${formatEUR(v.weeklyRate)} / wk</span>
+                  </div>
+                  <p class="mt-3 font-cormorant text-lg text-[#241E1A]/80 max-w-md">${v.poeticNote}</p>
+                </article>
+              `).join('')}
+            </div>
+          </section>
+
+          <!-- SECTION 3: The B2B Partner Atelier (Private Letterpress Invitation) -->
+          <section class="max-w-[1200px] mx-auto px-6 md:px-12 py-24 md:py-32">
+            <div class="bg-[#222922] text-[#F2EBE0] p-8 sm:p-14 md:p-20 border border-[#394637] relative">
+              <div class="max-w-2xl mx-auto text-center">
+                <p class="font-dm text-[10px] tracking-[0.3em] uppercase text-[#B89F7D]">BY INVITATION · B2B PLATFORM</p>
+                <h2 class="font-instrument italic text-4xl md:text-6xl mt-4">The Partner Atelier</h2>
+                <p class="font-cormorant text-xl md:text-2xl text-[#DFD5C5]/90 mt-6 leading-relaxed">
+                  Behind Invenio’s curated portfolio is a discreet technology platform built for luxury travel advisors—delivering live estate availability and bespoke white-label client offers in moments.
+                </p>
+
+                <div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
+                  <button onclick="triggerConceptBOfferPreview()" class="border border-[#F2EBE0] px-8 py-4 font-dm text-xs tracking-[0.22em] uppercase hover:bg-[#F2EBE0] hover:text-[#222922] transition-colors">
+                    GENERATE CLIENT OFFER PREVIEW
+                  </button>
+                </div>
+
+                <!-- Micro-interaction Preview Output -->
+                <div id="concept-b-offer-box" class="${state.bOfferGenerated ? '' : 'hidden'} mt-10 pt-8 border-t border-[#F2EBE0]/15 text-left max-w-lg mx-auto">
+                  <div class="flex items-center justify-between text-[10px] tracking-[0.22em] uppercase text-[#B89F7D]">
+                    <span>PREVIEW GENERATED</span>
+                    <span>WHITE-LABEL READY</span>
+                  </div>
+                  <p class="font-instrument italic text-2xl mt-2">Private Dossier: Can Sola &amp; Casa Tramuntana</p>
+                  <p class="font-dm text-xs text-[#DFD5C5]/75 mt-2">Includes live July availability, private chef curation, and your agency's bespoke letterhead.</p>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    window.scrollLookbook = function(dir) {
+      const track = document.getElementById('lookbook-track');
+      if (track) track.scrollBy({ left: dir * 480, behavior: 'smooth' });
+    };
+
+    window.triggerConceptBOfferPreview = function() {
+      state.bOfferGenerated = true;
+      const box = document.getElementById('concept-b-offer-box');
+      if (box) box.classList.remove('hidden');
+    };
+
+    /* ===================================================================== */
+    /* CONCEPT C: LUXURY MEETS TECHNOLOGY (/concept-c)                       */
+    /* ===================================================================== */
+    function renderConceptC() {
+      document.body.style.backgroundColor = '#F4F3EF';
+      document.body.style.color = '#111110';
+
+      const activeVilla = VILLAS[state.activeVillaIndex];
+      const heroVilla = VILLAS[state.cHeroFrame];
+      const filteredVillas = state.cZoneFilter === 'All'
+        ? VILLAS
+        : VILLAS.filter(v => v.zone === state.cZoneFilter);
+
+      const grossTotal = activeVilla.nightlyRate * state.cNights;
+      const marginRate = parseFloat(activeVilla.netMargin) / 100;
+      const partnerCommission = Math.round(grossTotal * marginRate);
+
+      // Precision Top Utility Bar
+      const nav = `
+        <header class="w-full bg-[#111110] text-[#F4F3EF] border-b border-[#262624] sticky top-0 z-30">
+          <div class="max-w-[1680px] mx-auto px-4 md:px-8 h-14 flex items-center justify-between">
+            <div class="flex items-center gap-6">
+              <button onclick="setView('landing')" class="font-syne text-sm md:text-base font-medium tracking-[0.18em] uppercase">
+                INVENIO <span class="text-[#B89B72]">// OS</span>
+              </button>
+              <div class="hidden md:flex items-center gap-2 font-mono text-[10px] tracking-[0.16em] text-[#B89B72] border-l border-[#262624] pl-6">
+                <span class="w-1.5 h-1.5 bg-[#B89B72] inline-block animate-pulse"></span>
+                LIVE INVENTORY: 48 ESTATES
+              </div>
+            </div>
+            <div class="flex items-center gap-4 md:gap-6">
+              <button onclick="setView(state.view === 'landing' ? 'villa' : 'landing')" class="font-mono text-[10px] tracking-[0.16em] uppercase text-[#F4F3EF]/70 hover:text-[#F4F3EF]">
+                ${state.view === 'landing' ? '[ VILLA DOSSIER ]' : '[ PORTFOLIO OS ]'}
+              </button>
+              <button onclick="openDrawer('offer')" class="bg-[#B89B72] text-[#111110] px-4 py-1.5 font-mono text-[10px] font-medium tracking-[0.16em] uppercase hover:bg-[#F4F3EF] transition-colors">
+                PARTNER LOGIN
+              </button>
+            </div>
+          </div>
+        </header>
+      `;
+
+      if (state.view === 'villa') {
+        // CONCEPT C: PRECISION TECHNICAL VILLA DOSSIER
+        return `
+          <div class="concept-enter font-dm bg-[#F4F3EF] text-[#111110]">
+            ${nav}
+            <main class="max-w-[1680px] mx-auto px-4 md:px-8 py-10">
+              <div class="grid grid-cols-1 lg:grid-cols-12 border border-[#111110] bg-[#111110] text-[#F4F3EF]">
+                <!-- Left Image & Coordinates -->
+                <div class="lg:col-span-7 relative min-h-[380px] bg-[#1A1A18]">
+                  <img src="${activeVilla.imgMain}" alt="${activeVilla.name}" onerror="handleImgError(this, 'dark')" class="w-full h-full object-cover" />
+                  <div class="absolute top-4 left-4 bg-[#111110]/90 border border-[#262624] px-3 py-1.5 font-mono text-[10px] tracking-[0.18em] text-[#B89B72]">
+                    ESTATE ID: INV-${activeVilla.id.toUpperCase()}
+                  </div>
+                  <div class="absolute bottom-4 left-4 bg-[#111110]/90 border border-[#262624] px-3 py-1.5 font-mono text-[10px] tracking-[0.16em]">
+                    ${activeVilla.coordinates} · ${activeVilla.sqm} M²
+                  </div>
+                </div>
+
+                <!-- Right Live Offer & Commission Builder -->
+                <div class="lg:col-span-5 p-6 md:p-10 flex flex-col justify-between border-t lg:border-t-0 lg:border-l border-[#262624]">
+                  <div>
+                    <p class="font-mono text-[10px] tracking-[0.2em] uppercase text-[#B89B72]">${activeVilla.status}</p>
+                    <h1 class="font-syne text-3xl md:text-4xl font-medium mt-2">${activeVilla.name}</h1>
+                    <p class="font-mono text-xs text-[#F4F3EF]/60 mt-1">${activeVilla.region} · ${activeVilla.zone}</p>
+
+                    <!-- Availability Bar -->
+                    <div class="mt-8 pt-6 border-t border-[#262624]">
+                      <div class="flex justify-between font-mono text-[10px] tracking-[0.16em] text-[#F4F3EF]/70 mb-2">
+                        <span>SUMMER 2026 AVAILABILITY</span>
+                        <span class="text-[#B89B72]">SYNCED 2M AGO</span>
+                      </div>
+                      <div class="grid grid-cols-7 gap-1 font-mono text-[9px] text-center">
+                        <div class="bg-[#262624] py-2 text-[#F4F3EF]/40">JUN</div>
+                        <div class="bg-[#B89B72]/20 border border-[#B89B72] py-2 text-[#B89B72]">JUL 1</div>
+                        <div class="bg-[#B89B72]/20 border border-[#B89B72] py-2 text-[#B89B72]">JUL 2</div>
+                        <div class="bg-[#262624] py-2 text-[#F4F3EF]/40">AUG 1</div>
+                        <div class="bg-[#B89B72]/20 border border-[#B89B72] py-2 text-[#B89B72]">AUG 2</div>
+                        <div class="bg-[#B89B72]/20 border border-[#B89B72] py-2 text-[#B89B72]">SEP 1</div>
+                        <div class="bg-[#B89B72]/20 border border-[#B89B72] py-2 text-[#B89B72]">SEP 2</div>
+                      </div>
+                    </div>
+
+                    <!-- Interactive Commission Calculator -->
+                    <div class="mt-8 pt-6 border-t border-[#262624]">
+                      <div class="flex justify-between font-mono text-[11px] mb-3">
+                        <span class="text-[#F4F3EF]/70">STAY DURATION</span>
+                        <span id="c-dossier-nights" class="text-[#B89B72]">${state.cNights} NIGHTS</span>
+                      </div>
+                      <input type="range" min="3" max="21" value="${state.cNights}" oninput="updateConceptCNights(this.value)" class="precision-slider w-full" />
+                      <div class="grid grid-cols-2 gap-4 mt-6">
+                        <div class="border border-[#262624] p-4">
+                          <p class="font-mono text-[10px] text-[#F4F3EF]/50">GROSS CLIENT TARIFF</p>
+                          <p id="c-dossier-gross" class="font-mono text-xl mt-1">${formatEUR(grossTotal)}</p>
+                        </div>
+                        <div class="border border-[#B89B72]/40 bg-[#B89B72]/5 p-4">
+                          <p class="font-mono text-[10px] text-[#B89B72]">PARTNER NET (${activeVilla.netMargin})</p>
+                          <p id="c-dossier-net" class="font-mono text-xl mt-1 text-[#B89B72]">${formatEUR(partnerCommission)}</p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <button onclick="openDrawer('offer')" class="w-full mt-8 bg-[#F4F3EF] text-[#111110] py-4 font-mono text-[11px] font-medium tracking-[0.2em] uppercase hover:bg-[#B89B72] transition-colors">
+                    EXPORT WHITE-LABEL OFFER LINK →
+                  </button>
+                </div>
+              </div>
+            </main>
+          </div>
+        `;
+      }
+
+      // CONCEPT C: LANDING / PORTFOLIO VIEW
+      return `
+        <div class="concept-enter font-dm bg-[#F4F3EF] text-[#111110]">
+          ${nav}
+
+          <!-- HERO: High-Contrast Split Architectural Viewport -->
+          <section class="grid grid-cols-1 lg:grid-cols-12 min-h-[86vh] border-b border-[#111110]">
+            <!-- Left Obsidian Panel -->
+            <div class="lg:col-span-6 bg-[#111110] text-[#F4F3EF] p-6 md:p-14 flex flex-col justify-between">
+              <div class="font-mono text-[10px] tracking-[0.22em] uppercase text-[#B89B72]">
+                B2B HOSPITALITY INFRASTRUCTURE · BALEARIC ISLANDS
+              </div>
+
+              <div class="my-12">
+                <h1 class="font-syne text-4xl sm:text-5xl xl:text-6xl font-medium leading-[1.03] tracking-tight">
+                  Precision Infrastructure for Mediterranean Luxury Estates.
+                </h1>
+                <p class="mt-6 text-sm md:text-base text-[#F4F3EF]/70 max-w-lg leading-relaxed">
+                  Real-time owner-direct villa inventory, automated net-margin calculation, and instant white-label client dossiers engineered for luxury travel agencies.
+                </p>
+
+                <div class="mt-9 flex flex-wrap gap-4">
+                  <button onclick="document.getElementById('telemetry-explorer').scrollIntoView({behavior:'smooth'})" class="bg-[#B89B72] text-[#111110] px-6 py-3.5 font-mono text-[11px] font-medium tracking-[0.18em] uppercase hover:bg-[#F4F3EF] transition-colors">
+                    LAUNCH ESTATE EXPLORER
+                  </button>
+                  <button onclick="setView('villa')" class="border border-[#262624] px-6 py-3.5 font-mono text-[11px] tracking-[0.18em] uppercase hover:border-[#B89B72] transition-colors">
+                    INSPECT OFFER ENGINE
+                  </button>
+                </div>
+              </div>
+
+              <!-- Live System Metrics -->
+              <div class="grid grid-cols-3 gap-4 pt-6 border-t border-[#262624] font-mono">
+                <div>
+                  <p class="text-[10px] text-[#F4F3EF]/50">CALENDAR SYNC</p>
+                  <p class="text-sm md:text-base text-[#B89B72] mt-1">99.98%</p>
+                </div>
+                <div>
+                  <p class="text-[10px] text-[#F4F3EF]/50">INVENTORY</p>
+                  <p class="text-sm md:text-base mt-1">DIRECT FEED</p>
+                </div>
+                <div>
+                  <p class="text-[10px] text-[#F4F3EF]/50">OFFER ENGINE</p>
+                  <p class="text-sm md:text-base mt-1">&lt;24H HOLD</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Edge-to-Edge Architectural Photo with Frame Switcher -->
+            <div class="lg:col-span-6 relative min-h-[420px] bg-[#1A1A18] overflow-hidden">
+              <img id="c-hero-img" src="${heroVilla.imgMain}" alt="${heroVilla.name}" onerror="handleImgError(this, 'dark')" class="w-full h-full object-cover" />
+              
+              <!-- Technical Coordinate Overlay -->
+              <div class="absolute top-6 left-6 bg-[#111110]/85 backdrop-blur-sm text-[#F4F3EF] border border-[#262624] px-3.5 py-2 font-mono text-[10px] tracking-[0.18em]">
+                <span id="c-hero-coords">${heroVilla.coordinates}</span> · <span id="c-hero-name" class="text-[#B89B72]">${heroVilla.name.toUpperCase()}</span>
+              </div>
+
+              <!-- Frame Switcher 01 / 02 / 03 -->
+              <div class="absolute bottom-6 right-6 bg-[#111110]/90 border border-[#262624] flex divide-x divide-[#262624] font-mono text-[11px]">
+                ${[0, 1, 2].map(i => `
+                  <button onclick="switchConceptCHero(${i})" class="px-4 py-2.5 transition-colors ${state.cHeroFrame === i ? 'bg-[#B89B72] text-[#111110] font-medium' : 'text-[#F4F3EF] hover:text-[#B89B72]'}">
+                    0${i + 1}
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+          </section>
+
+          <!-- SECTION 1: Interactive Estate Telemetry Explorer -->
+          <section id="telemetry-explorer" class="max-w-[1680px] mx-auto px-4 md:px-8 py-20">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+              <div>
+                <p class="font-mono text-[10px] tracking-[0.22em] uppercase text-[#6E6960]">01 // LIVE WORKBENCH</p>
+                <h2 class="font-syne text-3xl md:text-4xl font-medium mt-2">Estate Telemetry Explorer</h2>
+              </div>
+
+              <!-- Live Zone Filters -->
+              <div class="flex flex-wrap gap-1 border border-[#DDDAD2] p-1 bg-white">
+                ${['All', 'Ibiza North', 'West Coast', 'Formentera'].map(zone => `
+                  <button onclick="filterConceptC('${zone}')" class="px-3.5 py-1.5 font-mono text-[10px] tracking-[0.14em] uppercase transition-colors ${state.cZoneFilter === zone ? 'bg-[#111110] text-[#F4F3EF]' : 'text-[#6E6960] hover:text-[#111110]'}">
+                    ${zone}
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 border border-[#DDDAD2] bg-white">
+              <!-- Left List (5 cols) -->
+              <div class="lg:col-span-5 divide-y divide-[#DDDAD2] border-b lg:border-b-0 lg:border-r border-[#DDDAD2]">
+                ${filteredVillas.map(v => {
+                  const realIdx = VILLAS.findIndex(item => item.id === v.id);
+                  const isActive = realIdx === state.activeVillaIndex;
+                  return `
+                    <div onclick="selectConceptCVilla(${realIdx})" class="p-6 cursor-pointer transition-colors ${isActive ? 'bg-[#111110] text-[#F4F3EF]' : 'hover:bg-[#F4F3EF]'}">
+                      <div class="flex items-center justify-between">
+                        <h3 class="font-syne text-xl font-medium">${v.name}</h3>
+                        <span class="font-mono text-[10px] tracking-[0.15em] ${isActive ? 'text-[#B89B72]' : 'text-[#2E382E]'}">${v.statusShort}</span>
+                      </div>
+                      <div class="mt-4 grid grid-cols-3 gap-2 font-mono text-[11px] ${isActive ? 'text-[#F4F3EF]/70' : 'text-[#6E6960]'}">
+                        <span>${v.sqm} m²</span>
+                        <span>${v.bedrooms} BEDS</span>
+                        <span class="text-right">NET ${v.netMargin}</span>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+
+              <!-- Right Preview & Live B2B Calculator (7 cols) -->
+              <div class="lg:col-span-7 p-6 md:p-8 flex flex-col justify-between bg-[#F4F3EF]">
+                <div>
+                  <div class="aspect-[16/9] bg-[#111110] overflow-hidden relative">
+                    <img src="${activeVilla.imgMain}" alt="${activeVilla.name}" onerror="handleImgError(this, 'dark')" class="w-full h-full object-cover" />
+                    <div class="absolute bottom-3 left-3 bg-[#111110]/90 text-[#F4F3EF] px-3 py-1 font-mono text-[10px] tracking-[0.16em]">
+                      ${activeVilla.region.toUpperCase()} · ${formatEUR(activeVilla.nightlyRate)} / NIGHT
+                    </div>
+                  </div>
+
+                  <!-- Live B2B Offer Calculator -->
+                  <div class="mt-6 border border-[#DDDAD2] bg-white p-5">
+                    <div class="flex items-center justify-between font-mono text-[11px] mb-3">
+                      <span class="text-[#6E6960]">INSTANT B2B OFFER CALCULATOR</span>
+                      <span id="c-calc-nights" class="font-medium text-[#111110]">${state.cNights} NIGHTS</span>
+                    </div>
+                    <input type="range" min="3" max="21" value="${state.cNights}" oninput="updateConceptCNights(this.value)" class="precision-slider w-full" />
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 mt-5 pt-4 border-t border-[#DDDAD2] font-mono">
+                      <div>
+                        <p class="text-[10px] text-[#6E6960]">GROSS TARIFF</p>
+                        <p id="c-calc-gross" class="text-lg font-medium mt-0.5">${formatEUR(grossTotal)}</p>
+                      </div>
+                      <div>
+                        <p class="text-[10px] text-[#6E6960]">PARTNER NET (${activeVilla.netMargin})</p>
+                        <p id="c-calc-net" class="text-lg font-medium text-[#9C5B3C] mt-0.5">${formatEUR(partnerCommission)}</p>
+                      </div>
+                      <div class="col-span-2 sm:col-span-1 flex items-end justify-end">
+                        <button onclick="openDrawer('offer')" class="w-full sm:w-auto bg-[#111110] text-[#F4F3EF] px-4 py-2.5 text-[10px] tracking-[0.16em] uppercase hover:bg-[#B89B72] hover:text-[#111110] transition-colors">
+                          BUILD OFFER
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- SECTION 2: Sales & Distribution Architecture (Modular Dark Technical Showcase) -->
+          <section class="bg-[#111110] text-[#F4F3EF] py-20 border-t border-[#262624]">
+            <div class="max-w-[1680px] mx-auto px-4 md:px-8">
+              <div class="mb-12">
+                <p class="font-mono text-[10px] tracking-[0.22em] uppercase text-[#B89B72]">02 // SYSTEM ARCHITECTURE</p>
+                <h2 class="font-syne text-3xl md:text-4xl font-medium mt-2">Sales &amp; Distribution Stack</h2>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-3 border border-[#262624] divide-y md:divide-y-0 md:divide-x divide-[#262624]">
+                <div class="p-8">
+                  <p class="font-mono text-[10px] tracking-[0.2em] text-[#B89B72]">MODULE 01</p>
+                  <h3 class="font-syne text-2xl mt-3">Live Villa Ledger</h3>
+                  <p class="text-sm text-[#F4F3EF]/65 mt-3 leading-relaxed">
+                    Structured estate telemetry with verified floorplans, licensing status, and real-time owner calendar hooks.
+                  </p>
+                </div>
+                <div class="p-8">
+                  <p class="font-mono text-[10px] tracking-[0.2em] text-[#B89B72]">MODULE 02</p>
+                  <h3 class="font-syne text-2xl mt-3">Instant Offer Builder</h3>
+                  <p class="text-sm text-[#F4F3EF]/65 mt-3 leading-relaxed">
+                    Compile multi-villa white-label proposals with automated partner net-margin protection and 48-hour soft holds.
+                  </p>
+                </div>
+                <div class="p-8">
+                  <p class="font-mono text-[10px] tracking-[0.2em] text-[#B89B72]">MODULE 03</p>
+                  <h3 class="font-syne text-2xl mt-3">Partner Sales Portal</h3>
+                  <p class="text-sm text-[#F4F3EF]/65 mt-3 leading-relaxed">
+                    Unified agency dashboard tracking client views, contract signatures, and on-island concierge dispatches.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    window.switchConceptCHero = function(idx) {
+      state.cHeroFrame = idx;
+      render();
+    };
+
+    window.filterConceptC = function(zone) {
+      state.cZoneFilter = zone;
+      const firstMatch = zone === 'All' ? 0 : VILLAS.findIndex(v => v.zone === zone);
+      if (firstMatch !== -1) state.activeVillaIndex = firstMatch;
+      render();
+    };
+
+    window.selectConceptCVilla = function(idx) {
+      state.activeVillaIndex = idx;
+      render();
+    };
+
+    window.updateConceptCNights = function(val) {
+      state.cNights = parseInt(val, 10);
+      const v = VILLAS[state.activeVillaIndex];
+      const gross = v.nightlyRate * state.cNights;
+      const net = Math.round(gross * (parseFloat(v.netMargin) / 100));
+
+      const ids = [
+        ['c-calc-nights', `${state.cNights} NIGHTS`],
+        ['c-calc-gross', formatEUR(gross)],
+        ['c-calc-net', formatEUR(net)],
+        ['c-dossier-nights', `${state.cNights} NIGHTS`],
+        ['c-dossier-gross', formatEUR(gross)],
+        ['c-dossier-net', formatEUR(net)]
+      ];
+      ids.forEach(([id, text]) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = text;
+      });
+    };
+
+    /* ===================================================================== */
+    /* ROUTING & MASTER RENDER ENGINE                                        */
+    /* ===================================================================== */
+    function updatePreviewBarUI() {
+      const badge = document.getElementById('active-route-badge');
+      if (badge) badge.textContent = `/${state.concept}`;
+
+      document.querySelectorAll('.route-btn').forEach(btn => {
+        const isActive = btn.dataset.route === state.concept;
+        btn.className = `route-btn font-mono text-[10px] md:text-[11px] tracking-[0.12em] uppercase px-2.5 py-1.5 transition-colors border ${
+          isActive
+            ? 'bg-[#F4F3EF] text-[#111110] border-[#F4F3EF] font-medium'
+            : 'text-[#F4F3EF]/70 border-transparent hover:text-[#F4F3EF]'
+        }`;
+      });
+
+      document.querySelectorAll('.view-btn').forEach(btn => {
+        const isActive = btn.dataset.view === state.view;
+        btn.className = `view-btn font-mono text-[10px] tracking-[0.12em] uppercase px-2.5 py-1.5 transition-colors ${
+          isActive
+            ? 'text-[#B89F7D] underline underline-offset-4'
+            : 'text-[#F4F3EF]/60 hover:text-[#F4F3EF]'
+        }`;
+      });
+    }
+
+    function render() {
+      if (state.concept === 'concept-a') {
+        appRoot.innerHTML = renderConceptA();
+      } else if (state.concept === 'concept-b') {
+        appRoot.innerHTML = renderConceptB();
+      } else {
+        appRoot.innerHTML = renderConceptC();
+      }
+      updatePreviewBarUI();
+    }
+
+    window.navigate = function(concept, view = state.view) {
+      state.concept = concept;
+      state.view = view;
+      window.location.hash = `#/${concept}`;
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      render();
+    };
+
+    window.setView = function(view) {
+      state.view = view;
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      render();
+    };
+
+    // Bind Floating Bar Buttons
+    document.querySelectorAll('.route-btn').forEach(btn => {
+      btn.addEventListener('click', () => navigate(btn.dataset.route, state.view));
+    });
+    document.querySelectorAll('.view-btn').forEach(btn => {
+      btn.addEventListener('click', () => setView(btn.dataset.view));
+    });
+
+    // Hash Routing Listener
+    function syncFromHash() {
+      const hash = window.location.hash.replace('#/', '');
+      if (['concept-a', 'concept-b', 'concept-c'].includes(hash)) {
+        state.concept = hash;
+      } else {
+        window.location.hash = '#/concept-a';
+        state.concept = 'concept-a';
+      }
+      render();
+    }
+
+    window.addEventListener('hashchange', syncFromHash);
+    window.addEventListener('DOMContentLoaded', syncFromHash);
+  </script>
+</body>
+</html>

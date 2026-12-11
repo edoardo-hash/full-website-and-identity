@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Compare the concepts — Invenio Homes</title>
+<meta name="theme-color" content="#16140f">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<style>
+/* A working tool, not a concept: it stays quiet so the pages inside it can be judged. */
+@font-face { font-family: "Instrument Sans"; src: url("/assets/concepts/fonts/instrument-sans-latin-wdth-normal.woff2") format("woff2"); font-weight: 400 700; font-stretch: 75% 100%; font-display: swap; }
+:root { --bone: #f6f1e7; --bone-2: #efece6; --ink: #16140f; --ink-2: #2b2720; --muted: #625c4e; --clay: #8a512f; --clay-soft: #d3a07a; --line: rgba(246, 241, 231, 0.22); }
+*, *::before, *::after { box-sizing: border-box; }
+html, body { height: 100%; }
+body { margin: 0; display: flex; flex-direction: column; background: var(--ink); color: var(--bone); font-family: "Instrument Sans", "Helvetica Neue", Arial, sans-serif; font-size: 0.9375rem; line-height: 1.45; }
+h1, p { margin: 0; }
+a { color: inherit; text-underline-offset: 0.2em; }
+:focus-visible { outline: 2px solid var(--clay-soft); outline-offset: 2px; }
+button, select { font: inherit; color: inherit; }
+
+.bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; padding: 10px 16px; border-bottom: 1px solid var(--line); }
+.bar h1 { font-size: 1rem; font-weight: 600; margin-right: auto; }
+.bar a { font-size: 0.875rem; }
+.toggle { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 3px; gap: 2px; }
+.toggle button { min-height: 38px; padding: 0 14px; border-radius: 999px; border: 0; background: none; cursor: pointer; }
+.toggle button[aria-pressed="true"] { background: var(--bone); color: var(--ink); font-weight: 600; }
+.toggle button:hover:not([aria-pressed="true"]) { background: rgba(246, 241, 231, 0.12); }
+
+.panes { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr; gap: 1px; background: var(--line); }
+.panes.is-two { grid-template-columns: 1fr 1fr; }
+.pane { min-width: 0; min-height: 0; display: flex; flex-direction: column; background: var(--ink); }
+.pane[hidden] { display: none; }
+.pane__head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 10px 16px; }
+.pane__head label { font-size: 0.8125rem; color: var(--clay-soft); }
+.pane__head select { min-height: 40px; max-width: 100%; padding: 0 34px 0 12px; background: var(--bone); color: var(--ink); border: 0; border-radius: 6px; font-weight: 600; }
+.pane__head a { font-size: 0.875rem; white-space: nowrap; }
+.pane__note { padding: 0 16px 10px; font-size: 0.8125rem; color: rgba(246, 241, 231, 0.78); min-height: 1.45em; max-width: 90ch; }
+.pane__stage { flex: 1; min-height: 0; display: flex; justify-content: center; background: #0d0c09; overflow: hidden; }
+.pane__stage iframe { width: 100%; height: 100%; border: 0; background: var(--bone); }
+.is-phone .pane__stage { padding: 12px 0; }
+.is-phone .pane__stage iframe { width: 390px; max-width: 100%; border-radius: 14px; }
+
+@media (max-width: 860px) {
+  .panes.is-two { grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; }
+  [data-width] { display: none; }
+}
+</style>
+</head>
+<body>
+<header class="bar">
+  <h1>Compare the concepts</h1>
+  <div class="toggle" role="group" aria-label="Layout">
+    <button type="button" data-layout="one" aria-pressed="true">One page</button>
+    <button type="button" data-layout="two" aria-pressed="false">Side by side</button>
+  </div>
+  <div class="toggle" role="group" aria-label="Width" data-width>
+    <button type="button" data-size="desktop" aria-pressed="true">Desktop</button>
+    <button type="button" data-size="phone" aria-pressed="false">Phone</button>
+  </div>
+  <a href="/concept-b/">Back to Concept B</a>
+</header>
+
+<main class="panes" id="panes">
+  <section class="pane" data-pane="l" aria-label="First page">
+    <div class="pane__head">
+      <label for="sel-l">Showing</label>
+      <select id="sel-l"></select>
+      <a data-open href="#" target="_blank" rel="noopener">Open in a new tab</a>
+    </div>
+    <p class="pane__note" data-note></p>
+    <div class="pane__stage"><iframe title="First page" data-frame></iframe></div>
+  </section>
+  <section class="pane" data-pane="r" aria-label="Second page" hidden>
+    <div class="pane__head">
+      <label for="sel-r">Showing</label>
+      <select id="sel-r"></select>
+      <a data-open href="#" target="_blank" rel="noopener">Open in a new tab</a>
+    </div>
+    <p class="pane__note" data-note></p>
+    <div class="pane__stage"><iframe title="Second page" data-frame></iframe></div>
+  </section>
+</main>
+
+<script>
+(function () {
+  var ENTRIES = [
+    { group: "Claude", items: [
+      { id: "claude-b", name: "Claude, B Mediterranean Luxury (home)", url: "/concept-b/", note: "Real content, live figures and working links." },
+      { id: "claude-b-villa", name: "Claude, B villa page (Can Nemo)", url: "/concept-b/villas/can-nemo/", note: "Real villa content and a working photo viewer." },
+      { id: "claude-a", name: "Claude, A Architectural Editorial (home)", url: "/concept-a/", note: "Real content, live figures and working links." },
+      { id: "claude-c", name: "Claude, C Luxury Meets Technology (home)", url: "/concept-c/", note: "Real content, live figures and working links." }
+    ] },
+    { group: "Grok", items: [
+      { id: "grok-b", name: "Grok, B Mediterranean Luxury", url: "grok-b/", note: "Home page only. Real photos and copy, shortened in places; most links go nowhere; figures are typed in, not live." },
+      { id: "grok-a", name: "Grok, A Architectural Editorial", url: "grok-a/", note: "Home page only. Real photos and copy, shortened in places; most links go nowhere; figures are typed in, not live." }
+    ] },
+    { group: "Gemini", items: [
+      { id: "gemini-b", name: "Gemini, B Mediterranean Luxury", url: "gemini/?c=b#/concept-b", note: "Invented villas, prices, commission figures and phone number, stock photos, and a wordmark in place of the logo. Its own bar at the bottom switches concept and opens a villa view." },
+      { id: "gemini-a", name: "Gemini, A Architectural Editorial", url: "gemini/?c=a#/concept-a", note: "Invented villas, prices, commission figures and phone number, stock photos, and a wordmark in place of the logo. Its own bar at the bottom switches concept and opens a villa view." },
+      { id: "gemini-c", name: "Gemini, C Luxury Meets Technology", url: "gemini/?c=c#/concept-c", note: "Invented villas, prices, commission figures and phone number, stock photos, and a wordmark in place of the logo. Its own bar at the bottom switches concept and opens a villa view." }
+    ] },
+    { group: "Lovable", items: [
+      { id: "lovable-b", name: "Lovable, B Mediterranean Luxury", url: "lovable/", note: "Home page only. Real logo, photos and houses; the copy is rewritten and some figures are not Invenio's (for example 553 registered agents)." }
+    ] },
+    { group: "Deepseek", items: [
+      { id: "deepseek-b", name: "Deepseek, B (screenshots only)", url: "deepseek/", note: "The archive held images, not a page, so nothing can be clicked. The design matches the Lovable file." }
+    ] }
+  ];
+  var flat = {};
+  ENTRIES.forEach(function (g) { g.items.forEach(function (i) { flat[i.id] = i; }); });
+
+  var panes = document.getElementById("panes");
+  var state = { l: "claude-b", r: "lovable-b", layout: "one", size: "desktop" };
+  location.hash.replace(/^#/, "").split("&").forEach(function (kv) {
+    var p = kv.split("=");
+    if (p[0] === "l" && flat[p[1]]) state.l = p[1];
+    if (p[0] === "r" && flat[p[1]]) state.r = p[1];
+    if (p[0] === "layout" && (p[1] === "one" || p[1] === "two")) state.layout = p[1];
+    if (p[0] === "size" && (p[1] === "desktop" || p[1] === "phone")) state.size = p[1];
+  });
+
+  function fill(select, value) {
+    ENTRIES.forEach(function (g) {
+      var og = document.createElement("optgroup"); og.label = g.group;
+      g.items.forEach(function (i) {
+        var o = document.createElement("option"); o.value = i.id; o.textContent = i.name; og.appendChild(o);
+      });
+      select.appendChild(og);
+    });
+    select.value = value;
+  }
+  function show(pane) {
+    var key = pane.getAttribute("data-pane"), item = flat[state[key]];
+    var frame = pane.querySelector("[data-frame]");
+    if (frame.getAttribute("data-shown") !== item.id) {
+      frame.src = item.url;
+      frame.setAttribute("data-shown", item.id);
+      frame.title = item.name;
+    }
+    pane.querySelector("[data-open]").href = item.url;
+    pane.querySelector("[data-note]").textContent = item.note;
+  }
+  function render() {
+    var two = state.layout === "two";
+    panes.classList.toggle("is-two", two);
+    panes.classList.toggle("is-phone", state.size === "phone");
+    document.querySelector('[data-pane="r"]').hidden = !two;
+    document.querySelectorAll("[data-layout]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-layout") === state.layout)); });
+    document.querySelectorAll("[data-size]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-size") === state.size)); });
+    show(document.querySelector('[data-pane="l"]'));
+    if (two) show(document.querySelector('[data-pane="r"]'));
+    history.replaceState(null, "", "#l=" + state.l + "&r=" + state.r + "&layout=" + state.layout + "&size=" + state.size);
+  }
+
+  fill(document.getElementById("sel-l"), state.l);
+  fill(document.getElementById("sel-r"), state.r);
+  document.getElementById("sel-l").addEventListener("change", function (e) { state.l = e.target.value; render(); });
+  document.getElementById("sel-r").addEventListener("change", function (e) { state.r = e.target.value; render(); });
+  document.querySelectorAll("[data-layout]").forEach(function (b) { b.addEventListener("click", function () { state.layout = b.getAttribute("data-layout"); render(); }); });
+  document.querySelectorAll("[data-size]").forEach(function (b) { b.addEventListener("click", function () { state.size = b.getAttribute("data-size"); render(); }); });
+  render();
+})();
+</script>
+</body>
+</html>
