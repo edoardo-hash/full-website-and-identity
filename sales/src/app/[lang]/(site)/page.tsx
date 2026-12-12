@@ -48,7 +48,7 @@ export default async function Home({ params }: { params: Params }) {
               </picture>
             </div>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <div className="hero-slide"><img data-src="/assets/img/about.webp" alt={h.aboutAlt} width="1600" height="1067" /></div>
+            <div className="hero-slide"><img data-src="/assets/img/about.webp" alt={h.aboutAlt} width="1600" height="1067" style={{ "--pos-m": "34% center" } as React.CSSProperties} /></div>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <div className="hero-slide"><img data-src="/assets/img/property-05.webp" alt="" width="1600" height="1200" /></div>
           </div>

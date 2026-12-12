@@ -2321,3 +2321,15 @@ body[data-hero] .site-header:not(.is-stuck) .header-destinations { opacity: 0.82
     background: linear-gradient(180deg, rgba(12, 11, 8, 0.5) 0%, rgba(12, 11, 8, 0.52) 45%, rgba(12, 11, 8, 0.6) 100%);
   }
 }
+
+/* Phones: the text runs the full width of the photo, so the shade has to sit behind all of it; and each wide
+   photo is centred on its subject (set per photo with --pos-m) instead of on its middle. */
+@media (max-width: 760px) {
+  .page-hero__media::after, .page-hero--busy .page-hero__media::after {
+    background: linear-gradient(180deg, rgba(12, 11, 8, 0.6) 0%, rgba(12, 11, 8, 0.56) 50%, rgba(12, 11, 8, 0.68) 100%);
+  }
+  .hero--homes .hero__media::after, .hero--sales .hero__media::after {
+    background: linear-gradient(180deg, rgba(12, 11, 8, 0.52) 0%, rgba(12, 11, 8, 0.5) 38%, rgba(12, 11, 8, 0.58) 70%, rgba(12, 11, 8, 0.7) 100%);
+  }
+  .page-hero__media img, .hero-slide img, .hero-slide video { object-position: var(--pos-m, center); }
+}
