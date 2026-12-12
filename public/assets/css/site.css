@@ -2309,3 +2309,15 @@ body[data-hero] .site-header:not(.is-stuck) .header-destinations { opacity: 0.82
   }
 }
 @media (prefers-reduced-motion: reduce) { .page-hero__media img { animation: none; } }
+
+/* A photo with bright detail behind the text (Destinations): a little more shade on the text side only. */
+.page-hero--busy .page-hero__media::after {
+  background:
+    linear-gradient(90deg, rgba(12, 11, 8, 0.66) 0%, rgba(12, 11, 8, 0.4) 38%, rgba(12, 11, 8, 0.05) 68%, rgba(12, 11, 8, 0) 100%),
+    linear-gradient(180deg, rgba(12, 11, 8, 0.4) 0%, rgba(12, 11, 8, 0.08) 42%, rgba(12, 11, 8, 0.4) 100%);
+}
+@media (max-width: 760px) {
+  .page-hero--busy .page-hero__media::after {
+    background: linear-gradient(180deg, rgba(12, 11, 8, 0.5) 0%, rgba(12, 11, 8, 0.52) 45%, rgba(12, 11, 8, 0.6) 100%);
+  }
+}
