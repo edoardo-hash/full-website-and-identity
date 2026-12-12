@@ -21,7 +21,6 @@
   const heroNav = $("[data-hero-nav]");
   if (slidesRoot && heroNav) {
     const slides = $$(".hero-slide", slidesRoot);
-    const caption = $("[data-hero-caption]", heroNav);
     const count = $("[data-hero-count]", heroNav);
     const pauseBtn = $("[data-hero-pause]", heroNav);
     let at = 0, timer = null, paused = reduceMotion;
@@ -37,8 +36,6 @@
           if (i === at) s.classList.remove("is-leaving");
           s.classList.toggle("is-active", i === at);
         });
-        if (el.dataset.name) { caption.textContent = el.dataset.name + ", " + el.dataset.area; caption.href = el.dataset.href; caption.hidden = false; }
-        else caption.hidden = true;
         count.textContent = (at + 1) + " / " + slides.length;
         // A slide with a clip: it plays while the slide is up and stops when it leaves. Never with reduced motion.
         slides.forEach((s, i) => {
