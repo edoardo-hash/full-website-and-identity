@@ -2293,3 +2293,19 @@ body[data-hero] .site-header:not(.is-stuck) .header-destinations { opacity: 0.82
 .hero-slide video.is-playing { opacity: 1; }
 .hero__media .hero-slide--video:is(.is-active, .is-leaving) img { animation: none; }
 @media (prefers-reduced-motion: reduce) { .hero-slide video { display: none; } }
+
+/* Inner pages with a photo at the top follow the home hero: the photo moves like a slow camera and the shade is
+   lighter, kept where the text sits (left, top for the menu, bottom). */
+.page-hero__media { overflow: hidden; }
+.page-hero__media img { animation: heroCamA 14s linear both; will-change: transform; }
+.page-hero__media::after {
+  background:
+    linear-gradient(90deg, rgba(12, 11, 8, 0.52) 0%, rgba(12, 11, 8, 0.16) 52%, rgba(12, 11, 8, 0.04) 100%),
+    linear-gradient(180deg, rgba(12, 11, 8, 0.4) 0%, rgba(12, 11, 8, 0.08) 42%, rgba(12, 11, 8, 0.4) 100%);
+}
+@media (max-width: 760px) {
+  .page-hero__media::after {
+    background: linear-gradient(180deg, rgba(12, 11, 8, 0.48) 0%, rgba(12, 11, 8, 0.34) 45%, rgba(12, 11, 8, 0.55) 100%);
+  }
+}
+@media (prefers-reduced-motion: reduce) { .page-hero__media img { animation: none; } }

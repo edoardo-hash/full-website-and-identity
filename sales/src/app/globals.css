@@ -4271,3 +4271,31 @@ dialog.lightbox::backdrop { background: transparent; }
   .hero__media .hero-slide:is(.is-active, .is-leaving) img { animation: none; }
 }
 .hero--sales .hero__inner { position: relative; }
+
+/* Inner pages with a photo at the top follow the home hero: the photo moves like a slow camera and the shade is
+   lighter, kept where the text sits (left, top for the menu, bottom). */
+.page-hero__media { overflow: hidden; }
+.page-hero__media img { animation: heroCamA 14s linear both; will-change: transform; }
+.page-hero__media::after {
+  background:
+    linear-gradient(90deg, rgba(12, 11, 8, 0.52) 0%, rgba(12, 11, 8, 0.16) 52%, rgba(12, 11, 8, 0.04) 100%),
+    linear-gradient(180deg, rgba(12, 11, 8, 0.4) 0%, rgba(12, 11, 8, 0.08) 42%, rgba(12, 11, 8, 0.4) 100%);
+}
+@media (max-width: 760px) {
+  .page-hero__media::after {
+    background: linear-gradient(180deg, rgba(12, 11, 8, 0.48) 0%, rgba(12, 11, 8, 0.34) 45%, rgba(12, 11, 8, 0.55) 100%);
+  }
+}
+@media (prefers-reduced-motion: reduce) { .page-hero__media img { animation: none; } }
+
+/* Sales home hero: the same lighter shade as the company home. */
+.hero--sales .hero__media::after {
+  background:
+    linear-gradient(180deg, rgba(12, 11, 8, 0.36) 0%, rgba(12, 11, 8, 0.02) 26%, rgba(12, 11, 8, 0.08) 55%, rgba(12, 11, 8, 0.52) 100%),
+    linear-gradient(90deg, rgba(12, 11, 8, 0.5) 0%, rgba(12, 11, 8, 0.16) 48%, rgba(12, 11, 8, 0) 72%);
+}
+@media (max-width: 760px) {
+  .hero--sales .hero__media::after {
+    background: linear-gradient(180deg, rgba(12, 11, 8, 0.48) 0%, rgba(12, 11, 8, 0.32) 40%, rgba(12, 11, 8, 0.46) 70%, rgba(12, 11, 8, 0.64) 100%);
+  }
+}
