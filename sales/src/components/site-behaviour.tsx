@@ -39,10 +39,73 @@ export function SiteBehaviour() {
     };
     const onEither = (e: Event) => checkEither(e.currentTarget as HTMLFormElement);
     for (const f of eitherForms) { checkEither(f); f.addEventListener("input", onEither); }
+    // Hero photos (home): a slow crossfade with previous, next and pause. It starts by itself only when the visitor
+    // has not asked for reduced motion; the buttons always work.
+    const slidesRoot = document.querySelector<HTMLElement>("[data-hero-slides]");
+    const heroNav = document.querySelector<HTMLElement>("[data-hero-nav]");
+    let stopSlides = () => {};
+    if (slidesRoot && heroNav) {
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const slides = [...slidesRoot.querySelectorAll<HTMLElement>(".hero-slide")];
+      const count = heroNav.querySelector<HTMLElement>("[data-hero-count]");
+      const pauseBtn = heroNav.querySelector<HTMLButtonElement>("[data-hero-pause]");
+      const prevBtn = heroNav.querySelector<HTMLButtonElement>("[data-hero-prev]");
+      const nextBtn = heroNav.querySelector<HTMLButtonElement>("[data-hero-next]");
+      let at = 0;
+      let timer: ReturnType<typeof setTimeout> | null = null;
+      let paused = reduce;
+      const load = (el?: HTMLElement) => {
+        const img = el?.querySelector<HTMLImageElement>("img[data-src]");
+        if (img) { img.src = img.dataset.src || ""; img.removeAttribute("data-src"); }
+      };
+      const show = (n: number) => {
+        at = (n + slides.length) % slides.length;
+        const el = slides[at];
+        load(el); load(slides[(at + 1) % slides.length]);
+        const img = el.querySelector<HTMLImageElement>("img");
+        const reveal = () => {
+          slides.forEach((s, i) => {
+            if (i !== at && s.classList.contains("is-active")) { s.classList.add("is-leaving"); setTimeout(() => s.classList.remove("is-leaving"), 1600); }
+            if (i === at) s.classList.remove("is-leaving");
+            s.classList.toggle("is-active", i === at);
+          });
+          if (count) count.textContent = `${at + 1} / ${slides.length}`;
+        };
+        if (!img || (img.complete && img.naturalWidth)) reveal();
+        else { img.addEventListener("load", reveal, { once: true }); img.addEventListener("error", () => show(at + 1), { once: true }); }
+      };
+      const stop = () => { if (timer) clearTimeout(timer); timer = null; };
+      const start = () => { stop(); if (!paused) timer = setTimeout(() => { show(at + 1); start(); }, 7000); };
+      const setPaused = (p: boolean) => {
+        paused = p;
+        pauseBtn?.setAttribute("aria-pressed", String(p));
+        pauseBtn?.setAttribute("aria-label", p ? "Play the photos" : "Pause the photos");
+        if (p) stop(); else start();
+      };
+      const onPrev = () => { show(at - 1); start(); };
+      const onNext = () => { show(at + 1); start(); };
+      const onPause = () => setPaused(!paused);
+      const onVisible = () => (document.hidden ? stop() : start());
+      prevBtn?.addEventListener("click", onPrev);
+      nextBtn?.addEventListener("click", onNext);
+      pauseBtn?.addEventListener("click", onPause);
+      document.addEventListener("visibilitychange", onVisible);
+      heroNav.hidden = false;
+      setPaused(paused);
+      const warm = setTimeout(() => load(slides[1]), 1500);
+      stopSlides = () => {
+        stop(); clearTimeout(warm);
+        prevBtn?.removeEventListener("click", onPrev);
+        nextBtn?.removeEventListener("click", onNext);
+        pauseBtn?.removeEventListener("click", onPause);
+        document.removeEventListener("visibilitychange", onVisible);
+      };
+    }
     toggle?.addEventListener("click", onToggle);
     menu?.addEventListener("click", onMenuClick);
     document.addEventListener("keydown", onKey);
     return () => {
+      stopSlides();
       window.removeEventListener("scroll", onScroll);
       for (const f of eitherForms) f.removeEventListener("input", onEither);
       toggle?.removeEventListener("click", onToggle);

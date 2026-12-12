@@ -37,12 +37,20 @@ export default async function Home({ params }: { params: Params }) {
       <SiteHeader t={t} lang={lang} home />
       <main id="main">
         <section className="hero hero--sales">
-          <div className="hero__media">
-            <picture>
-              <source media="(max-width: 760px)" srcSet="/assets/img/hero-mobile.webp" />
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/assets/img/hero.webp" alt={h.heroAlt} width="2100" height="965" fetchPriority="high" decoding="async" />
-            </picture>
+          {/* Three photos that crossfade, each with a slow camera move (site-behaviour.tsx runs it). Without
+              JavaScript only the first shows, as before. */}
+          <div className="hero__media" data-hero-slides>
+            <div className="hero-slide is-active">
+              <picture>
+                <source media="(max-width: 760px)" srcSet="/assets/img/hero-mobile.webp" />
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/assets/img/hero.webp" alt={h.heroAlt} width="2100" height="965" fetchPriority="high" decoding="async" />
+              </picture>
+            </div>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <div className="hero-slide"><img data-src="/assets/img/about.webp" alt={h.aboutAlt} width="1600" height="1067" /></div>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <div className="hero-slide"><img data-src="/assets/img/property-05.webp" alt="" width="1600" height="1200" /></div>
           </div>
           <div className="hero__inner wrap">
             <h1 className="hero__title hero__title--sales"><Em text={h.title} /></h1>
@@ -50,6 +58,12 @@ export default async function Home({ params }: { params: Params }) {
             <div className="hero__actions">
               <a className="btn btn--light" href="#brief">{t.nav.sendBrief}</a>
               <Link className="btn btn--ghost-light" href={href(lang, "/properties")}>{h.seeProperties}</Link>
+            </div>
+            <div className="hero-nav" data-hero-nav hidden>
+              <span className="hero-nav__count" data-hero-count aria-live="polite">1 / 3</span>
+              <button className="hero-nav__btn" type="button" data-hero-prev aria-label="Previous photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 12H5M11 6l-6 6 6 6" /></svg></button>
+              <button className="hero-nav__btn" type="button" data-hero-next aria-label="Next photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" /></svg></button>
+              <button className="hero-nav__btn" type="button" data-hero-pause aria-label="Pause the photos" aria-pressed="false"><svg className="i-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" aria-hidden="true"><path d="M9 6v12M15 6v12" /></svg><svg className="i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinejoin="round" aria-hidden="true"><path d="M8 6l10 6-10 6z" /></svg></button>
             </div>
           </div>
           <div className="hero__facts">

@@ -4226,3 +4226,48 @@ dialog.lightbox::backdrop { background: transparent; }
 
 /* Design pass, 12 Dec 2026. A phrase in a heading may be italic, but it keeps the heading's own colour. */
 :is(h1, h2, h3, .hero__title, #sales h2) em { font-style: italic; color: inherit; }
+
+/* Home hero: several photos instead of one fixed photo. Slides are stacked and crossfade; the slow drift restarts
+   on the slide that comes in. Without JavaScript only the first photo shows, exactly as before. */
+.hero-slide { position: absolute; inset: 0; opacity: 0; transition: opacity 1.4s var(--ease); }
+.hero-slide.is-active { opacity: 1; }
+/* Each photo moves like a slow camera: a steady push, pull or glide, different on every slide. The outgoing slide
+   keeps moving while it fades (is-leaving), so nothing snaps back. */
+.hero__media .hero-slide img { animation: none; will-change: transform; }
+.hero__media .hero-slide:is(.is-active, .is-leaving) img { animation: heroCamA 11s linear both; }
+.hero__media .hero-slide:nth-child(2):is(.is-active, .is-leaving) img { animation-name: heroCamB; }
+.hero__media .hero-slide:nth-child(3):is(.is-active, .is-leaving) img { animation-name: heroCamC; }
+.hero__media .hero-slide:nth-child(4):is(.is-active, .is-leaving) img { animation-name: heroCamD; }
+@keyframes heroCamA { from { transform: scale(1.04) translate3d(0, 0, 0); } to { transform: scale(1.12) translate3d(-1.6%, -0.8%, 0); } }
+@keyframes heroCamB { from { transform: scale(1.13) translate3d(1.8%, 1%, 0); } to { transform: scale(1.05) translate3d(0, 0, 0); } }
+@keyframes heroCamC { from { transform: scale(1.09) translate3d(-2.4%, 0, 0); } to { transform: scale(1.09) translate3d(2.4%, -0.6%, 0); } }
+@keyframes heroCamD { from { transform: scale(1.05) translate3d(0, 1.5%, 0); } to { transform: scale(1.12) translate3d(1.4%, -1.2%, 0); } }
+.hero-nav {
+  position: absolute; right: 0; bottom: 0;
+  display: flex; align-items: center; gap: 10px;
+  font-size: 13px; letter-spacing: 0.06em; color: var(--bone);
+}
+.hero-nav[hidden], .hero-nav [hidden] { display: none; }
+.hero-nav__caption { margin-right: 8px; border-bottom: 1px solid rgba(246, 241, 231, 0.5); padding-bottom: 2px; text-shadow: 0 1px 14px rgba(10, 9, 6, 0.5); }
+.hero-nav__caption:hover { border-color: var(--bone); }
+.hero-nav__count { margin-right: 6px; font-variant-numeric: tabular-nums; opacity: 0.85; text-shadow: 0 1px 14px rgba(10, 9, 6, 0.5); }
+.hero-nav__btn {
+  width: 44px; height: 44px; display: grid; place-items: center;
+  border: 1px solid rgba(246, 241, 231, 0.4); border-radius: 999px;
+  background: rgba(12, 11, 8, 0.16); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  color: var(--bone); cursor: pointer; transition: background 0.3s, color 0.3s, border-color 0.3s;
+}
+.hero-nav__btn:hover { background: var(--bone); color: var(--ink); border-color: var(--bone); }
+.hero-nav__btn:focus-visible { outline: 2px solid var(--bone); outline-offset: 3px; }
+.hero-nav__btn svg { width: 18px; height: 18px; }
+.hero-nav__btn .i-play, .hero-nav__btn[aria-pressed="true"] .i-pause { display: none; }
+.hero-nav__btn[aria-pressed="true"] .i-play { display: block; }
+@media (max-width: 1080px) {
+  .hero-nav { position: static; margin-top: 26px; flex-wrap: wrap; }
+  .hero-nav__caption { order: 5; flex-basis: 100%; margin: 6px 0 0; border: 0; text-decoration: underline; text-underline-offset: 4px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-slide { transition: none; }
+  .hero__media .hero-slide:is(.is-active, .is-leaving) img { animation: none; }
+}
+.hero--sales .hero__inner { position: relative; }
