@@ -40,16 +40,29 @@
         if (el.dataset.name) { caption.textContent = el.dataset.name + ", " + el.dataset.area; caption.href = el.dataset.href; caption.hidden = false; }
         else caption.hidden = true;
         count.textContent = (at + 1) + " / " + slides.length;
+        // A slide with a clip: it plays while the slide is up and stops when it leaves. Never with reduced motion.
+        slides.forEach((s, i) => {
+          const v = $("video", s);
+          if (!v) return;
+          if (i === at && !reduceMotion) {
+            if (v.dataset.src) { v.src = v.dataset.src; v.removeAttribute("data-src"); v.addEventListener("playing", () => v.classList.add("is-playing"), { once: true }); }
+            v.currentTime = 0;
+            const p = v.play(); if (p && p.catch) p.catch(() => {});
+          } else setTimeout(() => { if (!s.classList.contains("is-active")) v.pause(); }, 1600);
+        });
       };
       if (img.complete && img.naturalWidth) reveal(); else { img.addEventListener("load", reveal, { once: true }); img.addEventListener("error", () => show(at + 1), { once: true }); }
     };
-    const stop = () => { clearInterval(timer); timer = null; };
-    const start = () => { stop(); if (!paused) timer = setInterval(() => show(at + 1), 7000); };
+    const stop = () => { clearTimeout(timer); timer = null; };
+    // A clip stays up for its whole 8 seconds; photos for 7.
+    const start = () => { stop(); if (!paused) timer = setTimeout(() => { show(at + 1); start(); }, $("video", slides[at]) && !reduceMotion ? 8000 : 7000); };
     const setPaused = (p) => {
       paused = p;
       pauseBtn.setAttribute("aria-pressed", String(p));
       pauseBtn.setAttribute("aria-label", p ? "Play the photos" : "Pause the photos");
       p ? stop() : start();
+      const v = $("video", slides[at]);
+      if (v && v.src) { if (p) v.pause(); else { const q = v.play(); if (q && q.catch) q.catch(() => {}); } }
     };
     $("[data-hero-prev]", heroNav).addEventListener("click", () => { show(at - 1); start(); });
     $("[data-hero-next]", heroNav).addEventListener("click", () => { show(at + 1); start(); });

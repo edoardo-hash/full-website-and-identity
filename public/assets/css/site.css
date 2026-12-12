@@ -2287,3 +2287,9 @@ body[data-hero] .site-header:not(.is-stuck) .header-destinations { opacity: 0.82
     background: linear-gradient(180deg, rgba(12, 11, 8, 0.45) 0%, rgba(12, 11, 8, 0.28) 40%, rgba(12, 11, 8, 0.42) 70%, rgba(12, 11, 8, 0.62) 100%);
   }
 }
+
+/* A hero slide can carry a short clip over its photo: it fades in once it is really playing. */
+.hero-slide video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.5s linear; }
+.hero-slide video.is-playing { opacity: 1; }
+.hero__media .hero-slide--video:is(.is-active, .is-leaving) img { animation: none; }
+@media (prefers-reduced-motion: reduce) { .hero-slide video { display: none; } }
