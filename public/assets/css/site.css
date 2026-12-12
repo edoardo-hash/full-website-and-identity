@@ -2243,10 +2243,10 @@ body[data-hero] .site-header:not(.is-stuck) .header-destinations { opacity: 0.82
 .hero__media .hero-slide:nth-child(2):is(.is-active, .is-leaving) img { animation-name: heroCamB; }
 .hero__media .hero-slide:nth-child(3):is(.is-active, .is-leaving) img { animation-name: heroCamC; }
 .hero__media .hero-slide:nth-child(4):is(.is-active, .is-leaving) img { animation-name: heroCamD; }
-@keyframes heroCamA { from { transform: scale(1.04) translate3d(0, 0, 0); } to { transform: scale(1.2) translate3d(-2.2%, -1.2%, 0); } }
-@keyframes heroCamB { from { transform: scale(1.22) translate3d(2.4%, 1.4%, 0); } to { transform: scale(1.05) translate3d(0, 0, 0); } }
-@keyframes heroCamC { from { transform: scale(1.14) translate3d(-3%, 0, 0); } to { transform: scale(1.14) translate3d(3%, -1%, 0); } }
-@keyframes heroCamD { from { transform: scale(1.05) translate3d(0, 1.5%, 0); } to { transform: scale(1.2) translate3d(1.8%, -1.5%, 0); } }
+@keyframes heroCamA { from { transform: scale(1.04) translate3d(0, 0, 0); } to { transform: scale(1.12) translate3d(-1.6%, -0.8%, 0); } }
+@keyframes heroCamB { from { transform: scale(1.13) translate3d(1.8%, 1%, 0); } to { transform: scale(1.05) translate3d(0, 0, 0); } }
+@keyframes heroCamC { from { transform: scale(1.09) translate3d(-2.4%, 0, 0); } to { transform: scale(1.09) translate3d(2.4%, -0.6%, 0); } }
+@keyframes heroCamD { from { transform: scale(1.05) translate3d(0, 1.5%, 0); } to { transform: scale(1.12) translate3d(1.4%, -1.2%, 0); } }
 .hero-nav {
   position: absolute; right: 0; bottom: 0;
   display: flex; align-items: center; gap: 10px;
@@ -2274,4 +2274,16 @@ body[data-hero] .site-header:not(.is-stuck) .header-destinations { opacity: 0.82
 @media (prefers-reduced-motion: reduce) {
   .hero-slide { transition: none; }
   .hero__media .hero-slide:is(.is-active, .is-leaving) img { animation: none; }
+}
+
+/* Home hero photos shown brighter: the shade is kept only where the text sits (left and bottom). */
+.hero--homes .hero__media::after {
+  background:
+    linear-gradient(180deg, rgba(12, 11, 8, 0.34) 0%, rgba(12, 11, 8, 0) 26%, rgba(12, 11, 8, 0.05) 55%, rgba(12, 11, 8, 0.5) 100%),
+    linear-gradient(90deg, rgba(12, 11, 8, 0.46) 0%, rgba(12, 11, 8, 0.12) 46%, rgba(12, 11, 8, 0) 70%);
+}
+@media (max-width: 760px) {
+  .hero--homes .hero__media::after {
+    background: linear-gradient(180deg, rgba(12, 11, 8, 0.45) 0%, rgba(12, 11, 8, 0.28) 40%, rgba(12, 11, 8, 0.42) 70%, rgba(12, 11, 8, 0.62) 100%);
+  }
 }
