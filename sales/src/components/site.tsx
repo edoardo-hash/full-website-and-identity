@@ -80,7 +80,7 @@ export async function SiteHeader({ t, lang, current, home }: { t: Dict; lang: La
             {/* A plain link, so the jump to the form on another page always scrolls. */}
             <a className="btn btn--small btn--ghost" href={brief}>{t.nav.sendBrief}</a>
             <button className="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" data-menu-toggle>
-              <span /><span /><span className="sr-only">{t.nav.menu}</span>
+              <span /><span /><span className="menu-toggle__label">{t.nav.menu}</span>
             </button>
           </div>
         </div>

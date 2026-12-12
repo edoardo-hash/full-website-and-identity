@@ -4311,3 +4311,9 @@ dialog.lightbox::backdrop { background: transparent; }
   }
   .page-hero__media img, .hero-slide img, .hero-slide video { object-position: var(--pos-m, center); }
 }
+
+/* The menu button says "Menu" beside its two lines, so the links behind it are easy to find on a phone. */
+.menu-toggle { width: auto; padding: 0 44px 0 6px; }
+.menu-toggle span:not(.menu-toggle__label) { left: auto; right: 11px; height: 1.5px; }
+.menu-toggle__label { position: static; display: block; width: auto; height: auto; background: none; line-height: 44px; font-size: 11px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; }
+body.menu-open .menu-toggle__label { visibility: hidden; }
