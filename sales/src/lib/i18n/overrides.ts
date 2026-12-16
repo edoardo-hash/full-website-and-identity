@@ -6,6 +6,9 @@ import type { Lang } from ".";
  */
 export const OVERRIDES: Partial<Record<Lang, Record<string, string>>> = {
   nl: {
+    // 16 Dec 2026: townhouses are shown too (David #532 / #545, Cala de Bou Townhouse).
+    "card.titleBedsTownhouse": "Rijtjeshuis met {beds} slaapkamers in {area}",
+    "card.titleTownhouse": "Rijtjeshuis in {area}",
     // 17 Nov 2026: apartments are shown too, always named as apartments.
     "card.titleBedsApartment": "Appartement met {beds} slaapkamers in {area}",
     "card.titleApartment": "Appartement in {area}",
@@ -17,6 +20,9 @@ export const OVERRIDES: Partial<Record<Lang, Record<string, string>>> = {
     "home.title": "Villa's te koop in Ibiza, van binnen *bekend*.",
   },
   es: {
+    // 16 Dec 2026: townhouses are shown too (David #532 / #545, Cala de Bou Townhouse).
+    "card.titleBedsTownhouse": "Casa adosada de {beds} dormitorios en {area}",
+    "card.titleTownhouse": "Casa adosada en {area}",
     "card.titleBedsApartment": "Apartamento de {beds} dormitorios en {area}",
     "card.titleApartment": "Apartamento en {area}",
     "card.titlePlot": "Parcela en {area}",
@@ -26,6 +32,9 @@ export const OVERRIDES: Partial<Record<Lang, Record<string, string>>> = {
     "brief.send": "Envíe su brief",
   },
   it: {
+    // 16 Dec 2026: townhouses are shown too (David #532 / #545, Cala de Bou Townhouse).
+    "card.titleBedsTownhouse": "Casa a schiera con {beds} camere da letto a {area}",
+    "card.titleTownhouse": "Casa a schiera a {area}",
     "card.titleBedsApartment": "Appartamento con {beds} camere da letto a {area}",
     "card.titleApartment": "Appartamento a {area}",
     "card.titlePlot": "Terreno a {area}",

@@ -41,6 +41,8 @@ export const EN = {
     title: "Villa in {area}",
     titleBedsApartment: "{beds}-bedroom apartment in {area}",
     titleApartment: "Apartment in {area}",
+    titleBedsTownhouse: "{beds}-bedroom townhouse in {area}",
+    titleTownhouse: "Townhouse in {area}",
     titlePlot: "Plot in {area}",
     titlePlotLicence: "Plot with building licence in {area}",
     priceOnRequest: "Price on request",

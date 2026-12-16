@@ -180,7 +180,10 @@ export const isPlot = (l: Pick<Listing, "propertyType">) => l.propertyType === "
 export const genericTitle = (t: Dict, l: Listing) => {
   if (isPlot(l)) return fmt(l.propertyType === "plot_licence" ? t.card.titlePlotLicence : t.card.titlePlot, { area: l.area });
   const apt = isApartment(l);
-  return l.bedrooms ? fmt(apt ? t.card.titleBedsApartment : t.card.titleBeds, { beds: l.bedrooms, area: l.area }) : fmt(apt ? t.card.titleApartment : t.card.title, { area: l.area });
+  const town = l.propertyType === "townhouse";
+  const withBeds = apt ? t.card.titleBedsApartment : town ? t.card.titleBedsTownhouse : t.card.titleBeds;
+  const plain = apt ? t.card.titleApartment : town ? t.card.titleTownhouse : t.card.title;
+  return l.bedrooms ? fmt(withBeds, { beds: l.bedrooms, area: l.area }) : fmt(plain, { area: l.area });
 };
 /** The headline: the villa's own tagline from the portal when it has one (David #381, Edo 24 Nov 2026), else the generic title. */
 export const listingTitle = (t: Dict, l: Listing) => l.tagline || genericTitle(t, l);

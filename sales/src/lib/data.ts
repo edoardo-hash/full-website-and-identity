@@ -247,13 +247,14 @@ const listingSql = async () => {
 };
 
 /**
- * Villas, apartments and plots (Edo, 24 Nov 2026, David #399: plots too, each decided by its own "Off market" switch;
+ * Villas, apartments, townhouses and plots (Edo, 16 Dec 2026, David #532 / #545: townhouses too — Cala de Bou
+ * Townhouse was approved and never shown; Edo, 24 Nov 2026, David #399: plots too, each decided by its own "Off market" switch;
  * villas and apartments from 17 Nov, villas only from 13 Nov): the portal's villa_sale.property_type (its migrations
  * 094 / 095), read through to_jsonb so the query still runs on a database where the column isn't there yet. An
  * apartment is always shown as an apartment and a plot as a plot, never as a villa (listingTitle in
- * components/site.tsx). The other types (townhouse, hotel, commercial) stay in the portal.
+ * components/site.tsx). A townhouse is always named as a townhouse. The other types (hotel, commercial) stay in the portal.
  */
-export const PUBLIC_TYPES = ["villa", "apartment", "plot", "plot_licence"];
+export const PUBLIC_TYPES = ["villa", "apartment", "townhouse", "plot", "plot_licence"];
 const PUBLIC_TYPES_SQL = `coalesce(to_jsonb(vs)->>'property_type', 'villa') in (${PUBLIC_TYPES.map((t) => `'${t}'`).join(", ")})`;
 
 export type Loaded<T> = { ok: true; data: T } | { ok: false; reason: "no-db" | "error"; message?: string };
