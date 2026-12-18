@@ -42,6 +42,8 @@ export interface Listing extends MatchListing {
   road: RoadKm | null;
   /** The portal's stored approximate point, 1–2 km from the house (never the exact GPS): the area map's centre. */
   approxGps: { lat: number; lng: number } | null;
+  /** Energy label shown to buyers (David #571): both letters of a valid certificate, "exempt", or null. */
+  energy: PublicEnergy | null;
   /**
    * Admins only (Edo, 30 Oct 2026): Invenio's public name for the villa and the owner's real name.
    * Never on the public site (publicListings drops them) and never for agent logins (see isPortalAdmin).
@@ -95,6 +97,7 @@ interface Row {
   notes: string | null;
   approved_by: string | null;
   updated_at: string | null;
+  energy: Record<string, unknown> | null;
 }
 
 const num = (s: string | null) => (s === null ? null : Number(s));
@@ -148,6 +151,7 @@ function toListing(r: Row): Listing {
     saleFeatures: new Map(),
     road: roadKm(uuid),
     approxGps: gps(v.approxGps),
+    energy: publicEnergy(r.energy),
   };
 }
 
@@ -240,7 +244,8 @@ const listingSql = async () => {
          vs.asking_price_eur::text as price, vs.price_on_request, vs.negotiable,
          vs.commission_pct::text, vs.mandate_type, vs.mandate_signed_on::text, vs.mandate_ends_on::text, vs.listing_partner,
          vs.exclusive_agent, vs.off_market, vs.rentable_while_on_sale, vs.website_only, vs.legal_bedrooms, vs.built_m2::text,
-         vs.plot_m2::text, vs.cadastral_ref, vs.licence_transferable, vs.public_summary, vs.notes, vs.approved_by, vs.updated_at::text
+         vs.plot_m2::text, vs.cadastral_ref, vs.licence_transferable, vs.public_summary, vs.notes, vs.approved_by, vs.updated_at::text,
+         to_jsonb(vs)->'energy' as energy
     from villa_sale vs
     ${v.joins}
    where vs.for_sale`;
@@ -508,4 +513,18 @@ export function clause7State(acts: Activity[], uuid: string) {
     ownerAct: mine.find((a) => a.body.startsWith(OWNER_CONFIRMED) || a.body.startsWith(OWNER_ASKED)) ?? null,
     viewing: proposed ? { text: proposed.body.slice(VIEWING_PROPOSED.length), confirmed: !!viewingConfirmed && viewingConfirmed.id > proposed.id } : null,
   };
+}
+
+/**
+ * The energy label buyers see (David #571, Edo 18 Dec 2026; RD 390/2021). Same rule as the portal's `publicEnergy`
+ * (src/lib/sales/rules.ts, copied, never imported): both letters of a certificate still valid, or "exempt"; else null.
+ */
+export type PublicEnergy = { exempt: true } | { consumption: string; emissions: string };
+export function publicEnergy(e: Record<string, unknown> | null | undefined, today = new Date().toISOString().slice(0, 10)): PublicEnergy | null {
+  if (!e || typeof e !== "object") return null;
+  if (e.status === "exempt") return { exempt: true };
+  const ok = (x: unknown) => typeof x === "string" && /^[A-G]$/.test(x);
+  if (e.status !== "certificate" || !ok(e.consumption) || !ok(e.emissions)) return null;
+  if (typeof e.validUntil === "string" && e.validUntil < today) return null;
+  return { consumption: e.consumption as string, emissions: e.emissions as string };
 }

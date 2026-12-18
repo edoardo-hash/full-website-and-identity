@@ -209,6 +209,7 @@ export function Specs({ t, l, licence }: { t: Dict; l: Listing; licence?: string
       {l.builtM2 ? <span className="spec"><Icon.built /> {m2(l.builtM2)} {P.built.toLowerCase()}</span> : null}
       {l.plotM2 ? <span className="spec"><Icon.plot /> {m2(l.plotM2)} {P.plot.toLowerCase()}</span> : null}
       {licenceText ? <span className="spec"><Icon.licence /> {licenceText}</span> : null}
+      {l.energy ? <span className="spec">{"exempt" in l.energy ? P.energyExempt : fmt(P.energy, { c: l.energy.consumption, e: l.energy.emissions })}</span> : null}
     </div>
   );
 }

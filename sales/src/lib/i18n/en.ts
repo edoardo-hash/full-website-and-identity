@@ -237,6 +237,8 @@ export const EN = {
     goodToKnow: "Good to know",
     reference: "Reference",
     touristLicence: "Tourist licence",
+    energy: "Energy rating {c} / {e}",
+    energyExempt: "Energy certificate: exempt",
     licenceTransferable: "Yes, transferable",
     yes: "Yes",
     no: "No",
