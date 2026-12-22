@@ -1667,6 +1667,10 @@ body[data-hero] .site-header:not(.is-stuck) .brand__rule { opacity: 0.4; }
 .distance-row { display: grid; grid-template-columns: 1fr 1fr auto; gap: 18px; padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 14px; align-items: baseline; }
 .distance-row__label { font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
 .distance-row__km { font-family: var(--serif); font-size: 1.25rem; }
+/* The area ring: the villa's approximate area on a street map, never a pin (BRAND.md, signatures). */
+.area-map { height: clamp(260px, 45vw, 380px); margin-top: 28px; border: 1px solid var(--line); background: var(--bone-2); overflow: hidden; }
+.area-map__note { display: flex; align-items: center; gap: 9px; margin: 10px 0 0; font-size: 13px; color: var(--muted); }
+.area-map__ring { width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--clay); background: rgba(138, 81, 47, 0.18); flex-shrink: 0; }
 
 /* Brief form --------------------------------------------------------------- */
 .brief-layout { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: clamp(36px, 6vw, 90px); align-items: start; }
