@@ -120,23 +120,8 @@
       "permanent": true
     },
     {
-      "source": "/legal-notice/",
-      "destination": "/terms/",
-      "permanent": true
-    },
-    {
-      "source": "/agent-terms-conditions/",
-      "destination": "/terms/",
-      "permanent": true
-    },
-    {
-      "source": "/owners-terms-and-conditions/",
-      "destination": "/terms/",
-      "permanent": true
-    },
-    {
       "source": "/owners-terms-conditions/",
-      "destination": "/terms/",
+      "destination": "/owners-terms-and-conditions/",
       "permanent": true
     },
     {
@@ -185,23 +170,8 @@
       "permanent": true
     },
     {
-      "source": "/en/legal-notice/",
-      "destination": "/terms/",
-      "permanent": true
-    },
-    {
-      "source": "/en/agent-terms-conditions/",
-      "destination": "/terms/",
-      "permanent": true
-    },
-    {
-      "source": "/en/owners-terms-and-conditions/",
-      "destination": "/terms/",
-      "permanent": true
-    },
-    {
       "source": "/en/owners-terms-conditions/",
-      "destination": "/terms/",
+      "destination": "/owners-terms-and-conditions/",
       "permanent": true
     },
     {
@@ -250,23 +220,8 @@
       "permanent": true
     },
     {
-      "source": "/es/legal-notice/",
-      "destination": "/terms/",
-      "permanent": true
-    },
-    {
-      "source": "/es/agent-terms-conditions/",
-      "destination": "/terms/",
-      "permanent": true
-    },
-    {
-      "source": "/es/owners-terms-and-conditions/",
-      "destination": "/terms/",
-      "permanent": true
-    },
-    {
       "source": "/es/owners-terms-conditions/",
-      "destination": "/terms/",
+      "destination": "/owners-terms-and-conditions/",
       "permanent": true
     },
     {
@@ -302,6 +257,11 @@
     {
       "source": "/en/:path+/",
       "destination": "/:path+/",
+      "permanent": true
+    },
+    {
+      "source": "/es/aviso-legal/",
+      "destination": "/aviso-legal/",
       "permanent": true
     },
     {

@@ -92,7 +92,10 @@ Delete that rule (and change the links' address, see "Addresses to change" below
 ### Old WordPress addresses
 
 `vercel.json` redirects the old site's addresses (`/en/...`, `/es/...`, destination pages, `/agents/`, `/blog/`,
-legal pages) to the new pages.
+legal pages) to the new pages. The legal notice (EN / ES) and the agent and owner terms were copied word for word from
+the old site: the current portal (portal.inveniohomes.com) links to them, so their addresses must keep working.
+
+Portal links go to `https://portal.inveniohomes.com/` (Edo, 23 Dec 2026), the current live portal; it has no `/login` page.
 
 ### Serverless functions
 
