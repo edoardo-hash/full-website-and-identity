@@ -110,8 +110,8 @@ Portal links go to `https://portal.inveniohomes.com/` (Edo, 23 Dec 2026), the cu
 | --- | --- | --- |
 | `BLOB_READ_WRITE_TOKEN` | Yes | Added by Vercel when a Blob store is connected. Without it messages cannot be saved. |
 | `ADMIN_PASSWORD` | Yes | Password of `/api/messages/`. Without it that page is closed. |
-| `RESEND_API_KEY`, `MAIL_FROM` | Optional | Also email each message. `MAIL_FROM` must be a verified Resend sender. |
-| `CONTACT_TO` | Optional | Where the email goes (default find@inveniohomes.com). |
+| `RESEND_API_KEY`, `MAIL_FROM` | Yes (set 23 Dec 2026) | Also email each message. `MAIL_FROM` must be a verified Resend sender. |
+| `CONTACT_TO` | Optional | Where the email goes (default find@inveniohomes.com). Set to dragan@inveniohomes.com (Edo, 23 Dec 2026). |
 
 ### Run and deploy
 
