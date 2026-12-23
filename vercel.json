@@ -70,6 +70,26 @@
   ],
   "redirects": [
     {
+      "source": "/category/:path+/",
+      "destination": "/whats-new/",
+      "permanent": true
+    },
+    {
+      "source": "/en/category/:path+/",
+      "destination": "/whats-new/",
+      "permanent": true
+    },
+    {
+      "source": "/app/uploads/2026/10/invenio-portal-tutorial-2026.mp4",
+      "destination": "/the-platform/",
+      "permanent": false
+    },
+    {
+      "source": "/app/uploads/2026/10/Invenio_Agent_Portal_ES-1.mp4",
+      "destination": "/the-platform/",
+      "permanent": false
+    },
+    {
       "source": "/en/senza-categoria/:path+/",
       "destination": "/whats-new/",
       "permanent": true
