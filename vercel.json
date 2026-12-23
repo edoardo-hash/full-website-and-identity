@@ -70,6 +70,11 @@
   ],
   "redirects": [
     {
+      "source": "/en/senza-categoria/:path+/",
+      "destination": "/whats-new/",
+      "permanent": true
+    },
+    {
       "source": "/villas/villa-alyssa/",
       "destination": "/",
       "permanent": false
@@ -262,6 +267,41 @@
     {
       "source": "/es/aviso-legal/",
       "destination": "/aviso-legal/",
+      "permanent": true
+    },
+    {
+      "source": "/es/about/",
+      "destination": "/about/",
+      "permanent": true
+    },
+    {
+      "source": "/es/owners/",
+      "destination": "/owners/",
+      "permanent": true
+    },
+    {
+      "source": "/es/the-platform/",
+      "destination": "/the-platform/",
+      "permanent": true
+    },
+    {
+      "source": "/es/the-team/",
+      "destination": "/the-team/",
+      "permanent": true
+    },
+    {
+      "source": "/es/destinations/",
+      "destination": "/destinations/",
+      "permanent": true
+    },
+    {
+      "source": "/es/agent-terms-conditions/",
+      "destination": "/agent-terms-conditions/",
+      "permanent": true
+    },
+    {
+      "source": "/es/owners-terms-and-conditions/",
+      "destination": "/owners-terms-and-conditions/",
       "permanent": true
     },
     {
