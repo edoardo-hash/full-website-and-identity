@@ -258,12 +258,14 @@
     .then(function () { clearTimeout(timer); done(); });
 })();
 
-/* Teaser popup: home only, once per visitor (again after 14 days); ?teaser=1 always shows it */
+/* Teaser popup: home only, not on phones, once per visitor (again after 14 days); ?teaser=1 always shows it */
 (function () {
   var dlg = document.querySelector("[data-teaser]");
   if (!dlg || typeof dlg.showModal !== "function") return;
   var KEY = "invenio-teaser-v2", DAYS = 14;
   var force = /[?&]teaser=1\b/.test(location.search);
+  // Never on phones, upright or on their side (Edo, 23 Dec 2026)
+  if (!force && window.matchMedia("(max-width: 760px), (pointer: coarse) and (max-height: 500px)").matches) return;
   var seen = 0;
   try { seen = Number(localStorage.getItem(KEY)) || 0; } catch (e) { seen = 0; }
   if (!force && seen && Date.now() - seen < DAYS * 864e5) return;
