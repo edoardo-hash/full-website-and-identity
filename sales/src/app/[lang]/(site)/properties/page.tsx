@@ -61,7 +61,6 @@ export default async function Properties({ params, searchParams }: { params: Par
           <div className="wrap">
             <div className="page-head__top">
               <div>
-                <p className="eyebrow">{Li.eyebrow}</p>
                 <h1>{Li.title}</h1>
                 <p className="lede">{Li.lead}</p>
               </div>
@@ -123,7 +122,6 @@ export default async function Properties({ params, searchParams }: { params: Par
           <div className="wrap">
             <div className="brief-layout">
               <div>
-                <p className="eyebrow">{t.brief.eyebrow}</p>
                 <h2>{t.brief.offMarketTitle}</h2>
                 <p>{t.brief.lead}</p>
                 <ul className="tick-list">

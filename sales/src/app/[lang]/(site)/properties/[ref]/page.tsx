@@ -209,7 +209,7 @@ export default async function Property({ params, searchParams }: { params: Param
           <section className="section section--tight" style={{ paddingTop: 0 }}>
             <div className="wrap">
               <div className="section-head">
-                <div><p className="eyebrow">{P.alsoLike}</p><h2>{P.similar}</h2></div>
+                <div><h2>{P.similar}</h2></div>
                 <div className="section-head__aside"><Link className="link" href={href(lang, "/properties")}>{t.home.allProperties}<Arrow /></Link></div>
               </div>
               <div className="villa-grid">{similar.map((s) => <ListingCard key={s.uuid} t={t} lang={lang} l={s} />)}</div>
@@ -221,7 +221,6 @@ export default async function Property({ params, searchParams }: { params: Param
           <div className="wrap">
             <div className="brief-layout">
               <div>
-                <p className="eyebrow">{P.elseEyebrow}</p>
                 <h2>{P.elseTitle}</h2>
                 <p>{P.elseText}</p>
               </div>

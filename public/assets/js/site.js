@@ -15,6 +15,61 @@
     window.addEventListener("scroll", onScroll, { passive: true });
   }
 
+  /* Hero photos: a slow crossfade between houses, with previous, next and pause.
+     It starts by itself only when the visitor has not asked for reduced motion; the buttons always work. */
+  const slidesRoot = $("[data-hero-slides]");
+  const heroNav = $("[data-hero-nav]");
+  if (slidesRoot && heroNav) {
+    const slides = $$(".hero-slide", slidesRoot);
+    const count = $("[data-hero-count]", heroNav);
+    const pauseBtn = $("[data-hero-pause]", heroNav);
+    let at = 0, timer = null, paused = reduceMotion;
+    const load = (el) => { const img = $("img[data-src]", el); if (img) { img.src = img.dataset.src; img.removeAttribute("data-src"); } };
+    const show = (n) => {
+      at = (n + slides.length) % slides.length;
+      const el = slides[at];
+      load(el); load(slides[(at + 1) % slides.length]);
+      const img = $("img", el);
+      const reveal = () => {
+        slides.forEach((s, i) => {
+          if (i !== at && s.classList.contains("is-active")) { s.classList.add("is-leaving"); setTimeout(() => s.classList.remove("is-leaving"), 1600); }
+          if (i === at) s.classList.remove("is-leaving");
+          s.classList.toggle("is-active", i === at);
+        });
+        count.textContent = (at + 1) + " / " + slides.length;
+        // A slide with a clip: it plays while the slide is up and stops when it leaves. Never with reduced motion.
+        slides.forEach((s, i) => {
+          const v = $("video", s);
+          if (!v) return;
+          if (i === at && !reduceMotion) {
+            if (v.dataset.src) { v.src = v.dataset.src; v.removeAttribute("data-src"); v.addEventListener("playing", () => v.classList.add("is-playing"), { once: true }); }
+            v.currentTime = 0;
+            const p = v.play(); if (p && p.catch) p.catch(() => {});
+          } else setTimeout(() => { if (!s.classList.contains("is-active")) v.pause(); }, 1600);
+        });
+      };
+      if (img.complete && img.naturalWidth) reveal(); else { img.addEventListener("load", reveal, { once: true }); img.addEventListener("error", () => show(at + 1), { once: true }); }
+    };
+    const stop = () => { clearTimeout(timer); timer = null; };
+    // A clip stays up for its whole 8 seconds; photos for 7.
+    const start = () => { stop(); if (!paused) timer = setTimeout(() => { show(at + 1); start(); }, $("video", slides[at]) && !reduceMotion ? 8000 : 7000); };
+    const setPaused = (p) => {
+      paused = p;
+      pauseBtn.setAttribute("aria-pressed", String(p));
+      pauseBtn.setAttribute("aria-label", p ? "Play the photos" : "Pause the photos");
+      p ? stop() : start();
+      const v = $("video", slides[at]);
+      if (v && v.src) { if (p) v.pause(); else { const q = v.play(); if (q && q.catch) q.catch(() => {}); } }
+    };
+    $("[data-hero-prev]", heroNav).addEventListener("click", () => { show(at - 1); start(); });
+    $("[data-hero-next]", heroNav).addEventListener("click", () => { show(at + 1); start(); });
+    pauseBtn.addEventListener("click", () => setPaused(!paused));
+    document.addEventListener("visibilitychange", () => (document.hidden ? stop() : start()));
+    heroNav.hidden = false;
+    setPaused(paused);
+    window.addEventListener("load", () => load(slides[1]), { once: true });
+  }
+
   /* Menu --------------------------------------------------------------- */
   const toggle = $("[data-menu-toggle]");
   const menu = $("#site-menu");

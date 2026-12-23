@@ -37,20 +37,33 @@ export default async function Home({ params }: { params: Params }) {
       <SiteHeader t={t} lang={lang} home />
       <main id="main">
         <section className="hero hero--sales">
-          <div className="hero__media">
-            <picture>
-              <source media="(max-width: 760px)" srcSet="/assets/img/hero-mobile.webp" />
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/assets/img/hero.webp" alt={h.heroAlt} width="2100" height="965" fetchPriority="high" decoding="async" />
-            </picture>
+          {/* Three photos that crossfade, each with a slow camera move (site-behaviour.tsx runs it). Without
+              JavaScript only the first shows, as before. */}
+          <div className="hero__media" data-hero-slides>
+            <div className="hero-slide is-active">
+              <picture>
+                <source media="(max-width: 760px)" srcSet="/assets/img/hero-mobile.webp" />
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/assets/img/hero.webp" alt={h.heroAlt} width="2100" height="965" fetchPriority="high" decoding="async" />
+              </picture>
+            </div>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <div className="hero-slide"><img data-src="/assets/img/about.webp" alt={h.aboutAlt} width="1600" height="1067" style={{ "--pos-m": "34% center" } as React.CSSProperties} /></div>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <div className="hero-slide"><img data-src="/assets/img/property-05.webp" alt="" width="1600" height="1200" /></div>
           </div>
           <div className="hero__inner wrap">
-            <p className="eyebrow eyebrow--light">{h.eyebrow}</p>
             <h1 className="hero__title hero__title--sales"><Em text={h.title} /></h1>
             <p className="hero__lede">{h.lead}</p>
             <div className="hero__actions">
-              <a className="btn btn--light" href="#brief">{t.nav.sendBrief}<Arrow /></a>
+              <a className="btn btn--light" href="#brief">{t.nav.sendBrief}</a>
               <Link className="btn btn--ghost-light" href={href(lang, "/properties")}>{h.seeProperties}</Link>
+            </div>
+            <div className="hero-nav" data-hero-nav hidden>
+              <span className="hero-nav__count" data-hero-count aria-live="polite">1 / 3</span>
+              <button className="hero-nav__btn" type="button" data-hero-prev aria-label="Previous photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 12H5M11 6l-6 6 6 6" /></svg></button>
+              <button className="hero-nav__btn" type="button" data-hero-next aria-label="Next photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" /></svg></button>
+              <button className="hero-nav__btn" type="button" data-hero-pause aria-label="Pause the photos" aria-pressed="false"><svg className="i-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" aria-hidden="true"><path d="M9 6v12M15 6v12" /></svg><svg className="i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinejoin="round" aria-hidden="true"><path d="M8 6l10 6-10 6z" /></svg></button>
             </div>
           </div>
           <div className="hero__facts">
@@ -96,7 +109,7 @@ export default async function Home({ params }: { params: Params }) {
                   <option value="">{t.search.any}</option><option value="4">4+</option><option value="5">5+</option><option value="6">6+</option>
                 </select>
               </div>
-              <button className="btn" type="submit">{t.search.go}<Arrow /></button>
+              <button className="btn" type="submit">{t.search.go}</button>
             </form>
           </div>
         ) : null}
@@ -127,7 +140,6 @@ export default async function Home({ params }: { params: Params }) {
           <div className="wrap">
             <div className="section-head">
               <div>
-                <p className="eyebrow">{few && count ? h.featured : h.forSaleNow}</p>
                 <h2>{h.checkedTitle}</h2>
               </div>
               <div className="section-head__aside">
@@ -174,7 +186,6 @@ export default async function Home({ params }: { params: Params }) {
           <div className="wrap">
             <div className="brief-layout">
               <div>
-                <p className="eyebrow">{h.privateEyebrow}</p>
                 <h2>{h.privateTitle}</h2>
                 <p>{h.privateLead}</p>
                 <p>{h.privateP2}</p>
@@ -199,7 +210,7 @@ export default async function Home({ params }: { params: Params }) {
         <section className="section section--dark">
           <div className="wrap">
             <div className="section-head section-head--light">
-              <div><p className="eyebrow eyebrow--light">{h.howEyebrow}</p><h2>{h.howTitle}</h2></div>
+              <div><h2>{h.howTitle}</h2></div>
               <div className="section-head__aside"><p className="lede">{h.howLead}</p></div>
             </div>
             <div className="steps steps--light">
@@ -218,7 +229,6 @@ export default async function Home({ params }: { params: Params }) {
                 <img src="/assets/img/owners.webp" alt={h.ownersAlt} loading="lazy" width="1600" height="1067" />
               </div>
               <div className="split__text">
-                <p className="eyebrow">{h.ownersEyebrow}</p>
                 <h2>{h.ownersTitle}</h2>
                 <p>{h.ownersLead}</p>
                 <Link className="link" href={href(lang, "/sell")}>{t.nav.sell}<Arrow /></Link>
@@ -242,7 +252,7 @@ export default async function Home({ params }: { params: Params }) {
               <h2><Em text={h.ctaTitle} /></h2>
               <p>{h.ctaText}</p>
               <div className="btn-row">
-                <a className="btn btn--light" href="#brief">{t.nav.sendBrief}<Arrow /></a>
+                <a className="btn btn--light" href="#brief">{t.nav.sendBrief}</a>
                 <a className="btn btn--ghost-light" href={`mailto:${DAVID.email}`}>{DAVID.email}</a>
               </div>
             </div>

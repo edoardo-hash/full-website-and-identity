@@ -31,7 +31,7 @@ export function BriefForm({ t, lang, error, compact }: { t: Dict; lang: Lang; er
       <div className="field field--wide"><label htmlFor="b-msg">{B.anythingElse}</label><textarea id="b-msg" name="message" rows={3} placeholder={B.anythingElseExample} /></div>
       <label className="check-line"><input type="checkbox" name="consent" required /><span>{B.consent}</span></label>
       <div className="brief-form__submit">
-        <button className="btn" type="submit">{B.send}<Arrow /></button>
+        <button className="btn" type="submit">{B.send}</button>
         <span className="form-note">{B.orWrite} <a href={`mailto:${DAVID.email}`}>{DAVID.email}</a></span>
       </div>
       <p className="form-note" id="b-contact-note">* {B.contactNote}</p>
