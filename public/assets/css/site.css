@@ -2229,3 +2229,7 @@ body[data-hero] .site-header:not(.is-stuck) .header-destinations { opacity: 0.82
 .wn-film h2 { font-size: clamp(2rem, 3.6vw, 3.4rem); margin: 6px 0 clamp(18px, 2.4vw, 28px); }
 .wn-film__frame { border-radius: 14px; overflow: hidden; background: var(--ink); box-shadow: 0 30px 70px rgba(22, 20, 15, .18); aspect-ratio: 16 / 9; }
 .wn-film__frame video { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+/* Sales site not launched yet (Edo, 23 Dec 2026): every link to it and the home "Villas for sale" section are hidden.
+   To show them again when the sales site goes live, delete this rule. */
+a[data-sales], li:has(> a[data-sales]), section#sales { display: none !important; }

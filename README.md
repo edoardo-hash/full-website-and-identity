@@ -77,6 +77,23 @@ Plain HTML pages, one folder per page, served as they are. No framework and no b
 - Header, menu and footer are repeated in every page: a change there is a change in all 9 HTML files.
   A search-and-replace across `public/**/index.html` is the normal way to do it.
 
+### Analytics and cookie notice (23 Dec 2026)
+
+`public/assets/js/consent.js` shows the cookie notice and, only after "Accept", loads Google Tag Manager
+`GTM-TBBQWFP` (the container of the old WordPress site, with Google Analytics 4 `G-6ZJQ78P7LF`). Tag Manager loads on
+inveniohomes.com and its subdomains only, never on vercel.app previews. The footer link "Cookie settings" reopens the
+notice. The file's header explains the `iubenda_consent_given` event it sends.
+
+### Sales links hidden until the sales site launches (23 Dec 2026)
+
+The last rule of `public/assets/css/site.css` hides every `data-sales` link and the home "Villas for sale" section.
+Delete that rule (and change the links' address, see "Addresses to change" below) when the sales site goes live.
+
+### Old WordPress addresses
+
+`vercel.json` redirects the old site's addresses (`/en/...`, `/es/...`, destination pages, `/agents/`, `/blog/`,
+legal pages) to the new pages.
+
 ### Serverless functions
 
 | File | Route | What it does |

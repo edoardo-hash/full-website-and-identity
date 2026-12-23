@@ -78,6 +78,236 @@
       "source": "/villas/villa-bailey/",
       "destination": "/",
       "permanent": false
+    },
+    {
+      "source": "/ibiza/",
+      "destination": "/destinations/",
+      "permanent": true
+    },
+    {
+      "source": "/formentera/",
+      "destination": "/destinations/",
+      "permanent": true
+    },
+    {
+      "source": "/mykonos/",
+      "destination": "/destinations/",
+      "permanent": true
+    },
+    {
+      "source": "/bali/",
+      "destination": "/destinations/",
+      "permanent": true
+    },
+    {
+      "source": "/mallorca/",
+      "destination": "/destinations/",
+      "permanent": true
+    },
+    {
+      "source": "/sardinia/",
+      "destination": "/destinations/",
+      "permanent": true
+    },
+    {
+      "source": "/agents/",
+      "destination": "/the-platform/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/",
+      "destination": "/whats-new/",
+      "permanent": true
+    },
+    {
+      "source": "/legal-notice/",
+      "destination": "/terms/",
+      "permanent": true
+    },
+    {
+      "source": "/agent-terms-conditions/",
+      "destination": "/terms/",
+      "permanent": true
+    },
+    {
+      "source": "/owners-terms-and-conditions/",
+      "destination": "/terms/",
+      "permanent": true
+    },
+    {
+      "source": "/owners-terms-conditions/",
+      "destination": "/terms/",
+      "permanent": true
+    },
+    {
+      "source": "/home/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/en/ibiza/",
+      "destination": "/destinations/",
+      "permanent": true
+    },
+    {
+      "source": "/en/formentera/",
+      "destination": "/destinations/",
+      "permanent": true
+    },
+    {
+      "source": "/en/mykonos/",
+      "destination": "/destinations/",
+      "permanent": true
+    },
+    {
+      "source": "/en/bali/",
+      "destination": "/destinations/",
+      "permanent": true
+    },
+    {
+      "source": "/en/mallorca/",
+      "destination": "/destinations/",
+      "permanent": true
+    },
+    {
+      "source": "/en/sardinia/",
+      "destination": "/destinations/",
+      "permanent": true
+    },
+    {
+      "source": "/en/agents/",
+      "destination": "/the-platform/",
+      "permanent": true
+    },
+    {
+      "source": "/en/blog/",
+      "destination": "/whats-new/",
+      "permanent": true
+    },
+    {
+      "source": "/en/legal-notice/",
+      "destination": "/terms/",
+      "permanent": true
+    },
+    {
+      "source": "/en/agent-terms-conditions/",
+      "destination": "/terms/",
+      "permanent": true
+    },
+    {
+      "source": "/en/owners-terms-and-conditions/",
+      "destination": "/terms/",
+      "permanent": true
+    },
+    {
+      "source": "/en/owners-terms-conditions/",
+      "destination": "/terms/",
+      "permanent": true
+    },
+    {
+      "source": "/en/home/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/es/ibiza/",
+      "destination": "/destinations/",
+      "permanent": true
+    },
+    {
+      "source": "/es/formentera/",
+      "destination": "/destinations/",
+      "permanent": true
+    },
+    {
+      "source": "/es/mykonos/",
+      "destination": "/destinations/",
+      "permanent": true
+    },
+    {
+      "source": "/es/bali/",
+      "destination": "/destinations/",
+      "permanent": true
+    },
+    {
+      "source": "/es/mallorca/",
+      "destination": "/destinations/",
+      "permanent": true
+    },
+    {
+      "source": "/es/sardinia/",
+      "destination": "/destinations/",
+      "permanent": true
+    },
+    {
+      "source": "/es/agents/",
+      "destination": "/the-platform/",
+      "permanent": true
+    },
+    {
+      "source": "/es/blog/",
+      "destination": "/whats-new/",
+      "permanent": true
+    },
+    {
+      "source": "/es/legal-notice/",
+      "destination": "/terms/",
+      "permanent": true
+    },
+    {
+      "source": "/es/agent-terms-conditions/",
+      "destination": "/terms/",
+      "permanent": true
+    },
+    {
+      "source": "/es/owners-terms-and-conditions/",
+      "destination": "/terms/",
+      "permanent": true
+    },
+    {
+      "source": "/es/owners-terms-conditions/",
+      "destination": "/terms/",
+      "permanent": true
+    },
+    {
+      "source": "/es/home/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/:path+/",
+      "destination": "/whats-new/",
+      "permanent": true
+    },
+    {
+      "source": "/en/blog/:path+/",
+      "destination": "/whats-new/",
+      "permanent": true
+    },
+    {
+      "source": "/en/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/es/blog/:path+/",
+      "destination": "/whats-new/",
+      "permanent": true
+    },
+    {
+      "source": "/es/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/en/:path+/",
+      "destination": "/:path+/",
+      "permanent": true
+    },
+    {
+      "source": "/es/:path+/",
+      "destination": "/",
+      "permanent": true
     }
   ]
 }
